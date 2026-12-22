@@ -33,7 +33,7 @@ uint8_t modeBit(Mode m) { return static_cast<uint8_t>(1U << static_cast<unsigned
 
 //! |perp. component of mean gyro| vs. -(v x vdot)/|v|^2 for a vector fixed in inertial space (approximately).
 float vectorResidual(const float* v0, const float* v1, const float* gmean, float span) {
-    float mid[3] = {0.5f * (v0[0] + v1[0]), 0.5f * (v0[1] + v1[1]), 0.5f * (v0[2] + v1[2])};
+    const float mid[3] = {0.5f * (v0[0] + v1[0]), 0.5f * (v0[1] + v1[1]), 0.5f * (v0[2] + v1[2])};
     const float n2 = dot3(mid, mid);
     if (!(n2 > 0.0f)) {
         return 0.0f;
@@ -220,6 +220,7 @@ bool Engine::logWanted(int ident, uint16_t cmd, uint16_t rule, bool counted) {
     return true;
 }
 
+// cppcheck-suppress passedByValue ; small value type, returned (possibly updated) to the caller
 Decision Engine::finish(int ident, const wd_act_req_t& r, Decision d, bool countViolation) {
     m_metrics.verdicts[static_cast<int>(d.v)]++;
     const bool appMode = m_mode == Mode::NOMINAL || m_mode == Mode::DEGRADED;
@@ -263,10 +264,6 @@ int Engine::slotFor(uint16_t cmd) const {
         case WD_C_DEPLOY_RELEASE: return S_DEPLOY;
         default: return -1;
     }
-}
-
-bool Engine::forwarding(int ident) const {
-    return (m_mode == Mode::NOMINAL || m_mode == Mode::DEGRADED) && ident >= 0 && !m_id[ident].quarantined;
 }
 
 bool Engine::criticalAlive() const {

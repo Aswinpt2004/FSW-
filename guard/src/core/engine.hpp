@@ -125,7 +125,6 @@ class Engine {
     void countRule(uint16_t rule);
     bool logWanted(int ident, uint16_t cmd, uint16_t rule, bool counted);
     int slotFor(uint16_t cmd) const;
-    bool forwarding(int ident) const;
     bool criticalAlive() const;
 
     Policy m_policy;
@@ -134,7 +133,6 @@ class Engine {
     uint8_t m_key[KEY_LEN];
     Mode m_mode;
     uint32_t m_tick;
-    uint32_t m_bootCount;
     bool m_haveSensor;
     struct Sense {  // aligned copy of the (packed) sensor frame: no pointers into packed structs
         float gyro[3];

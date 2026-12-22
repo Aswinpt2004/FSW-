@@ -3,7 +3,7 @@ FROM ubuntu:24.04
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
       build-essential cmake ninja-build git curl ca-certificates pkg-config \
-      clang clang-tidy llvm cppcheck lcov gcovr \
+      clang clang-tidy llvm libclang-rt-18-dev cppcheck lcov gcovr \
       libsodium-dev libseccomp-dev libgtest-dev \
       python3 python3-venv python3-dev \
       openjdk-17-jre-headless procps psmisc time sudo \

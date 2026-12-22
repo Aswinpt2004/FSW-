@@ -12,7 +12,8 @@ bool authInit() {
 
 void directiveMac(const uint8_t key[KEY_LEN], uint32_t counter, uint8_t directive, uint32_t arg, uint8_t out[16]) {
     uint8_t msg[13];
-    std::memcpy(msg, "WDIR", 4U);
+    static const uint8_t TAG[4] = {'W', 'D', 'I', 'R'};  // domain tag (bytes, not a C string)
+    std::memcpy(msg, TAG, 4U);
     std::memcpy(&msg[4], &counter, 4U);
     msg[8] = directive;
     std::memcpy(&msg[9], &arg, 4U);
@@ -30,7 +31,8 @@ bool verifyDirective(const uint8_t key[KEY_LEN], const wd_directive_t& d) {
 
 void signStatus(const uint8_t key[KEY_LEN], wd_status_t& st) {
     uint8_t msg[4U + 48U];
-    std::memcpy(msg, "WSTA", 4U);
+    static const uint8_t TAG[4] = {'W', 'S', 'T', 'A'};
+    std::memcpy(msg, TAG, 4U);
     std::memcpy(&msg[4], &st, 48U);
     uint8_t full[crypto_auth_hmacsha256_BYTES];
     (void)crypto_auth_hmacsha256(full, msg, sizeof(msg), key);

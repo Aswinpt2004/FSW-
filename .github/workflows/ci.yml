@@ -10,7 +10,7 @@ jobs:
       - name: deps
         run: |
           sudo apt-get update
-          sudo apt-get install -y ninja-build clang clang-tidy cppcheck libsodium-dev libseccomp-dev \
+          sudo apt-get install -y ninja-build clang libclang-rt-18-dev clang-tidy cppcheck libsodium-dev libseccomp-dev \
             libgtest-dev gcovr python3-yaml python3-jsonschema python3-pytest
       - name: build (gcc, -Werror)
         run: cmake -S . -B build -G Ninja && cmake --build build
@@ -37,7 +37,7 @@ jobs:
           ./build-fuzz/tests/fuzz/fuzz_engine -max_total_time=60
       - name: cppcheck
         run: cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --inline-suppr
-               --suppress=missingIncludeSystem -I guard/include -I guard/src guard/src safe_controller recovery tools/wlaunch
+               --suppress=missingIncludeSystem --suppress=memsetClassFloat -I guard/include -I guard/src guard/src safe_controller recovery tools/wlaunch
       - name: clang-tidy
         run: clang-tidy -p build guard/src/core/*.cpp guard/src/main.cpp recovery/recovery.cpp tools/wlaunch/wlaunch.cpp
   tla:

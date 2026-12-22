@@ -176,7 +176,7 @@ int main(int argc, char** argv) {
     for (;;) {
         wd_sensor_t s;
         wd_hdr_t h;
-        float mag[3], mu[3], su[3], A[3][3] = {{0}}, bb[3] = {0}, tau[3] = {0}, m[3] = {0}, hw[3], a[4] = {0};
+        float mag[3], mu[3], su[3], tau[3] = {0}, m[3] = {0}, hw[3], a[4] = {0};
         float bn, wn;
         ssize_t n = recv(sfd, buf, sizeof(buf), 0);
         if (n <= 0) {
@@ -208,6 +208,7 @@ int main(int argc, char** argv) {
             su[i] = s.sun[i];
         }
         if (have) {
+            float A[3][3] = {{0}}, bb[3] = {0};
             accum(mprev, mu, A, bb);
             if (s.sun_valid && sprev_ok) {
                 accum(sprev, su, A, bb);

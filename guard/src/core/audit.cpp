@@ -40,7 +40,7 @@ size_t AuditChain::next(uint32_t tick, const char* ident, uint16_t cmd, Verdict 
     size_t j = 0U;
     for (size_t i = 0; detail != nullptr && detail[i] != '\0' && j + 1U < sizeof(safeDetail); i++) {
         const char c = detail[i];
-        safeDetail[j++] = (c == '|' || c == '\n' || c < 0x20 || c > 0x7E) ? '_' : c;
+        safeDetail[j++] = (c == '|' || c < 0x20 || c > 0x7E) ? '_' : c;
     }
     safeDetail[j] = '\0';
     char prevHex[65];

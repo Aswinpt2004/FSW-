@@ -65,7 +65,7 @@ bool dropTo(const char* user, const char* groups) {
         (void)std::snprintf(buf, sizeof(buf), "%s", groups);
         char* save = nullptr;
         for (char* tok = strtok_r(buf, ",", &save); tok != nullptr && n < 16; tok = strtok_r(nullptr, ",", &save)) {
-            struct group* g = getgrnam(tok);
+            const struct group* g = getgrnam(tok);
             if (g == nullptr) {
                 return false;
             }

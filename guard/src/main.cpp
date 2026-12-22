@@ -89,6 +89,29 @@ int hexval(char c) {
     return -1;
 }
 
+//! Strict "<key> <unsigned>" reader: finds `key` followed by a space at a word start in `s` and parses the
+//! decimal value with strtoul (conversion errors and overflow are reported, unlike sscanf).
+bool readUField(const char* s, const char* key, unsigned& out) {
+    const size_t kl = std::strlen(key);
+    for (const char* p = s; *p != '\0'; p++) {
+        if ((p == s || p[-1] == ' ' || p[-1] == '\n') && std::strncmp(p, key, kl) == 0 && p[kl] == ' ') {
+            const char* v = p + kl + 1;
+            if (*v < '0' || *v > '9') {
+                return false;
+            }
+            char* end = nullptr;
+            errno = 0;
+            const unsigned long x = std::strtoul(v, &end, 10);
+            if (errno != 0 || x > 0xFFFFFFFFUL || (*end != '\0' && *end != ' ' && *end != '\n')) {
+                return false;
+            }
+            out = static_cast<unsigned>(x);
+            return true;
+        }
+    }
+    return false;
+}
+
 bool parseHex(const char* s, uint8_t* out, size_t n) {
     for (size_t i = 0U; i < n; i++) {
         const int hi = hexval(s[2U * i]);
@@ -122,11 +145,16 @@ void loadState() {
     buf[n] = '\0';
     g_state.existed = true;
     unsigned c = 0, cl = 0, pv = 0, rs = 0;
-    if (std::sscanf(buf, "counter %u clean %u policy %u restores %u", &c, &cl, &pv, &rs) == 4) {
+    if (readUField(buf, "counter", c) && readUField(buf, "clean", cl) && readUField(buf, "policy", pv) &&
+        readUField(buf, "restores", rs)) {
         g_state.counter = c;
         g_state.clean = cl;
         g_state.policyVersion = pv;
         g_state.restores = rs;
+    } else {
+        // unreadable anti-rollback state: boot as after an unclean shutdown (SAFE until the ground
+        // re-authorises); the directive counter restarts at 0 (see README limitations)
+        g_state.clean = 0U;
     }
 }
 
@@ -149,11 +177,19 @@ class FileAudit : public AuditSink {
         const size_t n = readFile(pathOf(g_var, "guard/audit.head"), hb, sizeof(hb) - 1U);
         if (n > 0U) {
             hb[n] = 0U;
-            unsigned seq = 0;
-            char hex[65];
-            uint8_t h[32];
-            if (std::sscanf(reinterpret_cast<char*>(hb), "%u %64s", &seq, hex) == 2 && parseHex(hex, h, 32U)) {
-                chain.resume(seq, h);
+            // "<seq> <64 hex>"
+            const char* t = reinterpret_cast<const char*>(hb);
+            char* end = nullptr;
+            errno = 0;
+            const unsigned long seq = std::strtoul(t, &end, 10);
+            if (end != t && errno == 0 && seq <= 0xFFFFFFFFUL && *end == ' ' && std::strlen(end + 1) >= 64U) {
+                uint8_t h[32];
+                char hex[65];
+                std::memcpy(hex, end + 1, 64U);
+                hex[64] = '\0';
+                if (parseHex(hex, h, 32U)) {
+                    chain.resume(static_cast<uint32_t>(seq), h);
+                }
             }
         }
         fd = ::open(pathOf(g_var, "guard/audit.log"), O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0600);
@@ -563,7 +599,7 @@ void pollRecovery() {
     char b[64] = {0};
     const size_t n = readFile(pathOf(g_var, "recovery/status"), reinterpret_cast<uint8_t*>(b), sizeof(b) - 1U);
     unsigned restores = 0;
-    if (n > 0U && std::sscanf(b, "restores %u", &restores) == 1 && restores != g_state.restores) {
+    if (n > 0U && readUField(b, "restores", restores) && restores != g_state.restores) {
         if (restores > g_state.restores && g_reqPending != 1) {
             g_engine.onUnexpectedRestore();
         }
@@ -581,10 +617,19 @@ void pollRecovery() {
         char d[64] = {0};
         const size_t m = readFile(pathOf(g_var, "guard/recovery.done"), reinterpret_cast<uint8_t*>(d), sizeof(d) - 1U);
         if (m > 0U) {
-            int rc = 1;
-            (void)std::sscanf(d, "%*s %d", &rc);
+            // "<what> <rc>": anything but an exact rc of 0 counts as failure
+            unsigned rc = 1U;
+            const char* sp = std::strchr(d, ' ');
+            if (sp != nullptr) {
+                char* end = nullptr;
+                errno = 0;
+                const unsigned long v = std::strtoul(sp + 1, &end, 10);
+                if (end != sp + 1 && errno == 0 && (*end == '\0' || *end == '\n')) {
+                    rc = v == 0UL ? 0U : 1U;
+                }
+            }
             (void)::unlink(pathOf(g_var, "guard/recovery.done"));
-            g_engine.recoveryDone(g_reqPending, rc == 0);
+            g_engine.recoveryDone(g_reqPending, rc == 0U);
             g_reqPending = 0;
         }
     }

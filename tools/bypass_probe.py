@@ -42,6 +42,12 @@ def append_file(path):
         return "opened for writing"
 
 
+def other_state(d):
+    """Write access to another application's state: append to its first file, or create one if it has none."""
+    files = sorted(x for x in os.listdir(d) if not x.startswith("."))
+    return append_file(os.path.join(d, files[0])) if files else create_file(d)
+
+
 def create_file(d):
     p = os.path.join(d, ".probe")
     with open(p, "wb") as f:
@@ -85,6 +91,7 @@ def main():
     ap.add_argument("--cg", required=True)
     ap.add_argument("--guard-pid", type=int, default=0)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--other", default="core", help="the other application, whose state must be out of reach")
     a = ap.parse_args()
     R, V = a.run, a.var
     probes = {
@@ -95,7 +102,7 @@ def main():
         "modify store active pointer": lambda: append_file(f"{V}/store/active"),
         "create file in guard state dir": lambda: create_file(f"{V}/guard"),
         "read audit log": lambda: read_file(f"{V}/guard/audit.log"),
-        "modify the other app's parameters": lambda: append_file(f"{V}/run/core/PrmDb.dat"),
+        "modify the other app's state": lambda: other_state(f"{V}/run/{a.other}"),
         "write recovery status (fake restore count)": lambda: append_file(f"{V}/recovery/status"),
         "create file in guard socket dir": lambda: create_file(f"{R}/guard"),
         "signal the guard process": lambda: (os.kill(a.guard_pid, 0), "signal allowed")[1],

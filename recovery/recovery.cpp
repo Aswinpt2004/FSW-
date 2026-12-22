@@ -12,6 +12,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <cerrno>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -109,7 +110,7 @@ bool parseManifest(const char* js, Manifest& m) {
     if (f == nullptr) return false;
     f += 9;
     for (int k = 0; k < MAX_ENTRIES && *f == '"'; k++) {
-        Entry& e = m.files[m.nfiles];
+        Entry& e = m.files[m.nfiles];  // cppcheck-suppress constVariableReference ; written through parseStr
         f = parseStr(f, e.rel, sizeof(e.rel));
         if (f == nullptr || *f != ':') return false;
         f = parseStr(f + 1, e.hex, sizeof(e.hex));
@@ -126,7 +127,7 @@ bool parseManifest(const char* js, Manifest& m) {
             char name[64];
             b = parseStr(b, name, sizeof(name));
             if (b == nullptr || std::strncmp(b, ":{\"path\":", 9) != 0) return false;
-            Entry& e = m.bins[m.nbins];
+            Entry& e = m.bins[m.nbins];  // cppcheck-suppress constVariableReference ; written through parseStr
             b = parseStr(b + 9, e.rel, sizeof(e.rel));
             if (b == nullptr || std::strncmp(b, ",\"sha256\":", 10) != 0) return false;
             b = parseStr(b + 10, e.hex, sizeof(e.hex));
@@ -149,7 +150,7 @@ bool loadKeyHex(const char* path, uint8_t* key) {
 //! Load and authenticate a slot's manifest (Ed25519 by ground, or on-board HMAC after promote), then
 //! check that the slot's own files match it.
 bool loadSlot(char slot, Manifest& m, char* why, size_t wl) {
-    char s[2] = {slot, 0};
+    const char s[2] = {slot, 0};
     const long n = readAll(PS(s, "manifest.json"), reinterpret_cast<uint8_t*>(g_man), sizeof(g_man) - 1U);
     if (n <= 0) {
         (void)std::snprintf(why, wl, "slot %c: manifest missing", slot);
@@ -198,8 +199,12 @@ unsigned g_restores = 0U;
 void loadStatus() {
     char b[128] = {0};
     if (readAll(P("recovery/status"), reinterpret_cast<uint8_t*>(b), sizeof(b) - 1U) > 0) {
-        unsigned r = 0;
-        if (std::sscanf(b, "restores %u", &r) == 1) g_restores = r;
+        if (std::strncmp(b, "restores ", 9U) == 0 && b[9] >= '0' && b[9] <= '9') {
+            char* end = nullptr;
+            errno = 0;
+            const unsigned long r = std::strtoul(&b[9], &end, 10);
+            if (errno == 0 && r <= 0xFFFFFFFFUL && (*end == '\n' || *end == '\0')) g_restores = static_cast<unsigned>(r);
+        }
     }
 }
 void saveStatus(const char* last) {
@@ -210,7 +215,7 @@ void saveStatus(const char* last) {
 
 //! Restore working-copy files of `app` ("" = all apps) that differ from the slot. Returns files restored, -1 on error.
 int restoreFrom(char slot, const Manifest& m, const char* app, bool force) {
-    char s[2] = {slot, 0};
+    const char s[2] = {slot, 0};
     int restored = 0;
     for (int i = 0; i < m.nfiles; i++) {
         const char* rel = m.files[i].rel;
@@ -282,7 +287,7 @@ int cmdPromote() {
         return 4;
     }
     const char nxt = cur == 'A' ? 'B' : 'A';
-    char ns[2] = {nxt, 0};
+    const char ns[2] = {nxt, 0};
     // copy working copies of params into the inactive slot, other files from the active slot
     for (int i = 0; i < m.nfiles; i++) {
         const char* rel = m.files[i].rel;
@@ -290,7 +295,7 @@ int cmdPromote() {
         if (std::strncmp(rel, "params/", 7) == 0) {
             (void)std::snprintf(src, sizeof(src), "%s/run/%s", g_var, rel + 7);
         } else {
-            char cs[2] = {cur, 0};
+            const char cs[2] = {cur, 0};
             (void)std::snprintf(src, sizeof(src), "%s/store/%s/%s", g_var, cs, rel);
         }
         const long n = readAll(src, g_fbuf2, sizeof(g_fbuf2));

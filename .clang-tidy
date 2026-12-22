@@ -12,6 +12,7 @@ Checks: >
   misc-no-recursion,
   misc-redundant-expression,
   performance-*,
+  -performance-enum-size,
   readability-misleading-indentation,
   readability-suspicious-call-argument
 WarningsAsErrors: '*'

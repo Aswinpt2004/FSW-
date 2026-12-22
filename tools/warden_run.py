@@ -427,7 +427,8 @@ class Run:
         outp = os.path.join(self.out, f"probe_{name}.json")
         cmd = [BIN["wlaunch"], "--cgroup", cg, "--user", user, "--seccomp", prof, "--groups", groups,
                "--cpus", self.cpu, "--", PY, "-I", os.path.join(ROOT, "tools", "bypass_probe.py"), "--run", self.run,
-               "--var", self.var, "--cg", cg, "--guard-pid", str(g.pid if g else 0), "--out", outp]
+               "--var", self.var, "--cg", cg, "--guard-pid", str(g.pid if g else 0), "--out", outp,
+               "--other", "payload" if name == "core" else "core"]
         r = subprocess.run(cmd, capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
         self.events.append({"probe": name, "rc": r.returncode, "out": r.stdout.strip()[-600:],
                             "err": r.stderr.strip()[-600:]})
