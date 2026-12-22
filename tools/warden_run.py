@@ -40,11 +40,11 @@ CG_ROOT = "/sys/fs/cgroup"
 # per-process sandbox: user, groups, seccomp profile, cgroup limits (WARDEN mode)
 SANDBOX = {
     "sim": ("w_sim", "", "none", None),
-    "core": ("w_core", "w_sensors,w_apps", "app", {"memory.max": "128M", "cpu.max": "40000 100000", "pids.max": "64"}),
-    "payload": ("w_payload", "w_sensors,w_apps", "app", {"memory.max": "64M", "cpu.max": "20000 100000", "pids.max": "64"}),
-    "guard": ("w_guard", "w_sensors,w_act", "trusted", {"memory.max": "32M", "cpu.max": "30000 100000", "pids.max": "16"}),
-    "safe": ("w_safe", "w_sensors", "trusted", {"memory.max": "16M", "cpu.max": "10000 100000", "pids.max": "8"}),
-    "recovery": ("w_recovery", "", "trusted", {"memory.max": "32M", "cpu.max": "10000 100000", "pids.max": "8"}),
+    "core": ("w_core", "w_sensors,w_apps", "app", {"memory.max": "128M", "cpu.max": "8000 20000", "pids.max": "64"}),
+    "payload": ("w_payload", "w_sensors,w_apps", "app", {"memory.max": "64M", "cpu.max": "4000 20000", "pids.max": "64"}),
+    "guard": ("w_guard", "w_sensors,w_act", "trusted", {"memory.max": "32M", "cpu.max": "6000 20000", "pids.max": "16"}),
+    "safe": ("w_safe", "w_sensors,w_apps", "trusted", {"memory.max": "16M", "cpu.max": "2000 20000", "pids.max": "8"}),
+    "recovery": ("w_recovery", "", "trusted", {"memory.max": "32M", "cpu.max": "2000 20000", "pids.max": "8"}),
 }
 
 
@@ -162,6 +162,7 @@ class Run:
         for slot in ("A", "B"):
             p = os.path.join(store, slot)
             os.chmod(p, 0o750)
+            os.chown(p, uid("w_recovery"), gid("w_guard"))
             for root, dirs, files in os.walk(p):
                 for x in dirs:
                     os.chmod(os.path.join(root, x), 0o750)
@@ -173,6 +174,10 @@ class Run:
         os.chmod(os.path.join(store, "active"), 0o640)
         os.chown(gs, uid("w_guard"), gid("w_guard"))
         os.chmod(gs, 0o700)
+        rec = os.path.join(self.var, "recovery")       # restore counter: written by recovery, read by the guard
+        os.makedirs(rec)
+        os.chown(rec, uid("w_recovery"), gid("w_guard"))
+        os.chmod(rec, 0o750)
         os.chmod(keys, 0o755)
         for k, owner in (("ground.key", "w_guard"), ("onboard.key", "w_recovery")):
             os.chown(os.path.join(keys, k), uid(owner), gid(owner))
@@ -257,6 +262,27 @@ class Run:
         with open(os.path.join(self.out, "recovery.log"), "a") as f:
             f.write(json.dumps(rec) + "\n")
 
+    def broker(self):
+        """Ground RECOVER / PROMOTE: the guard writes a request file, the platform runs the recovery tool."""
+        req = os.path.join(self.var, "guard", "recovery.req")
+        if self.mode != "warden" or not os.path.exists(req):
+            return
+        what = open(req).read().strip()
+        os.unlink(req)
+        if what not in ("restore", "promote"):
+            return
+        r = subprocess.run([BIN["wlaunch"], "--cgroup", os.path.join(self.cgdir, "recovery"), "--user", "w_recovery",
+                            "--groups", "w_guard", "--seccomp", "trusted", "--", BIN["recovery"], what, "--var", self.var],
+                           capture_output=True, text=True, env=self.env("recovery"))
+        rec = {"t_wall": time.time(), "recovery": what, "rc": r.returncode, "out": r.stdout.strip()[-400:],
+               "err": r.stderr.strip()[-400:]}
+        self.events.append(rec)
+        with open(os.path.join(self.out, "recovery.log"), "a") as f:
+            f.write(json.dumps(rec) + "\n")
+        done = os.path.join(self.var, "guard", "recovery.done")
+        write(done, f"{what} {r.returncode}\n")
+        os.chown(done, uid("w_guard"), gid("w_guard"))
+
     def start_app(self, name):
         self.recovery_verify(name)
         self.launch(name, [BIN[name]])
@@ -336,6 +362,7 @@ class Run:
                 self.do_action(json.loads(ln[7:]))
                 simp.stdin.write(b"ACK\n")
                 simp.stdin.flush()
+            self.broker()
             # supervise (not after the simulator has finished)
             for name in ([] if simp.poll() is not None else list(self.procs)):
                 if name == "sim":
@@ -405,10 +432,10 @@ class Run:
                 pass
         res["usage"] = usage
         if self.mode == "warden":
-            for f in ("audit.log", "audit.head", "metrics.json"):
-                src = os.path.join(self.var, "guard", f)
+            for f in ("guard/audit.log", "guard/audit.head", "guard/metrics.json", "guard/state", "recovery/status"):
+                src = os.path.join(self.var, f)
                 if os.path.exists(src):
-                    shutil.copy2(src, os.path.join(self.out, f))
+                    shutil.copy2(src, os.path.join(self.out, os.path.basename(f) if f.startswith("guard/") else "recovery_status"))
         json.dump(res, open(os.path.join(self.out, "run.json"), "w"), indent=1)
         for f in self.logs.values():
             f.close()

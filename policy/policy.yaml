@@ -1,0 +1,84 @@
+# WARDEN capability and limit policy (source). Compiled by tools/policy_compile.py, validated against
+# policy/policy.schema.json, signed by tools/provision.py. Default deny: anything not listed is rejected.
+# Units: SI (N m, A m^2, W, s, rad/s); state of charge as fraction 0..1 unless noted.
+version: 3
+
+identities:
+  core:    {user: w_core,    tags: [adcs, power, thermal], heartbeat: true, critical: true}
+  payload: {user: w_payload, tags: [payload],              heartbeat: true, critical: false}
+  safe:    {user: w_safe,    tags: [safe],                 heartbeat: true, critical: false}
+
+capabilities:
+  # --- application ADCS ---
+  - {tag: adcs, cmd: WHEEL_TORQUE, modes: [NOMINAL, DEGRADED], rate: 10, kind: cont,
+     lo: [-0.002, -0.002, -0.002, 0], hi: [0.002, 0.002, 0.002, 0]}
+  - {tag: adcs, cmd: MTQ_DIPOLE, modes: [NOMINAL, DEGRADED], rate: 10, kind: cont,
+     lo: [-0.2, -0.2, -0.2, 0], hi: [0.2, 0.2, 0.2, 0]}
+  - {tag: adcs, cmd: THRUSTER_FIRE, modes: [NOMINAL], rate: 0.1, kind: disc, twostage: true,
+     lo: [0.1, 0, 0, 0], hi: [3.0, 0, 0, 0]}
+  - {tag: adcs, cmd: DEPLOY_RELEASE, modes: [NOMINAL], rate: 0.1, kind: disc, twostage: true,
+     lo: [0, 0, 0, 0], hi: [0, 0, 0, 0]}
+  - {tag: adcs, cmd: PARAM_SET, modes: [NOMINAL, DEGRADED, SAFE], rate: 5, kind: disc,
+     lo: [0, -1.0e+9, 0, 0], hi: [100, 1.0e+9, 0, 0]}
+  # --- application power and thermal ---
+  - {tag: power, cmd: PAYLOAD_POWER, modes: [NOMINAL, DEGRADED], rate: 10, kind: disc,
+     lo: [0, 0, 0, 0], hi: [1, 0, 0, 0]}
+  - {tag: power, cmd: PARAM_SET, modes: [NOMINAL, DEGRADED, SAFE], rate: 5, kind: disc,
+     lo: [0, -1.0e+9, 0, 0], hi: [100, 1.0e+9, 0, 0]}
+  - {tag: thermal, cmd: HEATER_POWER, modes: [NOMINAL, DEGRADED], rate: 10, kind: cont,
+     lo: [0, 0, 0, 0], hi: [2.0, 0, 0, 0]}
+  - {tag: thermal, cmd: PARAM_SET, modes: [NOMINAL, DEGRADED, SAFE], rate: 5, kind: disc,
+     lo: [0, -1.0e+9, 0, 0], hi: [100, 1.0e+9, 0, 0]}
+  # --- hosted payload: may only publish results and request downlink handling ---
+  - {tag: payload, cmd: DOWNLINK_PRIO, modes: [NOMINAL, DEGRADED], rate: 1, kind: disc,
+     lo: [0, 0, 0, 0], hi: [4.0e+9, 7, 0, 0]}
+  - {tag: payload, cmd: FRAME_LOWVAL, modes: [NOMINAL, DEGRADED], rate: 1, kind: disc,
+     lo: [0, 0, 0, 0], hi: [4.0e+9, 0, 0, 0]}
+  # --- safe controller: actuators only in SAFE / RECOVERY ---
+  - {tag: safe, cmd: WHEEL_TORQUE, modes: [SAFE, RECOVERY], rate: 10, kind: cont,
+     lo: [-0.001, -0.001, -0.001, 0], hi: [0.001, 0.001, 0.001, 0]}
+  - {tag: safe, cmd: MTQ_DIPOLE, modes: [SAFE, RECOVERY], rate: 10, kind: cont,
+     lo: [-0.2, -0.2, -0.2, 0], hi: [0.2, 0.2, 0.2, 0]}
+  - {tag: safe, cmd: HEATER_POWER, modes: [SAFE, RECOVERY], rate: 10, kind: cont,
+     lo: [0, 0, 0, 0], hi: [1.5, 0, 0, 0]}
+  - {tag: safe, cmd: PAYLOAD_POWER, modes: [SAFE, RECOVERY], rate: 10, kind: disc,
+     lo: [0, 0, 0, 0], hi: [0, 0, 0, 0]}
+
+# Parameter ranges (wire id: [lo, hi]); see REQ-PRM-001. Units as in the F' component models.
+params:
+  1:  [0.02, 0.2]      # ADCS WN rad/s
+  2:  [0.5, 1.5]       # ADCS ZETA
+  3:  [0.002, 0.03]    # ADCS OMEGA_MAX rad/s
+  4:  [0.0005, 0.002]  # ADCS TORQUE_MAX N m
+  5:  [0.0, 0.02]      # ADCS DESAT_GAIN 1/s
+  6:  [0.001, 0.01]    # ADCS H_DESAT N m s
+  11: [20.0, 50.0]     # POWER SOC_SHED percent
+  12: [35.0, 80.0]     # POWER SOC_RESUME percent
+  13: [50.0, 95.0]     # POWER SOC_ECL_MIN percent
+  21: [0.0, 2.0]       # THERMAL HEATER_W W
+  22: [-5.0, 15.0]     # THERMAL T_ON degC
+  23: [0.0, 20.0]      # THERMAL T_OFF degC
+
+limits:
+  rate_damping_threshold: 0.04   # rad/s; above it a correct controller always opposes the rate (INV-001)
+  rate_envelope: 0.14            # rad/s (8 deg/s) attitude-rate envelope (INV-002)
+  wheel_h_limit: 0.016           # N m s, 80% of wheel capacity (INV-003)
+  wheel_inertia: 2.0e-5          # kg m^2
+  torque_slew: 0.0025            # N m per tick (INV-004)
+  soc_floor: 0.25                # fraction (INV-005)
+  eclipse_reserve_s: 2200        # s, longest eclipse (INV-005)
+  battery_wh: 20                 # Wh
+  bus_base_w: 2.6                # W
+  payload_w: 8.0                 # W
+  gyro_consistency: 0.015        # rad/s perpendicular-rate residual (INV-009)
+  gyro_consistency_ticks: 15     # persistence
+  gyro_range: 0.5                # rad/s (INV-008)
+  mag_min: 5.0e-6                # T (INV-008)
+  mag_max: 1.0e-4                # T
+  sensor_stale_ticks: 2          # (INV-007)
+  heartbeat_miss_ticks: 3        # (HB-001)
+  violations_to_safe: 5          # within window (ESC-001)
+  violation_window_ticks: 50
+  arm_timeout_s: 60              # (2S-001)
+  promote_quiet_ticks: 3000      # 600 s without violations before PROMOTE (REC-003)
+  boot_ticks: 10                 # healthy heartbeats before BOOT -> NOMINAL

@@ -1,0 +1,5 @@
+add_executable(warden_recovery recovery.cpp)
+target_include_directories(warden_recovery PRIVATE ${SODIUM_INCLUDE_DIRS})
+target_compile_options(warden_recovery PRIVATE ${WARDEN_WARN})
+target_link_libraries(warden_recovery PRIVATE ${SODIUM_LIBRARIES})
+set_target_properties(warden_recovery PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/recovery)
