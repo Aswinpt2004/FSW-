@@ -83,10 +83,29 @@ void sha256hex(const uint8_t* d, size_t n, char* hex) {
     (void)sodium_bin2hex(hex, 65, h, 32);
 }
 
+//! Streaming SHA-256 of a file of any size up to MAX_HASH_CHUNKS * sizeof(g_fbuf) (binaries are larger than
+//! the 1 MiB whole-file buffer used for state files). Bounded loop, no allocation.
 bool fileHex(const char* path, char* hex) {
-    const long n = readAll(path, g_fbuf, sizeof(g_fbuf));
-    if (n < 0) return false;
-    sha256hex(g_fbuf, static_cast<size_t>(n), hex);
+    constexpr int MAX_HASH_CHUNKS = 256;  // 256 MiB
+    const int fd = ::open(path, O_RDONLY | O_CLOEXEC);
+    if (fd < 0) return false;
+    crypto_hash_sha256_state st;
+    (void)crypto_hash_sha256_init(&st);
+    bool ok = false;
+    for (int i = 0; i < MAX_HASH_CHUNKS; i++) {
+        const ssize_t r = ::read(fd, g_fbuf, sizeof(g_fbuf));
+        if (r < 0) break;
+        if (r == 0) {
+            ok = true;
+            break;
+        }
+        (void)crypto_hash_sha256_update(&st, g_fbuf, static_cast<unsigned long long>(r));
+    }
+    (void)::close(fd);
+    if (!ok) return false;
+    uint8_t h[crypto_hash_sha256_BYTES];
+    (void)crypto_hash_sha256_final(&st, h);
+    (void)sodium_bin2hex(hex, 65, h, sizeof(h));
     return true;
 }
 
