@@ -1,0 +1,18 @@
+# Static analysis for the trusted components (guard, safe controller, recovery, launcher).
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-reserved-identifier,
+  cert-*,
+  -cert-err33-c,
+  -cert-dcl37-c,
+  -cert-dcl51-cpp,
+  clang-analyzer-*,
+  misc-no-recursion,
+  misc-redundant-expression,
+  performance-*,
+  readability-misleading-indentation,
+  readability-suspicious-call-argument
+WarningsAsErrors: '*'
+HeaderFilterRegex: '(guard|recovery|safe_controller|tools/wlaunch)/.*'

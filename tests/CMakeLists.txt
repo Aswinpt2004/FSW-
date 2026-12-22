@@ -15,3 +15,10 @@ target_compile_options(guard_tests PRIVATE -Wall -Wextra -Werror)
 target_link_libraries(guard_tests PRIVATE warden_guard_core GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(guard_tests)
+
+add_executable(audit_sample tools/audit_sample.cpp)
+target_link_libraries(audit_sample PRIVATE warden_guard_core)
+add_test(NAME audit_verify_py
+  COMMAND ${Python3_EXECUTABLE} -m pytest -q ${CMAKE_CURRENT_SOURCE_DIR}/tools
+  WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+set_tests_properties(audit_verify_py PROPERTIES ENVIRONMENT "WARDEN_BUILD=${CMAKE_BINARY_DIR}")

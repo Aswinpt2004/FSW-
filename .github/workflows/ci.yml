@@ -1,0 +1,50 @@
+# CI for the trusted components and models. The full fault campaign needs a privileged container
+# (cgroup v2 delegation, per-process users, seccomp) and runs locally via tools/dock.sh; see README.
+name: ci
+on: [push, pull_request]
+jobs:
+  trusted:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build clang clang-tidy cppcheck libsodium-dev libseccomp-dev \
+            libgtest-dev gcovr python3-yaml python3-jsonschema python3-pytest
+      - name: build (gcc, -Werror)
+        run: cmake -S . -B build -G Ninja && cmake --build build
+      - name: unit tests
+        run: ctest --test-dir build --output-on-failure
+      - name: coverage (guard core)
+        run: |
+          cmake -S . -B build-cov -G Ninja -DWARDEN_COVERAGE=ON -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-cov --target guard_tests && ./build-cov/tests/guard_tests
+          gcovr -r . --filter guard/src/core build-cov
+          gcovr -r . --filter guard/src/core --branches --exclude-throw-branches --exclude-unreachable-branches \
+            --fail-under-branch 90 build-cov
+      - name: ASan + UBSan
+        run: |
+          cmake -S . -B build-asan -G Ninja -DWARDEN_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-asan && ./build-asan/tests/guard_tests
+      - name: fuzz (60 s per target)
+        run: |
+          CC=clang CXX=clang++ cmake -S . -B build-fuzz -G Ninja -DWARDEN_FUZZ=ON -DCMAKE_BUILD_TYPE=Debug
+          cmake --build build-fuzz --target fuzz_wire fuzz_policy fuzz_engine
+          mkdir -p corpus/policy && cp build-fuzz/tests/policy.txt corpus/policy/
+          ./build-fuzz/tests/fuzz/fuzz_wire -max_total_time=60
+          ./build-fuzz/tests/fuzz/fuzz_policy -max_total_time=60 corpus/policy
+          ./build-fuzz/tests/fuzz/fuzz_engine -max_total_time=60
+      - name: cppcheck
+        run: cppcheck --enable=warning,style,performance,portability --error-exitcode=1 --inline-suppr
+               --suppress=missingIncludeSystem -I guard/include -I guard/src guard/src safe_controller recovery tools/wlaunch
+      - name: clang-tidy
+        run: clang-tidy -p build guard/src/core/*.cpp guard/src/main.cpp recovery/recovery.cpp tools/wlaunch/wlaunch.cpp
+  tla:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
+      - run: cd docs/tla && java -cp ../../tla2tools.jar tlc2.TLC -deadlock WardenModes.tla

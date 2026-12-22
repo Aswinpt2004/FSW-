@@ -1,0 +1,11 @@
+# libFuzzer targets (configure with CC=clang CXX=clang++ -DWARDEN_FUZZ=ON).
+set(FZ -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=all -g -O1)
+foreach(t fuzz_wire fuzz_policy fuzz_engine)
+  add_executable(${t} ${t}.cpp)
+  target_compile_options(${t} PRIVATE ${FZ})
+  target_link_options(${t} PRIVATE ${FZ})
+  target_link_libraries(${t} PRIVATE warden_guard_core)
+  target_compile_definitions(${t} PRIVATE WARDEN_TEST_POLICY="${CMAKE_BINARY_DIR}/tests/policy.txt")
+endforeach()
+add_dependencies(fuzz_policy test_policy)
+add_dependencies(fuzz_engine test_policy)
