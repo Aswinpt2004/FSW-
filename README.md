@@ -36,12 +36,41 @@ when WARDEN is in place, at acceptable overhead and with few false alarms.* See
 Details: [docs/design.md](docs/design.md), [docs/threat-model.md](docs/threat-model.md),
 [docs/prior-art.md](docs/prior-art.md), [docs/requirements.md](docs/requirements.md).
 
+## Results in one table
+
+| | Plain F´ | WARDEN |
+|---|---|---|
+| Development faults S01–S12 (36 runs each): runs without a hazard | 8/36 | 35/36 |
+| Containment where plain F´ failed (target ≥ 90 %) | — | **27/28 = 96.4 %** |
+| Held-out faults H01–H12, written after the rules were frozen | 15/36 | 33/36 |
+| Held-out containment | — | **18/21 = 85.7 % (target missed)** |
+| Guard decision latency, p99 (target < 5 ms) | — | 0.02 ms |
+| 100 nominal orbits: hazards / hazardous false interventions | 0 / — | 0 / 0 |
+| 100 nominal orbits: intervention episodes per 10 orbits (target < 1) | — | **12.9 (target missed)** |
+
+Details, failures and caveats (including a held-out case, H06, that is a design gap and is counted
+as a failure in the discussion): [docs/results.md](docs/results.md).
+Video walkthrough: [docs/video/warden_explainer.mp4](docs/video/warden_explainer.mp4).
+CubeSat / flight-software background: [docs/cubesat-background.md](docs/cubesat-background.md).
+
 ## Quick start
 
-Requires Docker (Linux container; seccomp, cgroups and multiple users are Linux features).
+Requires Docker and a POSIX shell (Linux, macOS, or **Git Bash on Windows** — in PowerShell run
+`& "C:\Program Files\Git\bin\bash.exe" tools/demo.sh`).
 
 ```sh
-tools/demo.sh            # one-command: build, run demo, run campaign, produce results
+git clone --recursive https://github.com/Aswinpt2004/FSW-.git && cd FSW-
+bash tools/demo.sh                 # build image, F´ and trusted components; unit tests; provision;
+                                   # fly S01 on plain F´ and WARDEN; ground view PNG; audit verification
+bash tools/demo.sh S09_payload_fire 2   # another scenario / seed
+```
+
+Full campaigns (about 40 min each on 6 cores; see docs/results.md "Reproduce"):
+
+```sh
+tools/dock.sh --start
+tools/dock.sh 'python3 tools/campaign.py run --scenarios scenarios/fault/*.yaml --modes plain warden --seeds 1 2 3 --out results/fault --jobs 6'
+tools/dock.sh 'python3 tools/audit_verify.py results/fault/runs/S01_sign_flip/warden_s1/audit.log --head results/fault/runs/S01_sign_flip/warden_s1/audit.head'
 ```
 
 ## Limitations (read these)
@@ -56,6 +85,20 @@ tools/demo.sh            # one-command: build, run demo, run campaign, produce r
 - Results come from a simplified simulator (rigid body, dipole field, single-node thermal); they
   show relative containment, not real-mission performance.
 - No machine learning in the control or guard path.
+- **Missed targets:** held-out containment 85.7 % (< 90 %); detection within 2 control cycles is met
+  only for faults with a direct symptom (commands, crashes) — a control-law sign flip takes ~35–46 s,
+  a slowly drifting or stuck gyro minutes or more.
+- **Invalid policy leaves the spacecraft uncontrolled** (held-out H06): default deny also refuses the
+  safe controller. A policy-independent safe identity is proposed, not implemented.
+- The safe controller can need > 900 s to re-acquire the sun after eclipse when it inherits a high rate.
+- Simulation runs time-accelerated (≤ 40× real time) on a shared host; F´'s own health watchdog
+  occasionally aborted an app under host load, producing false (non-hazardous) SAFE entries.
+- **Too many false interventions in nominal operations** (12.9 per 10 orbits against < 1): mostly the
+  payload battery-budget invariant (INV-005), which is stricter than this power design needs and
+  costs ~9 % of payload sunlight time, plus magnetorquer clamps. 2 of 20 nominal WARDEN runs went SAFE
+  after start-up F´ watchdog aborts that occurred only under WARDEN, likely due to its CPU quota on the core.
+- Binary integrity is only *reported* at start-up, not enforced or restored.
+- Test keys are derived from fixed strings in `tools/provision.py`; never reuse them.
 
 ## Licence
 
