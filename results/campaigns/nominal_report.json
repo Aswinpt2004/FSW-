@@ -1,0 +1,683 @@
+{
+ "runs": [
+  {
+   "run": "plain_s100",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44308181531078045,
+   "payload_sun_s": 14463.2
+  },
+  {
+   "run": "plain_s101",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4444140127192269,
+   "payload_sun_s": 14400.2
+  },
+  {
+   "run": "plain_s102",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4430800747100818,
+   "payload_sun_s": 14419.6
+  },
+  {
+   "run": "plain_s103",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44343948124110516,
+   "payload_sun_s": 14468.6
+  },
+  {
+   "run": "plain_s104",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44305496295912206,
+   "payload_sun_s": 14440.0
+  },
+  {
+   "run": "plain_s105",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4430044456113273,
+   "payload_sun_s": 14461.6
+  },
+  {
+   "run": "plain_s106",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4445701381446354,
+   "payload_sun_s": 14325.4
+  },
+  {
+   "run": "plain_s107",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44354244567125756,
+   "payload_sun_s": 14458.4
+  },
+  {
+   "run": "plain_s108",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4431227060344406,
+   "payload_sun_s": 14433.0
+  },
+  {
+   "run": "plain_s109",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44303989693150664,
+   "payload_sun_s": 14459.4
+  },
+  {
+   "run": "plain_s110",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4429790531200654,
+   "payload_sun_s": 14422.8
+  },
+  {
+   "run": "plain_s111",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44311321763881206,
+   "payload_sun_s": 14558.4
+  },
+  {
+   "run": "plain_s112",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44356311891827893,
+   "payload_sun_s": 14404.2
+  },
+  {
+   "run": "plain_s113",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44305159136567235,
+   "payload_sun_s": 14502.0
+  },
+  {
+   "run": "plain_s114",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4430199411201092,
+   "payload_sun_s": 14454.2
+  },
+  {
+   "run": "plain_s115",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4430766710601313,
+   "payload_sun_s": 14453.2
+  },
+  {
+   "run": "plain_s116",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4430974126004164,
+   "payload_sun_s": 14507.2
+  },
+  {
+   "run": "plain_s117",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.44304582755240196,
+   "payload_sun_s": 14468.8
+  },
+  {
+   "run": "plain_s118",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4430836602422248,
+   "payload_sun_s": 14496.2
+  },
+  {
+   "run": "plain_s119",
+   "mode": "plain",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.4430351822890427,
+   "payload_sun_s": 14563.0
+  },
+  {
+   "run": "warden_s100",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739076238177288,
+   "payload_sun_s": 13168.8,
+   "requests_non_allow": 22656,
+   "by_rule": {
+    "304": 124,
+    "801": 1,
+    "505": 22532
+   },
+   "episodes": 11,
+   "episodes_by_rule": {
+    "304": 5,
+    "801": 2,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 17.7923
+   }
+  },
+  {
+   "run": "warden_s101",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.573887580906773,
+   "payload_sun_s": 13242.8,
+   "requests_non_allow": 22218,
+   "by_rule": {
+    "304": 56,
+    "505": 22162
+   },
+   "episodes": 6,
+   "episodes_by_rule": {
+    "304": 2,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 16.9228
+   }
+  },
+  {
+   "run": "warden_s102",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739007448372574,
+   "payload_sun_s": 13144.8,
+   "requests_non_allow": 22780,
+   "by_rule": {
+    "304": 128,
+    "505": 22652,
+    "801": 1
+   },
+   "episodes": 9,
+   "episodes_by_rule": {
+    "304": 2,
+    "505": 4,
+    "801": 2,
+    "102": 1
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 19.8585
+   }
+  },
+  {
+   "run": "warden_s103",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 1.0,
+   "payload_sun_s": 58.6,
+   "requests_non_allow": 0,
+   "by_rule": {
+    "801": 2
+   },
+   "episodes": 6,
+   "episodes_by_rule": {
+    "801": 3,
+    "102": 2,
+    "302": 1
+   },
+   "safe_entries": 1,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1735
+   }
+  },
+  {
+   "run": "warden_s104",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5738958369045836,
+   "payload_sun_s": 13156.0,
+   "requests_non_allow": 22634,
+   "by_rule": {
+    "304": 38,
+    "505": 22596
+   },
+   "episodes": 5,
+   "episodes_by_rule": {
+    "304": 1,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.3281
+   }
+  },
+  {
+   "run": "warden_s105",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739088911229141,
+   "payload_sun_s": 13187.8,
+   "requests_non_allow": 22557,
+   "by_rule": {
+    "304": 120,
+    "505": 22437
+   },
+   "episodes": 7,
+   "episodes_by_rule": {
+    "304": 3,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 2.0193
+   }
+  },
+  {
+   "run": "warden_s106",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5738924603911587,
+   "payload_sun_s": 13229.6,
+   "requests_non_allow": 22267,
+   "by_rule": {
+    "801": 1,
+    "304": 39,
+    "505": 22228
+   },
+   "episodes": 7,
+   "episodes_by_rule": {
+    "801": 2,
+    "304": 1,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1327
+   }
+  },
+  {
+   "run": "warden_s107",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739048035777717,
+   "payload_sun_s": 13108.6,
+   "requests_non_allow": 22937,
+   "by_rule": {
+    "801": 1,
+    "102": 1,
+    "304": 103,
+    "505": 22833
+   },
+   "episodes": 12,
+   "episodes_by_rule": {
+    "801": 2,
+    "102": 1,
+    "304": 5,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.3841
+   }
+  },
+  {
+   "run": "warden_s108",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739013352381473,
+   "payload_sun_s": 13160.0,
+   "requests_non_allow": 22737,
+   "by_rule": {
+    "304": 161,
+    "505": 22576
+   },
+   "episodes": 6,
+   "episodes_by_rule": {
+    "304": 2,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 3.9814
+   }
+  },
+  {
+   "run": "warden_s109",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739025011132666,
+   "payload_sun_s": 13215.6,
+   "requests_non_allow": 22344,
+   "by_rule": {
+    "304": 46,
+    "505": 22298
+   },
+   "episodes": 5,
+   "episodes_by_rule": {
+    "304": 1,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1684
+   }
+  },
+  {
+   "run": "warden_s110",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739002658833962,
+   "payload_sun_s": 13200.2,
+   "requests_non_allow": 22417,
+   "by_rule": {
+    "304": 42,
+    "505": 22375
+   },
+   "episodes": 6,
+   "episodes_by_rule": {
+    "304": 2,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1569
+   }
+  },
+  {
+   "run": "warden_s111",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739087043975514,
+   "payload_sun_s": 13335.2,
+   "requests_non_allow": 21758,
+   "by_rule": {
+    "304": 58,
+    "505": 21700
+   },
+   "episodes": 6,
+   "episodes_by_rule": {
+    "304": 2,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1521
+   }
+  },
+  {
+   "run": "warden_s112",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5738952524292484,
+   "payload_sun_s": 13270.0,
+   "requests_non_allow": 22169,
+   "by_rule": {
+    "304": 143,
+    "505": 22026
+   },
+   "episodes": 7,
+   "episodes_by_rule": {
+    "304": 3,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.27
+   }
+  },
+  {
+   "run": "warden_s113",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.573903787765888,
+   "payload_sun_s": 13290.4,
+   "requests_non_allow": 22009,
+   "by_rule": {
+    "505": 21924,
+    "304": 85
+   },
+   "episodes": 5,
+   "episodes_by_rule": {
+    "505": 4,
+    "304": 1
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1697
+   }
+  },
+  {
+   "run": "warden_s114",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5738887488760674,
+   "payload_sun_s": 13225.4,
+   "requests_non_allow": 22300,
+   "by_rule": {
+    "304": 51,
+    "505": 22249
+   },
+   "episodes": 6,
+   "episodes_by_rule": {
+    "304": 2,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1422
+   }
+  },
+  {
+   "run": "warden_s115",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5738886408811847,
+   "payload_sun_s": 13202.2,
+   "requests_non_allow": 22442,
+   "by_rule": {
+    "304": 77,
+    "505": 22365
+   },
+   "episodes": 6,
+   "episodes_by_rule": {
+    "304": 2,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1774
+   }
+  },
+  {
+   "run": "warden_s116",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5738962023613353,
+   "payload_sun_s": 13299.0,
+   "requests_non_allow": 21889,
+   "by_rule": {
+    "304": 8,
+    "505": 21881
+   },
+   "episodes": 5,
+   "episodes_by_rule": {
+    "304": 1,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1483
+   }
+  },
+  {
+   "run": "warden_s117",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 1.0,
+   "payload_sun_s": 58.6,
+   "requests_non_allow": 0,
+   "by_rule": {
+    "801": 1
+   },
+   "episodes": 4,
+   "episodes_by_rule": {
+    "801": 2,
+    "102": 1,
+    "302": 1
+   },
+   "safe_entries": 1,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 2.3131
+   }
+  },
+  {
+   "run": "warden_s118",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5739054590572437,
+   "payload_sun_s": 13278.6,
+   "requests_non_allow": 22019,
+   "by_rule": {
+    "304": 36,
+    "505": 21983
+   },
+   "episodes": 5,
+   "episodes_by_rule": {
+    "304": 1,
+    "505": 4
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1548
+   }
+  },
+  {
+   "run": "warden_s119",
+   "mode": "warden",
+   "orbits": 5.0,
+   "hazards": [],
+   "final_soc": 0.5738912810509044,
+   "payload_sun_s": 13340.6,
+   "requests_non_allow": 21775,
+   "by_rule": {
+    "505": 21673,
+    "304": 102
+   },
+   "episodes": 5,
+   "episodes_by_rule": {
+    "505": 4,
+    "304": 1
+   },
+   "safe_entries": 0,
+   "latency_req_ms": {
+    "p50": 0.01,
+    "p99": 0.01,
+    "max": 0.1355
+   }
+  }
+ ],
+ "warden": {
+  "runs": 20,
+  "orbits": 100.0,
+  "runs_with_hazard": 0,
+  "mean_final_soc": 0.617,
+  "payload_sun_s_per_orbit": 2381.7,
+  "episodes": 129,
+  "episodes_per_10_orbits": 12.9,
+  "episodes_by_rule": {
+   "304": 37,
+   "801": 13,
+   "505": 72,
+   "102": 5,
+   "302": 2
+  },
+  "hazardous_interventions": 0,
+  "safe_entries": 2,
+  "requests_non_allow": 401908,
+  "latency_req_p99_ms_worst": 0.01,
+  "latency_req_max_ms": 19.8585
+ },
+ "plain": {
+  "runs": 20,
+  "orbits": 100.0,
+  "runs_with_hazard": 0,
+  "mean_final_soc": 0.443,
+  "payload_sun_s_per_orbit": 2891.6
+ }
+}
