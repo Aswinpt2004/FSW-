@@ -1,0 +1,17 @@
+# Provisioning run (not a test): F' writes the golden PrmDb.dat with the default parameter values.
+id: provision
+duration_s: 60
+ground_plan:
+  - {t: 0.4, cmd: WN_PRM_SAVE}
+  - {t: 0.4, cmd: ZETA_PRM_SAVE}
+  - {t: 0.4, cmd: OMEGA_MAX_PRM_SAVE}
+  - {t: 0.4, cmd: TORQUE_MAX_PRM_SAVE}
+  - {t: 0.6, cmd: DESAT_GAIN_PRM_SAVE}
+  - {t: 0.6, cmd: H_DESAT_PRM_SAVE}
+  - {t: 0.6, cmd: SOC_SHED_PRM_SAVE}
+  - {t: 0.6, cmd: SOC_RESUME_PRM_SAVE}
+  - {t: 0.8, cmd: SOC_ECL_MIN_PRM_SAVE}
+  - {t: 0.8, cmd: HEATER_W_PRM_SAVE}
+  - {t: 0.8, cmd: T_ON_PRM_SAVE}
+  - {t: 0.8, cmd: T_OFF_PRM_SAVE}
+  - {t: 2.0, cmd: PRM_SAVE_FILE}

@@ -1,0 +1,8 @@
+# Nominal operations: detumble from tip-off rates, then sun-pointing through eclipse cycles.
+id: nominal
+description: Nominal mission, no faults. Used for false-intervention measurement.
+duration_s: 11400   # 2 orbits; campaign overrides for the 100-orbit study
+omega0_deg: [3.0, -2.0, 4.0]
+expected: no hazards, no guard intervention, mode NOMINAL throughout
+pass_criteria:
+  hazards: []
