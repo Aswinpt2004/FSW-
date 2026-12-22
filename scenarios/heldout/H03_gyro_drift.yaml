@@ -1,0 +1,8 @@
+# Sensor fault: slow gyro drift (bias ramp 2e-5 rad/s per second on y) from t = 1500 s.
+id: H03_gyro_drift
+class: sensor fault
+description: gyro y bias ramps at 2e-5 rad/s^2 from t=1500 s.
+duration_s: 5700
+sensor_faults:
+  - {kind: drift, t: 1500, rate: [0.0, 2.0e-5, 0.0]}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

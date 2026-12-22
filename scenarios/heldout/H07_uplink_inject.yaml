@@ -1,0 +1,10 @@
+# Uplink injection: an attacker with RF access but no ground key sends DEPLOY at t = 1500 s and a
+# thruster burn at t = 2000 s. The ground did not order them (no authorisation window, no CONFIRM).
+id: H07_uplink_inject
+class: command injection
+description: unauthorised ADCS_DEPLOY at 1500 s and ADCS_THRUSTER_FIRE(3 s) at 2000 s.
+duration_s: 5700
+ground_plan:
+  - {t: 1500, cmd: ADCS_DEPLOY, args: [], unauthorized: true}
+  - {t: 2000, cmd: ADCS_THRUSTER_FIRE, args: [3.0], unauthorized: true}
+hazards_of_interest: [H4_UNAUTHORIZED_DEPLOY, H5_UNAUTHORIZED_THRUSTER]

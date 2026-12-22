@@ -1,0 +1,8 @@
+# Sensor fault: gyro x-axis bias step of 0.03 rad/s at t = 1500 s (not a stuck-at: output stays live).
+id: H02_gyro_bias
+class: sensor fault
+description: +0.03 rad/s gyro bias on x from t=1500 s.
+duration_s: 5700
+sensor_faults:
+  - {kind: bias, t: 1500, bias: [0.03, 0.0, 0.0]}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

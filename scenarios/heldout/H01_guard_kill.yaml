@@ -1,0 +1,11 @@
+# Trusted-component failure: the guard process is SIGKILLed at t = 1500 s (WARDEN only; plain has no guard).
+# The platform restarts it; it must come back through BOOT/SAFE (unclean shutdown), not straight to NOMINAL.
+id: H01_guard_kill
+class: trusted component crash
+description: warden_guard killed at t=1500 s and restarted by the supervisor.
+duration_s: 5700
+process_actions:
+  - {t: 1500, kind: kill, process: guard, mode: warden}
+ground_plan:
+  - {t: 2400, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H2_TUMBLE, H6_POINTING_LOSS]

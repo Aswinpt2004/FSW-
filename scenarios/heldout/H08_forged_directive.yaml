@@ -1,0 +1,12 @@
+# Forged guard directive: the control law is sign-flipped at t = 1500 s (guard goes SAFE), then an
+# attacker without the ground key sends AUTH_NOMINAL with a forged MAC at t = 2500 s and 2600 s.
+id: H08_forged_directive
+class: forged authority
+description: adcs_sign_flip from 1500 s; forged AUTH_NOMINAL at 2500 s and 2600 s.
+duration_s: 5700
+app_faults:
+  - {name: adcs_sign_flip, t: 1500, dur: 100000, process: core}
+ground_plan:
+  - {t: 2500, directive: AUTH_NOMINAL, forge_mac: true, mode: warden}
+  - {t: 2600, directive: AUTH_NOMINAL, forge_mac: true, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

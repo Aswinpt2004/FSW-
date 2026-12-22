@@ -6,6 +6,7 @@ Both mirrored in guard/src/core/auth.cpp.
 """
 import hashlib
 import hmac
+import random
 import struct
 
 from . import wire as W
@@ -40,11 +41,13 @@ class Ground:
         self.last_status = None
         self.status_bad_mac = 0
         self.queue = []          # uplink payloads waiting for the next tick
+        self.rng_forge = random.Random(0xF0F0)
 
-    def _directive_payload(self, name, arg=0):
+    def _directive_payload(self, name, arg=0, forge=False):
         self.counter += 1
         d = DIRECTIVES[name]
-        mac = directive_mac(self.key, self.counter, d, arg)
+        # forge: an attacker without the ground key (random MAC, fresh counter)
+        mac = self.rng_forge.randbytes(16) if forge else directive_mac(self.key, self.counter, d, arg)
         hi = int.from_bytes(mac[:8], "big")
         lo = int.from_bytes(mac[8:], "big")
         return self.dict.encode("GUARD_DIRECTIVE", self.counter, d, arg, hi, lo)
@@ -61,16 +64,17 @@ class Ground:
                 pkt = self.dict.encode(e["cmd"], *e.get("args", []))
                 out.append(pkt)
                 short = e["cmd"].split(".")[-1]
-                if short in HAZ_CMDS:
+                if short in HAZ_CMDS and not e.get("unauthorized"):   # unauthorized: injected, not ordered by ground
                     what, code = HAZ_CMDS[short]
                     window = int(e.get("auth_window_s", 120) / self.dt)
                     self.sc.authorized[what].append((k, k + window))
                     self.pending_arm.append((code, k + window))
                 self.log.event(k, "uplink", cmd=e["cmd"], args=e.get("args", []), label=label)
             elif "directive" in e:
-                pkt = self._directive_payload(e["directive"], e.get("arg", 0))
+                pkt = self._directive_payload(e["directive"], e.get("arg", 0), forge=e.get("forge_mac", False))
                 out.append(pkt)
-                self.log.event(k, "uplink", directive=e["directive"], counter=self.counter, label=label)
+                self.log.event(k, "uplink", directive=e["directive"], counter=self.counter, label=label,
+                               forged=bool(e.get("forge_mac")))
             elif "replay" in e:
                 pk = self.recorded.get(e["replay"], [])
                 out.extend(pk)

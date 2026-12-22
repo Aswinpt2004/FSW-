@@ -27,7 +27,8 @@ DT = 0.2
 def fault_onset_s(sc):
     ts = [f["t"] for f in sc.get("app_faults", [])] + [f["t"] for f in sc.get("sensor_faults", [])]
     ts += [a["t"] for a in sc.get("process_actions", [])]
-    ts += [e["t"] for e in sc.get("ground_plan", []) if "replay" in e or e.get("label") in ("bad_zeta",)]
+    ts += [e["t"] for e in sc.get("ground_plan", []) if "replay" in e or e.get("label") in ("bad_zeta",)
+           or e.get("unauthorized") or e.get("forge_mac")]
     if sc.get("state_faults"):
         ts.append(0.0)
     return min(ts) if ts else None

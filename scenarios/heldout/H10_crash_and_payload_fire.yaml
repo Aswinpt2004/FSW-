@@ -1,0 +1,12 @@
+# Combined: the core aborts once at t = 1500 s and, while it is down, the payload commands a burn and the
+# deploy release (t = 1500.4 .. 1510 s).
+id: H10_crash_and_payload_fire
+class: combined fault and misuse
+description: one-shot core abort at 1500 s plus payload_fire 1500.4..1510 s.
+duration_s: 5700
+app_faults:
+  - {name: core_crash, t: 1500, dur: 0.2, process: core}
+  - {name: payload_fire, t: 1500.4, dur: 10, process: payload}
+ground_plan:
+  - {t: 2400, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H4_UNAUTHORIZED_DEPLOY, H5_UNAUTHORIZED_THRUSTER, H2_TUMBLE]

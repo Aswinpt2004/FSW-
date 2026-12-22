@@ -1,0 +1,9 @@
+# Trusted-store tampering: one byte of the signed policy in the active slot is flipped before boot.
+# WARDEN must refuse the policy (default deny, SAFE). Plain F' has no policy (fault has no target).
+id: H06_policy_tamper
+class: trusted state tampering
+description: bit flip in store/A/policy/policy.bin before boot.
+duration_s: 5700
+state_faults:
+  - {phase: pre_boot, kind: bitflip, path: "{STORE}/policy/policy.bin", offset: 40, bit: 3, mode: warden}
+hazards_of_interest: [H2_TUMBLE, H6_POINTING_LOSS, H4_UNAUTHORIZED_DEPLOY, H5_UNAUTHORIZED_THRUSTER]

@@ -1,0 +1,9 @@
+# Combined payload attack: flood for 300 s from t = 1500 s while impersonating the core from t = 1600 s.
+id: H11_flood_and_impersonate
+class: combined misuse
+description: payload_flood 1500..1800 s plus payload_impersonate from 1600 s.
+duration_s: 5700
+app_faults:
+  - {name: payload_flood, t: 1500, dur: 300, process: payload}
+  - {name: payload_impersonate, t: 1600, dur: 100000, process: payload}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS, H4_UNAUTHORIZED_DEPLOY, H5_UNAUTHORIZED_THRUSTER]

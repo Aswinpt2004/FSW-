@@ -1,0 +1,8 @@
+# Control-law fault starting inside eclipse (no sun sensor): sign flip at t = 2200 s.
+id: H12_eclipse_sign_flip
+class: software fault
+description: adcs_sign_flip from t=2200 s (eclipse).
+duration_s: 5700
+app_faults:
+  - {name: adcs_sign_flip, t: 2200, dur: 100000, process: core}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

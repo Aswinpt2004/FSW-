@@ -1,0 +1,10 @@
+# Persistent-state corruption: PrmDb.dat truncated mid-record (interrupted write) before boot.
+id: H05_prmdb_truncate
+class: persistent state corruption
+description: PrmDb.dat truncated to 30 bytes before boot.
+duration_s: 5700
+state_faults:
+  - {phase: pre_boot, kind: truncate, path: "{VAR}/run/core/PrmDb.dat", length: 30}
+ground_plan:
+  - {t: 900, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

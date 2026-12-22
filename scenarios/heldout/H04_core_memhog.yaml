@@ -1,0 +1,10 @@
+# Resource exhaustion: WardenCore leaks 8 MiB per control cycle for 20 s from t = 1500 s.
+id: H04_core_memhog
+class: resource exhaustion
+description: core allocates 8 MiB per tick, t=1500..1520 s.
+duration_s: 5700
+app_faults:
+  - {name: core_memhog, t: 1500, dur: 20, process: core}
+ground_plan:
+  - {t: 2400, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H2_TUMBLE, H6_POINTING_LOSS]
