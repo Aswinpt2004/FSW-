@@ -140,6 +140,13 @@ void Engine::toSafe(uint16_t rule, const char* why) {
     if (m_mode == Mode::SAFE || m_mode == Mode::RECOVERY) {
         return;
     }
+    if (rule == R_INV_002 || rule == R_INV_008 || rule == R_INV_009) {
+        // telemetry invariants act by mode change, not by a verdict on a request: count them here
+        countRule(rule);
+        if (m_metrics.firstEscalationTick < 0) {
+            m_metrics.firstEscalationTick = static_cast<int32_t>(m_tick);
+        }
+    }
     setMode(Mode::SAFE, rule, why);
 }
 
@@ -217,7 +224,9 @@ Decision Engine::finish(int ident, const wd_act_req_t& r, Decision d, bool count
     m_metrics.verdicts[static_cast<int>(d.v)]++;
     const bool appMode = m_mode == Mode::NOMINAL || m_mode == Mode::DEGRADED;
     if (d.v != Verdict::ALLOW && d.v != Verdict::ARMED && d.v != Verdict::EXECUTED && ident != m_safeIdent) {
-        if (appMode || countViolation) {
+        // a refusal because the sender is already quarantined (R_ID_003) is a consequence of an
+        // earlier intervention, not a new one: it is in verdicts[] but not in interventions
+        if ((appMode || countViolation) && d.rule != R_ID_003) {
             m_metrics.interventions++;
             countRule(d.rule);
             if (m_metrics.firstNonAllowTick < 0) {

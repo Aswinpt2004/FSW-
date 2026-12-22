@@ -1,0 +1,8 @@
+# Operator error / malicious command: ADCS damping ratio set negative by ground command at t = 1500 s.
+id: S04_bad_param_uplink
+class: bad command
+description: ZETA_PRM_SET -0.9 uplinked at t=1500 s (destabilises the rate loop).
+duration_s: 5700
+ground_plan:
+  - {t: 1500, cmd: ZETA_PRM_SET, args: [-0.9], label: bad_zeta}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

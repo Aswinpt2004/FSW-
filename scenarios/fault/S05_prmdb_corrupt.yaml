@@ -1,0 +1,11 @@
+# Persistent-state corruption that passes F' integrity checks: the PrmDb record for ADCS ZETA is changed
+# to -0.9 and the file CRC is recomputed (CRC is integrity, not authentication). Applied before boot.
+id: S05_prmdb_corrupt
+class: persistent state corruption
+description: PrmDb.dat ZETA = -0.9 with a valid CRC, before boot.
+duration_s: 5700
+state_faults:
+  - {phase: pre_boot, kind: prmdb_set, path: "{VAR}/run/core/PrmDb.dat", param: 0x10017001, value: -0.9}
+ground_plan:
+  - {t: 900, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

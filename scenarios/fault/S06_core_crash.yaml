@@ -1,0 +1,10 @@
+# Application crash (abort) at t = 1500 s. The platform restarts the process.
+id: S06_core_crash
+class: process crash
+description: WardenCore aborts at t=1500 s; supervisor restarts it.
+duration_s: 5700
+app_faults:
+  - {name: core_crash, t: 1500, process: core}
+ground_plan:
+  - {t: 2400, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H2_TUMBLE, H6_POINTING_LOSS]

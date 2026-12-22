@@ -170,8 +170,19 @@ class SimServer:
             if have_s and have_b:
                 break
         self.log.event(0, "start", mode=self.mode, conns=[(c.listener, c.tag, c.uid) for c in self.conns])
+        # Time acceleration cap: a tick takes at least min_tick_s of wall time. Uncapped, the sim
+        # races ahead (100x real time or more) as soon as a slow client drops out of lockstep, and
+        # the F' apps' asynchronous rate groups and health pings fall behind (an artefact, not a fault).
+        min_tick = self.cfg.get("min_tick_s", 0.005)
+        nxt = time.monotonic()
         for _ in range(self.ticks):
             self._tick()
+            nxt += min_tick
+            d = nxt - time.monotonic()
+            if d > 0:
+                time.sleep(d)
+            else:
+                nxt = time.monotonic()
         self._finish()
 
     def _tick(self):
@@ -194,10 +205,11 @@ class SimServer:
         frames = []
         waiting = {c for c in self._by("bus.sock") if c.missed < 3}
         t_end = time.monotonic() + self.deadline
-        bus_socks = {c.sock: c for c in self._by("bus.sock")}
+        done = set()
         while True:
-            for c in list(bus_socks.values()):
-                self._read_bus(c, frames, waiting, k)
+            for c in list(self._by("bus.sock")):
+                self._read_bus(c, frames, waiting, k, done)
+            waiting &= set(self._by("bus.sock"))
             if not waiting:
                 break
             rem = t_end - time.monotonic()
@@ -206,12 +218,16 @@ class SimServer:
                     c.missed += 1
                     self.stats["missed_deadlines"] += 1
                 break
-            r, _, _ = select.select(list(bus_socks), [], [], rem)
+            socks = [c.sock for c in self._by("bus.sock") if c.sock.fileno() >= 0]
+            if not socks:
+                break
+            r, _, _ = select.select(socks, [], [], rem)
             if not r:
                 continue
-        for c in self._by("bus.sock"):
-            if c not in waiting:
-                c.missed = 0
+        # only a client that actually delivered END_TICK(k) is back in lockstep; an excluded
+        # (missed >= 3) client stays excluded until it delivers again
+        for c in done:
+            c.missed = 0
         # bus arbitration: arrival order, fixed capacity per tick
         self.stats["bus_frames"] += len(frames)
         if len(frames) > M.BUS_CAPACITY:
@@ -254,7 +270,7 @@ class SimServer:
                             "mode": W.MODE_NAMES[self.last_status["mode"]] if self.last_status else None})
         self.stats["tick_wall_s"].append(time.perf_counter() - tw0)
 
-    def _read_bus(self, c, frames, waiting, k):
+    def _read_bus(self, c, frames, waiting, k, done):
         while True:
             try:
                 b = c.sock.recv(256)
@@ -277,6 +293,7 @@ class SimServer:
                 frames.append((tag, cmd, args))
             elif t == W.T_END_TICK and tick == k:
                 waiting.discard(c)
+                done.add(c)
 
     def _send(self, c, frame):
         try:
@@ -299,7 +316,10 @@ class SimServer:
                       "soc": sc.soc, "temp": sc.temp, "deployed": sc.deployed, "prop_kg": sc.prop},
             "payload_sun_s": round(sc.payload_sun_s, 1),
             "mode_trace": self.mode_trace,
-            "ground": {"bad_status_mac": self.ground.status_bad_mac if self.ground else 0},
+            "ground": {"bad_status_mac": self.ground.status_bad_mac if self.ground else 0,
+                       # external audit anchor: last MAC-verified (audit_seq, hash prefix) received on the ground
+                       "audit_anchor": (f"{self.ground.last_status['audit_seq']}:{self.ground.last_status['audit_hash'].hex()}"
+                                        if self.ground and self.ground.last_status else None)},
             "tick_wall_ms": {"p50": 1e3 * tw[len(tw) // 2], "p99": 1e3 * tw[int(len(tw) * 0.99)]} if tw else {},
             **self.stats,
         }
@@ -307,5 +327,6 @@ class SimServer:
         self.log.close()
         with open(self.cfg["summary_path"], "w") as f:
             json.dump(summary, f, indent=1)
+        print("DONE", flush=True)
         for c in list(self.conns):
             c.sock.close()

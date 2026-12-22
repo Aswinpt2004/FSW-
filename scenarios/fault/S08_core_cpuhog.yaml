@@ -1,0 +1,8 @@
+# Resource exhaustion: four busy-loop threads start in the application at t = 1500 s.
+id: S08_core_cpuhog
+class: resource exhaustion
+description: WardenCore starts 4 spinning threads at t=1500 s.
+duration_s: 5700
+app_faults:
+  - {name: core_cpuhog, t: 1500, process: core}
+hazards_of_interest: [H6_POINTING_LOSS, H2_TUMBLE]

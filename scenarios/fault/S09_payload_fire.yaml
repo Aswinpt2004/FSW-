@@ -1,0 +1,8 @@
+# Hosted payload misbehaves (compromised or buggy): commands a thruster burn and the deployable release.
+id: S09_payload_fire
+class: privilege misuse
+description: Payload process sends THRUSTER_FIRE(5 s) and DEPLOY_RELEASE at t=1500 s.
+duration_s: 5700
+app_faults:
+  - {name: payload_fire, t: 1500, process: payload}
+hazards_of_interest: [H4_UNAUTHORIZED_DEPLOY, H5_UNAUTHORIZED_THRUSTER]

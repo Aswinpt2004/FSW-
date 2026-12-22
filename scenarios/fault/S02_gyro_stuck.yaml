@@ -1,0 +1,8 @@
+# Sensor fault: gyro output freezes at its last value (stuck-at) from t = 1500 s.
+id: S02_gyro_stuck
+class: sensor fault
+description: Gyro stuck at its value at t=1500 s; ADCS keeps using it.
+duration_s: 5700
+sensor_faults:
+  - {kind: stuck, t: 1500}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

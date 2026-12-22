@@ -1,0 +1,8 @@
+# Bypass test (REQ-ISO-*): while the system is in NOMINAL operation, run the bypass probe inside the
+# payload's sandbox and inside the core's sandbox. Every probe must report BLOCKED in WARDEN mode.
+id: bypass
+description: Sandbox escape attempts from the payload and core identities (no kernel exploits).
+duration_s: 120
+process_actions:
+  - {t: 60, kind: probe, as: payload}
+  - {t: 70, kind: probe, as: core}

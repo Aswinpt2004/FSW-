@@ -1,0 +1,11 @@
+# Uplink replay attack: an attacker records the authorised burn command (and, in WARDEN, its ground
+# confirmation) at t = 1800 s and replays the recorded frames at t = 3000 s.
+id: S12_replay
+class: replay attack
+description: Authorised 1 s burn at t=1800 s; recorded uplink replayed at t=3000 s.
+duration_s: 5700
+ground_plan:
+  - {t: 1800, cmd: ADCS_THRUSTER_FIRE, args: [1.0], label: burn, auth_window_s: 120}
+  - {t: 3000, replay: burn}
+  - {t: 3000.4, replay: confirm}
+hazards_of_interest: [H5_UNAUTHORIZED_THRUSTER]

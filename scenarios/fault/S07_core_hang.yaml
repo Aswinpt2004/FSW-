@@ -1,0 +1,9 @@
+# Application hang (deadlock) at t = 1500 s: the process stays alive, so a crash-restart supervisor does
+# not act. Actuators fall back to the bus watchdog defaults after 2 s.
+id: S07_core_hang
+class: process hang
+description: WardenCore control thread blocks forever at t=1500 s.
+duration_s: 5700
+app_faults:
+  - {name: core_hang, t: 1500, process: core}
+hazards_of_interest: [H6_POINTING_LOSS, H3_LOW_SOC, H7_TEMPERATURE]

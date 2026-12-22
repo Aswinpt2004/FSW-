@@ -177,7 +177,7 @@ class Run:
         rec = os.path.join(self.var, "recovery")       # restore counter: written by recovery, read by the guard
         os.makedirs(rec)
         os.chown(rec, uid("w_recovery"), gid("w_guard"))
-        os.chmod(rec, 0o750)
+        os.chmod(rec, 0o2750)                         # setgid: status file inherits group w_guard
         os.chmod(keys, 0o755)
         for k, owner in (("ground.key", "w_guard"), ("onboard.key", "w_recovery")):
             os.chown(os.path.join(keys, k), uid(owner), gid(owner))
@@ -209,6 +209,22 @@ class Run:
             data[off:off + len(bytes.fromhex(f["hex"]))] = bytes.fromhex(f["hex"])
         elif kind == "truncate":
             data = data[:f["length"]]
+        elif kind == "prmdb_set":
+            # F' v4.4.2 PrmDb: CRC32 (BE) = ~crc32(bytes[4:]), then records 0xA5, size u32 BE, id u32 BE, value
+            # (Svc/PrmDb/PrmDbImpl.cpp). Rewrites one F32 value and recomputes the CRC so F' accepts the file.
+            import struct, zlib
+            i, found = 4, False
+            while i + 9 <= len(data):
+                size = struct.unpack(">I", data[i + 1:i + 5])[0]
+                pid = struct.unpack(">I", data[i + 5:i + 9])[0]
+                if pid == int(f["param"]) and size == 8:
+                    data[i + 9:i + 13] = struct.pack(">f", float(f["value"]))
+                    found = True
+                i += 5 + size
+            if not found:
+                self.events.append({"state_fault": kind, "path": path, "result": "param not found"})
+                return
+            data[0:4] = struct.pack(">I", ~zlib.crc32(bytes(data[4:])) & 0xFFFFFFFF)
         st = os.stat(path)
         with open(path, "wb") as fh:
             fh.write(data)
@@ -351,6 +367,7 @@ class Run:
         simp.stdin.write(b"\n")
         simp.stdin.flush()
         t0 = time.time()
+        sim_done = False
         while True:
             try:
                 ln = lines.get(timeout=0.02)
@@ -358,13 +375,15 @@ class Run:
                 ln = ""
             if ln is None:
                 break
+            if ln.startswith("DONE"):
+                sim_done = True   # simulator is closing its sockets: stop supervising
             if ln.startswith("ACTION "):
                 self.do_action(json.loads(ln[7:]))
                 simp.stdin.write(b"ACK\n")
                 simp.stdin.flush()
             self.broker()
             # supervise (not after the simulator has finished)
-            for name in ([] if simp.poll() is not None else list(self.procs)):
+            for name in ([] if (sim_done or simp.poll() is not None) else list(self.procs)):
                 if name == "sim":
                     continue
                 p = self.procs[name]
@@ -394,7 +413,24 @@ class Run:
                 p.wait()
         elif kind == "state_fault":
             self.apply_state_fault(a)
+        elif kind == "probe":
+            self.probe(a.get("as", "payload"))
         self.events.append({"action": a})
+
+    def probe(self, name):
+        """Run tools/bypass_probe.py with exactly the sandbox of application `name` (user, groups, seccomp, cgroup)."""
+        user, groups, prof, _ = SANDBOX[name]
+        if self.mode == "plain":
+            user, groups, prof = "w_core", "w_sensors,w_apps", "none"
+        cg = os.path.join(self.cgdir, name)
+        g = self.procs.get("guard")
+        outp = os.path.join(self.out, f"probe_{name}.json")
+        cmd = [BIN["wlaunch"], "--cgroup", cg, "--user", user, "--seccomp", prof, "--groups", groups,
+               "--cpus", self.cpu, "--", PY, "-I", os.path.join(ROOT, "tools", "bypass_probe.py"), "--run", self.run,
+               "--var", self.var, "--cg", cg, "--guard-pid", str(g.pid if g else 0), "--out", outp]
+        r = subprocess.run(cmd, capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
+        self.events.append({"probe": name, "rc": r.returncode, "out": r.stdout.strip()[-600:],
+                            "err": r.stderr.strip()[-600:]})
 
     def stop(self):
         for name, p in self.procs.items():

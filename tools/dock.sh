@@ -12,5 +12,5 @@ if [[ "${1:-}" == "--start" ]]; then
   exit 0
 fi
 MSYS_NO_PATHCONV=1 docker exec "$NAME" bash -c \
-  "rsync -a --delete --exclude 'build*/' --exclude '.git/' --exclude 'results/runs/' --exclude 'fprime-app/build-*' \
-     --exclude '__pycache__/' --filter 'P build*/' --filter 'P fprime-app/build-*' --filter 'P results/runs/' /src/ /work/ && cd /work && $*"
+  "rsync -a --delete --exclude 'build*/' --exclude '.git/' --exclude '/results/' --exclude 'fprime-app/build-*' \
+     --exclude '__pycache__/' --filter 'P build*/' --filter 'P fprime-app/build-*' --filter 'P /results/' /src/ /work/ && cd /work && $*"

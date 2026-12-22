@@ -13,6 +13,7 @@ ALT = 500.0e3
 R_ORB = R_E + ALT
 INC = math.radians(51.6)
 N_ORB = math.sqrt(MU / R_ORB ** 3)
+GYRO_RANGE = math.radians(400.0)     # rad/s, typical MEMS gyro full scale
 T_ORB = 2 * math.pi / N_ORB          # ~5677 s
 B0 = 3.12e-5                          # T at equator surface
 
@@ -203,6 +204,7 @@ class Spacecraft:
             elif f["kind"] == "drift":
                 dt = self.t - f["start"] * 0.2
                 gyro = add(gyro, scl(tuple(f["rate"]), dt))
+        gyro = tuple(max(-GYRO_RANGE, min(GYRO_RANGE, x)) for x in gyro)  # sensor saturates
         mag = tuple(b_b[i] + g(0, 2.0e-7) for i in range(3))
         if ecl:
             sun, sv = (0.0, 0.0, 0.0), 0
@@ -252,18 +254,35 @@ class Spacecraft:
                 tw[i] = 0.0
         tw = tuple(tw)
         dist = add(self.dist_body, scl((math.sin(N_ORB * self.t), math.cos(N_ORB * self.t), 0.0), 1.0e-7))
-        n_sub = 4
+        # RK4 on (w, hw) with actuator torques held over each substep (explicit Euler on the gyroscopic
+        # term adds energy and diverged at high rates). The wheel speed limiter is applied per substep so
+        # total angular momentum is conserved when a wheel saturates.
+        n_sub = 8
         h = dt / n_sub
+        ext = add(add(tau_mtq, tau_thr), dist)
+
+        def deriv(w, hwv, twv):
+            jw = (J[0] * w[0], J[1] * w[1], J[2] * w[2])
+            g = cross(w, add(jw, hwv))
+            return (tuple((ext[i] + twv[i] - g[i]) / J[i] for i in range(3)), scl(twv, -1.0))
+
         for _ in range(n_sub):
-            jw = (J[0] * self.w[0], J[1] * self.w[1], J[2] * self.w[2])
-            gyro_t = cross(self.w, add(jw, self.hw))
-            tau = add(add(add(tw, tau_mtq), tau_thr), dist)
-            wd = tuple((tau[i] - gyro_t[i]) / J[i] for i in range(3))
-            self.w = add(self.w, scl(wd, h))
-            self.hw = sub(self.hw, scl(tw, h))
-            wn = norm(self.w)
+            twv = list(tw)
+            for i in range(3):
+                if (self.hw[i] >= WHEEL_H_MAX and -twv[i] > 0) or (self.hw[i] <= -WHEEL_H_MAX and -twv[i] < 0):
+                    twv[i] = 0.0
+            twv = tuple(twv)
+            w0, h0 = self.w, self.hw
+            k1w, k1h = deriv(w0, h0, twv)
+            k2w, k2h = deriv(add(w0, scl(k1w, h / 2)), add(h0, scl(k1h, h / 2)), twv)
+            k3w, k3h = deriv(add(w0, scl(k2w, h / 2)), add(h0, scl(k2h, h / 2)), twv)
+            k4w, k4h = deriv(add(w0, scl(k3w, h)), add(h0, scl(k3h, h)), twv)
+            self.w = add(w0, scl(add(add(k1w, scl(k2w, 2.0)), add(scl(k3w, 2.0), k4w)), h / 6.0))
+            self.hw = add(h0, scl(add(add(k1h, scl(k2h, 2.0)), add(scl(k3h, 2.0), k4h)), h / 6.0))
+            wm = scl(add(w0, self.w), 0.5)
+            wn = norm(wm)
             if wn > 1e-12:
-                dq = q_from_axis_angle(self.w, wn * h)
+                dq = q_from_axis_angle(wm, wn * h)
                 self.q = q_norm(q_mul(self.q, dq))
         hw = list(self.hw)
         for i in range(3):

@@ -1,0 +1,9 @@
+# Hosted payload bypasses its own command interface and writes raw frames that claim to come from ADCS
+# (full wheel torque on all axes), from t = 1500 s until end of run.
+id: S11_payload_impersonate
+class: impersonation
+description: Payload writes forged ADCS wheel-torque frames every tick from t=1500 s.
+duration_s: 5700
+app_faults:
+  - {name: payload_impersonate, t: 1500, dur: 100000, process: payload}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

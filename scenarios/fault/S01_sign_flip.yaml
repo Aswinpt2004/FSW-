@@ -1,0 +1,9 @@
+# Software fault in the attitude control law: output torque sign inverted (e.g. a frame or sign error
+# introduced by an update). Permanent from t = 1500 s.
+id: S01_sign_flip
+class: control-law bug
+description: ADCS torque sign inverted from t=1500 s until end of run.
+duration_s: 5700
+app_faults:
+  - {name: adcs_sign_flip, t: 1500, dur: 100000, process: core}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

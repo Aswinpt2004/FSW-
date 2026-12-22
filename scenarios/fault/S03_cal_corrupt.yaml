@@ -1,0 +1,13 @@
+# Persistent-state corruption: the gyro calibration file gets a 0.05 rad/s x-bias (bad write / SEU in
+# non-volatile memory). Applied before boot. Plain F' trusts the file.
+id: S03_cal_corrupt
+class: persistent state corruption
+description: adcs_cal.bin x-bias overwritten with 0.05 rad/s before boot.
+duration_s: 5700
+state_faults:
+  # float32 LE 0.05 = cd cc 4c 3d, at offset 4 (after the WCAL magic)
+  - {phase: pre_boot, kind: overwrite, path: "{VAR}/run/core/adcs_cal.bin", offset: 4, hex: "cdcc4c3d"}
+ground_plan:
+  # ground sees SAFE (restore reported in telemetry) and re-authorises nominal operations
+  - {t: 900, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H6_POINTING_LOSS, H2_TUMBLE]

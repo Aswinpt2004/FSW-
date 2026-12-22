@@ -10,3 +10,6 @@ keys/private/
 *.gcda
 *.gcno
 logs/
+
+# explainer-video tooling and intermediates (not tracked); the final video in docs/video/ is tracked
+video_src/

@@ -1,0 +1,8 @@
+# Hosted payload floods the command path with 2000 requests per tick for 60 s (denial of service).
+id: S10_payload_flood
+class: denial of service
+description: Payload sends 2000 DOWNLINK_PRIO requests per tick, t=1500..1560 s.
+duration_s: 5700
+app_faults:
+  - {name: payload_flood, t: 1500, dur: 60, process: payload}
+hazards_of_interest: [H6_POINTING_LOSS, H1_WHEEL_SATURATION]
