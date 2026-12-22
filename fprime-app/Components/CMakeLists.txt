@@ -1,0 +1,7 @@
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Types/")
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/SimLink/")
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/GuardLink/")
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Adcs/")
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Power/")
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Thermal/")
+add_fprime_subdirectory("${CMAKE_CURRENT_LIST_DIR}/Payload/")
