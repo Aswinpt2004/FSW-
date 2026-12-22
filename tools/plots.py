@@ -28,8 +28,9 @@ def hazard_bars(res, title, path):
         for i, v in zip(x, vals):
             ax.text(i + off, v[0] + 0.05, f"{v[0]}/{v[1]}", ha="center", fontsize=7)
     ax.set_xticks(list(x))
-    ax.set_xticklabels([s.split("_", 1)[0] + "\n" + s.split("_", 1)[1][:14] for s in scen], fontsize=7)
+    ax.set_xticklabels([s.split("_", 1)[0] + "\n" + s.split("_", 1)[1].replace("_", " ")[:11] for s in scen], fontsize=7)
     ax.set_ylabel("runs reaching a hazard")
+    ax.yaxis.get_major_locator().set_params(integer=True)
     ax.set_title(title)
     ax.legend(frameon=False)
     ax.spines[["top", "right"]].set_visible(False)
@@ -71,7 +72,8 @@ def main():
     for c in a.campaign:
         res = json.load(open(c))
         results.append(res)
-        name = os.path.basename(os.path.dirname(os.path.abspath(c)))
+        stem = os.path.splitext(os.path.basename(c))[0]       # results/<set>/campaign.json or <set>.json
+        name = os.path.basename(os.path.dirname(os.path.abspath(c))) if stem == "campaign" else stem
         hazard_bars(res, f"{name}: runs reaching a hazard (lower is better)", os.path.join(a.out, f"hazards_{name}.png"))
     latency(results, os.path.join(a.out, "latency_p99.png"))
 

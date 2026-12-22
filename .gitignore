@@ -5,6 +5,7 @@ fprime-app/fprime/
 *.pyc
 .venv/
 results/runs/
+results/demo/
 keys/private/
 *.profraw
 *.gcda
