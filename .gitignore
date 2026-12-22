@@ -1,0 +1,12 @@
+build*/
+fprime-app/build-*/
+fprime-app/fprime/
+**/__pycache__/
+*.pyc
+.venv/
+results/runs/
+keys/private/
+*.profraw
+*.gcda
+*.gcno
+logs/
