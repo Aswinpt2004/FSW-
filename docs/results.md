@@ -177,6 +177,85 @@ worked**: binaries (1.8 MB) exceeded a 1 MiB buffer, so every run logged "binary
 launcher only reports that result (REQ-REC-004), so no campaign outcome depended on it. After the fix (built after all campaigns): unmodified binaries
 verify with rc 0, and appending one byte to `WardenPayload` gives rc 3 "binary hash mismatch".
 
+## 9. v2 rules (git tag `rules-frozen-v2`)
+
+Sections 1–8 are the v1 results and stay as reported. v2 was built to address the v1 misses and was
+frozen before a second held-out set (H13–H24) was written.
+
+**What changed from v1 to v2.**
+
+* Guard:
+  * With an invalid policy, the guard now denies everything except a compiled-in safe-controller
+    identity (REQ-POL-006, rule 1002). Previously nothing could drive the actuators.
+  * INV-005 now budgets the payload only until it can be shed (60 s). The SoC threshold fell from
+    0.574 to 0.336.
+  * A value within float rounding of a policy bound is snapped to the bound and is not counted as a
+    clamp (REQ-CAP-004).
+* Safe controller: damps the body rate with the wheels also during B-dot.
+* Recovery tool: the binary hash check is per application and is enforced; a mismatching
+  application is not started.
+* Harness:
+  * the core's CPU quota was raised from 40 % to 80 %;
+  * the simulated ground re-sends AUTH_NOMINAL while the spacecraft is not NOMINAL;
+  * the simulator stops waiting for a client after 2 failed rejoins.
+* Report: the nominal report no longer counts the safe controller's own commands as episodes.
+  Recomputed this way, v1's figure is 12.7 instead of 12.9 per 10 orbits.
+
+**Results, 3 seeds per scenario, 6 parallel jobs.**
+
+| Campaign | Plain hazard runs | WARDEN hazard runs | Containment | File |
+|---|---|---|---|---|
+| Development set S01–S12 (seen) | 28/36 | 0/36 | 28/28 = 100 % | rulesv2_fault.json |
+| **Held-out set 2 H13–H24** (written after the freeze) | 19/36 | 0/36 | **19/19 = 100 %** | rulesv2_heldout2.json |
+| Held-out set 1 H01–H12, re-run (now seen, not held-out) | 21/36 | 0/36 | 21/21 = 100 % | rulesv2_heldout1_seen.json |
+
+Held-out set 2 also misses the detection-time target:
+
+* H13 (gyro stuck): INV-009 detected the fault 400–1,300 s after it started.
+* H14 (gyro bias): SAFE 4 s after the fault.
+* H23 (sign flip + crash): SAFE 34–41 s after the fault.
+* H18 (heater threshold changed within its allowed range): never detected. No hazard occurred in
+  either mode.
+* H17 and H22 (bad parameters before boot): SAFE at boot, so payload time fell to 2,658 s against
+  3,558 s on plain F´.
+
+On held-out set 1, H03 is detected only after 1,690–2,170 s.
+
+**Nominal operations v2 (100 orbits per mode, 20 runs × 5 orbits, seeds 100–119).**
+Files: rulesv2_nominal.json and rulesv2_nominal_report.json.
+
+| | Plain F´ | WARDEN v1 | WARDEN v2 | Target |
+|---|---|---|---|---|
+| Runs with a hazard | 0/20 | 0/20 | **1/20** | 0 hazardous false interventions — **missed** |
+| Interventions per 10 orbits | — | 12.7 | **2.6** | < 1 — **missed** |
+| False SAFE entries | — | 2 | 2 | — |
+| Payload sun time per orbit | 2,892 s | 2,382 s | 2,654 s | — |
+| Mean final SoC | 0.443 | 0.617 | 0.487 | — |
+
+By rule, the 26 v2 episodes were:
+
+* 20 heartbeat misses (801);
+* 2 rate limit (303);
+* 2 not permitted in mode (302);
+* 2 stale tick (102).
+
+The heartbeat misses in seeds 100, 101 and 102 occurred at the same tick (≈ 46,860, t ≈ 9,370 s).
+Those runs ran in parallel, which points to a host stall that affected all of them at once.
+Seed 105 entered SAFE at start-up because the F´ core missed heartbeats (the start-up issue seen in v1).
+
+**The hazard (seed 101): a design flaw in WARDEN.** The guard's tick loop stalled at tick 46,857.
+Meanwhile, the clients sent commands for later ticks. The guard took that burst as rate-limit
+violations (rule 303) and moved to DEGRADED. It then quarantined the safe controller (rule 901), and
+a core heartbeat miss took it to SAFE. That left SAFE mode with no controller. The pointing error grew
+from 30° to 97° after eclipse, and H6 (more than 900 s off-sun) followed at t = 10,492 s.
+
+There are two flaws:
+
+1. A host stall is counted as a command flood.
+2. The guard can quarantine the only identity that SAFE mode depends on.
+
+Neither is fixed in v2; see todo.md.
+
 ## Reproduce
 
 ```sh
