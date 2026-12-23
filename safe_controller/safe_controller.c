@@ -3,7 +3,7 @@
  * Sensors used: magnetometer, sun sensor, wheel speeds, battery temperature. The gyro is NOT used.
  *   - rate estimate from vector derivatives (least squares over mag and sun directions)
  *   - B-dot detumble on magnetorquers while the estimated rate is high
- *   - sun acquisition of +Z with low-gain wheel torque (sunlit), rate damping only in eclipse
+ *   - wheel rate damping at all times; sun acquisition of +Z added when B-dot is off and sunlit
  *   - cross-product momentum management on magnetorquers
  *   - load shedding: payload off; heater by simple thermostat at reduced power
  * Output goes to the guard (app.sock); the guard forwards it only in BOOT/SAFE/RECOVERY.
@@ -238,9 +238,11 @@ int main(int argc, char** argv) {
                 m[i] = sat(-K_DESAT * c[i] / (bn * bn), M_MAX);
             }
         }
-        if (have && !bdot) {
+        if (have) {
+            /* v2: wheel rate damping always (also during B-dot); the sun-pointing term only once B-dot is off.
+             * v1 damped with wheels only after B-dot ended, which delayed sun re-acquisition after eclipse. */
             float e[3] = {0.0f, 0.0f, 0.0f};
-            if (s.sun_valid) {
+            if (s.sun_valid && !bdot) {
                 const float z[3] = {0.0f, 0.0f, 1.0f};
                 cross(z, su, e);  /* rotation axis that brings +Z onto the sun */
                 if (su[2] < 0.0f) {

@@ -34,11 +34,12 @@ Verification status refers to the state at the time of the last results report (
 
 | ID | Rule | Requirement | Implementation | Verification |
 |---|---|---|---|---|
-| REQ-POL-001 | R-POL-001 (1001) | Default deny: anything not in the policy is rejected; with no valid policy the guard is SAFE and accepts no application. | `Engine::init`, `onRequest` | `EngineTest.InvalidPolicyIsDefaultDenyAndSafe`; the first WARDEN integration run (policy missing → SAFE, all peers refused) |
+| REQ-POL-001 | R-POL-001 (1001) | Default deny: anything not in the policy is rejected; with no valid policy the guard is SAFE and accepts no application (except the fallback in REQ-POL-006). | `Engine::init`, `onRequest` | `EngineTest.InvalidPolicyIsDefaultDenyAndSafe`; the first WARDEN integration run (policy missing → SAFE, all peers refused) |
 | REQ-POL-002 | R-POL-001 | The policy is Ed25519-signed by the ground; the guard verifies the signature before parsing. | `main.cpp loadPolicy`, `auth.cpp` | `Auth.Ed25519AndHashAndNonce`; held-out policy-tamper scenario |
 | REQ-POL-003 | R-POL-001 | The parser is strict (bounded size/lines, printable ASCII, unique names/tags/users/caps/params, all limits present, unknown statements rejected) and never allocates. | `core/policy.cpp` | `Policy.*` (6 tests), fuzz `fuzz_policy` |
 | REQ-POL-004 | R-POL-001 | Policy version must not be lower than the highest version accepted before (anti-rollback, persisted). | `loadPolicy` | held-out policy-rollback scenario |
 | REQ-POL-005 | — | The source policy is validated against `policy/policy.schema.json` before compiling. | `tools/policy_compile.py` | provisioning |
+| REQ-POL-006 | R-POL-002 (1002) | *(v2)* With no valid policy the guard accepts exactly one compiled-in identity, the safe controller (user `w_safe`, tag `safe`), for wheel torque, magnetorquer dipole and heater power within compiled-in limits equal to the policy's safe capabilities, and payload power off; continuous values are clamped, payload-on is rejected. Everyone else stays denied. | `Engine::onFallbackRequest`, `endTickFallback`, `main.cpp acceptAll` | `EngineTest.InvalidPolicyFallbackSafe*`; held-out policy-tamper scenarios |
 
 ## Capabilities (REQ-CAP) and parameters (REQ-PRM)
 
@@ -47,7 +48,7 @@ Verification status refers to the state at the time of the last results report (
 | REQ-CAP-001 | R-CAP-001 (301) | A (tag, command) pair without a capability is rejected and counted. | `NoCapabilityThenRepeatedViolationsGoSafe`, S09 |
 | REQ-CAP-002 | R-CAP-002 (302) | Commands are allowed only in the modes listed for the capability; in SAFE/RECOVERY/BOOT application requests are expected to be refused and are not counted. | `ModeMaskInDegraded`, `SafeModeRejectionsAreRateLimitedInAudit` |
 | REQ-CAP-003 | R-CAP-003 (303) | Each capability has a token-bucket rate limit (burst = 1 s). | `PayloadFloodIsRateLimitedThenQuarantined`, S10 |
-| REQ-CAP-004 | R-CAP-004 (304) | Arguments outside the policy range: continuous commands are CLAMPed, discrete commands are REJECTed (never clamped). | `ContinuousClampedDiscreteRejected` |
+| REQ-CAP-004 | R-CAP-004 (304) | Arguments outside the policy range: continuous commands are CLAMPed, discrete commands are REJECTed (never clamped). *(v2)* A continuous value within float rounding of a bound (relative 1e-5) is set to the bound without a verdict. | `ContinuousClampedDiscreteRejected` |
 | REQ-CAP-005 | R-CAP-005 (305) | Non-finite arguments are rejected (NaN passes every `<`/`>` comparison). | `ModeRequestStaleAndNonFinite` (bug found and fixed by this test) |
 | REQ-PRM-001 | R-PRM-001 (601) | Parameter changes reported by applications must use a known id and a value inside the policy range; every accepted change is logged. Note: F´ applies the parameter inside the application; the guard sees an advisory report and relies on invariants for protection. | `ParamSet`, `ParamValueAboveRangeAndDeployOutput`, S04 |
 | REQ-MODE-001 | R-MODE-001 (701) | Applications cannot request a mode change. | `ModeRequestStaleAndNonFinite` |
@@ -60,7 +61,7 @@ Verification status refers to the state at the time of the last results report (
 | REQ-INV-002 | R-INV-002 (502) | Body rate above `rate_envelope` (0.14 rad/s) → SAFE. | Beyond what nominal detumble needs. | `Inv002RateEnvelope` |
 | REQ-INV-003 | R-INV-003 (503) | Wheel torque that would drive a wheel's momentum beyond `wheel_h_limit` (80 %) is clamped to zero on that axis. | Prevents wheel saturation (H1). | `Inv003WheelMomentumAndInv004Slew` |
 | REQ-INV-004 | R-INV-004 (504) | Wheel torque change per tick is limited to `torque_slew`. | Bounds actuator stress from erratic output. | `Inv003WheelMomentumAndInv004Slew` |
-| REQ-INV-005 | R-INV-005 (505) | Payload power ON only if the battery keeps the eclipse reserve above `soc_floor`; rejected (held OFF), not counted. | Power safety (H3). | `Inv005PayloadPowerBudget` |
+| REQ-INV-005 | R-INV-005 (505) | Payload power ON only if, with the payload shed, the battery keeps the bus through the longest eclipse above `soc_floor` (*v2:* need = bus·eclipse_reserve + payload·60 s; v1 charged the payload for the whole eclipse); rejected (held OFF), not counted. | Power safety (H3). | `Inv005PayloadPowerBudget` |
 | REQ-INV-007 | R-INV-007 | (reserved) Sensor data staleness is enforced by the lockstep loop and R-IPC-002. | | |
 | REQ-INV-008 | R-INV-008 (508) | Magnetometer magnitude outside [mag_min, mag_max] or gyro outside ±gyro_range for 2 ticks → SAFE. | Physically impossible readings. | `Inv008SensorRange`, `Inv008GyroOutOfRangeHitsEnvelopeFirst`, `MagTooStrongAndEclipseEstimator` |
 | REQ-INV-009 | R-INV-009 (509) | The gyro's component perpendicular to the magnetic field (and to the sun vector when lit) must agree with the rate derived from vector derivatives within `gyro_consistency` for `gyro_consistency_ticks`; otherwise latch a gyro fault → SAFE; AUTH_NOMINAL is refused while latched. | Independent check of the sensor the application controller depends on. | `Inv009ConsistentGyroNoFault`, `Inv009StuckGyroDetected`, `BootBlockedByGyroFault`, S02 |
@@ -97,7 +98,7 @@ Verification status refers to the state at the time of the last results report (
 | REQ-REC-001 | R-REC-001 (1201) | Before each application start, working copies of persistent state are compared with the active slot's authenticated manifest and restored on mismatch; the other slot is used if the active one fails its own check. An unexpected restore puts the guard in SAFE. | S03, S05; `UnexpectedRestoreGoesSafe` |
 | REQ-REC-002 | R-REC-002 (1202) | Ground RECOVER (from SAFE) → RECOVERY → restore → SAFE. Never directly to NOMINAL. | `RecoverAndPromote`, TLA+ `RecoveryNeverToNominal` |
 | REQ-REC-003 | R-REC-002 | PROMOTE only by ground directive, in NOMINAL, with no violation in the last `promote_quiet_ticks`; never automatic. | `RecoverAndPromote`, TLA+ `PromoteOnlyQuietNominal` |
-| REQ-REC-004 | — | Binary hashes are checked against the manifest at each start (reported; restoring binaries from a read-only image is not implemented). | recovery.log in every WARDEN run |
+| REQ-REC-004 | — | Binary hashes are checked against the manifest at each start. *(v2)* A mismatch is enforced: the launcher does not start that application (the guard then goes SAFE for a critical one); restoring binaries from a read-only image is not implemented. | recovery.log in every WARDEN run |
 
 ## Audit (REQ-AUD) and authentication (REQ-AUTH)
 
@@ -114,7 +115,7 @@ Verification status refers to the state at the time of the last results report (
 | ID | Requirement | Verification |
 |---|---|---|
 | REQ-SAFE-001 | Dissimilar implementation: C99, separate process and user, no code shared with the F´ application, does not use the gyro. | code review (`safe_controller/safe_controller.c`) |
-| REQ-SAFE-002 | Detumbles with B-dot and acquires the sun with low-gain wheel torque (≤ 1 mN m) using a rate estimate from vector derivatives. | S01, S02, S07 (attitude after SAFE) |
+| REQ-SAFE-002 | Detumbles with B-dot and acquires the sun with low-gain wheel torque (≤ 1 mN m) using a rate estimate from vector derivatives. *(v2)* Wheel rate damping runs alongside B-dot; the pointing term is added once B-dot is off. | S01, S02, S07 (attitude after SAFE) |
 | REQ-SAFE-003 | Sheds load (payload off) and keeps a heater thermostat. | H3/H7 absent in SAFE runs |
 | REQ-SAFE-004 | Momentum management with magnetorquers (cross-product law). | H1 absent in SAFE runs |
 

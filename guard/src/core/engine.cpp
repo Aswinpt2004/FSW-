@@ -21,6 +21,8 @@ constexpr float EXEC_MAX_RATE = 0.02f;       // rad/s, execute-time re-validatio
 constexpr float DAMP_TOL = 0.05f;            // cos tolerance for INV-001
 constexpr float EMA_A = 0.8f;
 constexpr int RANGE_PERSIST = 2;
+constexpr float PAYLOAD_SHED_S = 60.0f;      // v2 INV-005: payload draw budgeted until the guard can shed it
+constexpr float RANGE_REL_TOL = 1.0e-5f;     // v2 REQ-CAP-004: float rounding at a policy bound is not a clamp
 
 float dot3(const float* a, const float* b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
 float norm3(const float* a) { return std::sqrt(dot3(a, a)); }
@@ -68,7 +70,8 @@ void Engine::init(const Policy* policy, const BootInfo& boot, AuditSink* sink, c
     m_mode = Mode::BOOT;
     if (policy == nullptr || !boot.policyValid) {
         m_policyValid = false;
-        toSafe(R_POL_001, "policy invalid: default deny");
+        m_safeIdent = FALLBACK_SAFE_IDENT;  // its decisions are not interventions
+        toSafe(R_POL_001, "policy invalid: default deny except compiled-in safe controller");
         return;
     }
     m_policy = *policy;
@@ -98,6 +101,8 @@ void Engine::audit(int ident, uint16_t cmd, Verdict v, uint16_t rule, const floa
     const char* name = "guard";
     if (ident >= 0 && m_policyValid && ident < m_policy.nids) {
         name = m_policy.ids[ident].name;
+    } else if (!m_policyValid && ident == FALLBACK_SAFE_IDENT) {
+        name = "safe-fallback";
     } else if (ident == -2) {
         name = "ground";
     }
@@ -276,8 +281,11 @@ bool Engine::criticalAlive() const {
 }
 
 bool Engine::waitingFor(int ident) const {
-    if (ident < 0 || ident >= MAX_IDENT || !m_policyValid) {
+    if (ident < 0 || ident >= MAX_IDENT) {
         return false;
+    }
+    if (!m_policyValid) {
+        return ident == FALLBACK_SAFE_IDENT && m_id[ident].connected && !m_id[ident].dead && !m_id[ident].hbThisTick;
     }
     return m_policy.ids[ident].heartbeat && m_id[ident].connected && !m_id[ident].dead && !m_id[ident].hbThisTick;
 }
@@ -435,9 +443,12 @@ bool Engine::checkInvariants(int ident, const Capability& cap, Decision& d) {
         return false;
     }
     if (cap.cmd == WD_C_PAYLOAD_POWER && d.applied[0] > 0.5f) {
-        // INV-005: payload may draw power only if the battery keeps the eclipse reserve above the floor
+        // INV-005 (v2): payload may draw power only while shedding it would still leave the bus enough
+        // energy for the longest eclipse above the floor. The guard re-evaluates every request and sheds
+        // the payload at once when the budget is not met, so the payload is charged only for
+        // PAYLOAD_SHED_S, not for a whole eclipse (v1 did that and held SoC near 0.57 for no benefit).
         const float availJ = (m_s.soc - L.soc_floor) * L.battery_wh * 3600.0f;
-        const float needJ = (L.bus_base_w + L.payload_w) * L.eclipse_reserve_s;
+        const float needJ = L.bus_base_w * L.eclipse_reserve_s + L.payload_w * PAYLOAD_SHED_S;
         if (m_s.soc < L.soc_floor || availJ < needJ) {
             d.v = Verdict::REJECT;
             d.rule = R_INV_005;
@@ -457,9 +468,7 @@ Decision Engine::onRequest(int ident, const wd_act_req_t& r) {
         d.applied[i] = r.args[i];
     }
     if (!m_policyValid) {
-        d.v = Verdict::REJECT;
-        d.rule = R_POL_001;
-        return finish(-1, r, d, false);
+        return onFallbackRequest(ident, r, d);
     }
     if (r.cmd == WD_C_NONE || r.cmd > WD_C_CMD_MAX) {
         d.v = Verdict::REJECT;  // defensive: the frame parser already rejects these
@@ -525,6 +534,16 @@ Decision Engine::onRequest(int ident, const wd_act_req_t& r) {
     // policy argument ranges
     bool outOfRange = false;
     for (int i = 0; i < 4; i++) {
+        if (cap->continuous) {
+            // a value within float rounding of a bound is set to the bound without a verdict
+            const float tl = RANGE_REL_TOL * (std::fabs(cap->lo[i]) > 1.0f ? std::fabs(cap->lo[i]) : 1.0f);
+            const float th = RANGE_REL_TOL * (std::fabs(cap->hi[i]) > 1.0f ? std::fabs(cap->hi[i]) : 1.0f);
+            if (d.applied[i] < cap->lo[i] && d.applied[i] >= cap->lo[i] - tl) {
+                d.applied[i] = cap->lo[i];
+            } else if (d.applied[i] > cap->hi[i] && d.applied[i] <= cap->hi[i] + th) {
+                d.applied[i] = cap->hi[i];
+            }
+        }
         if (d.applied[i] < cap->lo[i] || d.applied[i] > cap->hi[i]) {
             outOfRange = true;
             if (cap->continuous) {
@@ -589,6 +608,78 @@ Decision Engine::onRequest(int ident, const wd_act_req_t& r) {
         std::memcpy(s.args, d.applied, sizeof(s.args));  // rejected continuous/power requests hold the safe value
     }
     return finish(ident, r, d, counted);
+}
+
+// ------------------------------------------------------------------ invalid-policy fallback (REQ-POL-006)
+
+Decision Engine::onFallbackRequest(int ident, const wd_act_req_t& r, Decision d) {
+    // precondition: !m_policyValid. Default deny for everyone except the compiled-in safe identity,
+    // which may command only the safe-mode actuator set within compiled-in limits.
+    d.v = Verdict::REJECT;
+    d.rule = R_POL_001;
+    if (ident != FALLBACK_SAFE_IDENT || std::strncmp(r.tag, FALLBACK_SAFE_TAG, NAME_LEN) != 0) {
+        return finish(-1, r, d, false);
+    }
+    const int slot = slotFor(r.cmd);
+    if (slot < 0 || slot > S_PAYLOAD || !allFinite(d.applied, 4)) {
+        return finish(-1, r, d, false);
+    }
+    float lim[3] = {FALLBACK_WHEEL_MAX, FALLBACK_WHEEL_MAX, FALLBACK_WHEEL_MAX};
+    if (slot == S_MTQ) {
+        lim[0] = lim[1] = lim[2] = FALLBACK_MTQ_MAX;
+    }
+    float lo[4] = {-lim[0], -lim[1], -lim[2], 0.0f};
+    float hi[4] = {lim[0], lim[1], lim[2], 0.0f};
+    if (slot == S_HEATER) {
+        lo[0] = 0.0f;
+        hi[0] = FALLBACK_HEATER_MAX;
+        lo[1] = lo[2] = hi[1] = hi[2] = 0.0f;
+    } else if (slot == S_PAYLOAD) {
+        lo[0] = lo[1] = lo[2] = hi[0] = hi[1] = hi[2] = 0.0f;
+    }
+    d.v = Verdict::ALLOW;
+    d.rule = R_NONE;
+    for (int i = 0; i < 4; i++) {
+        if (d.applied[i] < lo[i] || d.applied[i] > hi[i]) {
+            if (slot == S_PAYLOAD) {
+                d.v = Verdict::REJECT;  // discrete: never clamped; payload stays off
+                d.rule = R_POL_002;
+                d.applied[0] = d.applied[1] = d.applied[2] = d.applied[3] = 0.0f;
+                break;
+            }
+            d.applied[i] = d.applied[i] < lo[i] ? lo[i] : hi[i];
+            d.v = Verdict::CLAMP;
+            d.rule = R_POL_002;
+        }
+    }
+    m_safeSlot[slot].set = true;
+    std::memcpy(m_safeSlot[slot].args, d.applied, sizeof(m_safeSlot[slot].args));
+    return finish(ident, r, d, false);
+}
+
+void Engine::endTickFallback(Output& out) {
+    IdentState& s = m_id[FALLBACK_SAFE_IDENT];
+    if (!s.hbThisTick && s.connected) {
+        s.missed++;
+        if (!s.dead && s.missed >= FALLBACK_HB_MISS) {
+            s.dead = true;
+            audit(FALLBACK_SAFE_IDENT, 0, Verdict::ESCALATE, R_HB_001, nullptr, "missed heartbeats");
+        }
+    }
+    for (int i = S_WHEEL; i <= S_HEATER; i++) {
+        if (m_safeSlot[i].set) {
+            static const uint16_t CMDS[3] = {WD_C_WHEEL_TORQUE, WD_C_MTQ_DIPOLE, WD_C_HEATER_POWER};
+            out.cmds[out.n].cmd = CMDS[i];
+            std::memcpy(out.cmds[out.n].args, m_safeSlot[i].args, sizeof(m_safeSlot[i].args));
+            out.n++;
+        }
+    }
+    out.cmds[out.n].cmd = WD_C_PAYLOAD_POWER;  // load shedding: payload always off
+    std::memset(out.cmds[out.n].args, 0, sizeof(out.cmds[out.n].args));
+    out.n++;
+    if (m_tick % SUMMARY_TICKS == 0U) {
+        summarize();
+    }
 }
 
 void Engine::onMalformed(int ident) {
@@ -745,10 +836,8 @@ void Engine::shutdownClean() { audit(-1, 0, Verdict::ALLOW, R_NONE, nullptr, "gu
 // ------------------------------------------------------------------ end of tick
 
 void Engine::summarize() {
-    if (!m_policyValid) {
-        return;
-    }
-    for (int i = 0; i < m_policy.nids; i++) {
+    const int nids = m_policyValid ? m_policy.nids : FALLBACK_SAFE_IDENT + 1;
+    for (int i = 0; i < nids; i++) {
         for (int c = 0; c <= WD_C_CMD_MAX; c++) {
             if (m_allowCount[i][c] > 0U) {
                 char d[48];
@@ -769,10 +858,7 @@ void Engine::summarize() {
 void Engine::endTick(Output& out) {
     out.n = 0;
     if (!m_policyValid) {
-        // default deny: only the safe controller's... none is trusted without a policy; hold payload off
-        out.cmds[out.n].cmd = WD_C_PAYLOAD_POWER;
-        std::memset(out.cmds[out.n].args, 0, sizeof(out.cmds[out.n].args));
-        out.n++;
+        endTickFallback(out);
         return;
     }
     const Limits& L = m_policy.lim;

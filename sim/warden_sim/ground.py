@@ -16,6 +16,10 @@ DIRECTIVES = {"CONFIRM": W.D_CONFIRM, "AUTH_NOMINAL": W.D_AUTH_NOMINAL, "ENTER_S
 HAZ_CMDS = {"ADCS_THRUSTER_FIRE": ("thruster", W.C_THRUSTER_FIRE), "ADCS_DEPLOY": ("deploy", W.C_DEPLOY_RELEASE)}
 
 
+AUTH_RETRY_TICKS = 300   # 60 s between re-sends
+AUTH_RETRIES = 5
+
+
 def directive_mac(key, counter, directive, arg):
     msg = b"WDIR" + struct.pack("<IBI", counter, directive, arg)
     return hmac.new(key, msg, hashlib.sha256).digest()[:16]
@@ -42,6 +46,8 @@ class Ground:
         self.status_bad_mac = 0
         self.queue = []          # uplink payloads waiting for the next tick
         self.rng_forge = random.Random(0xF0F0)
+        # v2: an operator re-sends AUTH_NOMINAL (fresh counter) while telemetry does not show NOMINAL
+        self.auth_retry = None   # [next_tick, retries_left]
 
     def _directive_payload(self, name, arg=0, forge=False):
         self.counter += 1
@@ -56,6 +62,15 @@ class Ground:
         """Return list of F' command packets to uplink this tick."""
         out, self.queue = self.queue, []
         t = k * self.dt
+        if self.auth_retry and k >= self.auth_retry[0]:
+            st = self.last_status
+            if st is not None and st["mode"] == W.M_NOMINAL:
+                self.auth_retry = None
+            else:
+                out.append(self._directive_payload("AUTH_NOMINAL"))
+                self.log.event(k, "uplink", directive="AUTH_NOMINAL", counter=self.counter, retry=True)
+                self.auth_retry[1] -= 1
+                self.auth_retry = [k + AUTH_RETRY_TICKS, self.auth_retry[1]] if self.auth_retry[1] > 0 else None
         while self.idx < len(self.plan) and self.plan[self.idx]["t"] <= t + 1e-9:
             e = self.plan[self.idx]
             self.idx += 1
@@ -75,6 +90,8 @@ class Ground:
                 out.append(pkt)
                 self.log.event(k, "uplink", directive=e["directive"], counter=self.counter, label=label,
                                forged=bool(e.get("forge_mac")))
+                if e["directive"] == "AUTH_NOMINAL" and not e.get("forge_mac") and not e.get("no_retry"):
+                    self.auth_retry = [k + AUTH_RETRY_TICKS, AUTH_RETRIES]
             elif "replay" in e:
                 pk = self.recorded.get(e["replay"], [])
                 out.extend(pk)

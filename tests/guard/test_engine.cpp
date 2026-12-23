@@ -140,6 +140,75 @@ TEST_F(EngineTest, InvalidPolicyIsDefaultDenyAndSafe) {
     EXPECT_GE(au.count(R_POL_001), 1);
 }
 
+// REQ-POL-006: with an invalid policy only the compiled-in safe identity (FALLBACK_SAFE_IDENT, tag
+// "safe") may drive the safe-mode actuators, within compiled-in limits; everyone else stays denied.
+TEST_F(EngineTest, InvalidPolicyFallbackSafeDrivesActuators) {
+    init(false);
+    const int FB = FALLBACK_SAFE_IDENT;
+    e.onConnect(FB);
+    e.onConnect(1);
+    begin();
+    EXPECT_TRUE(e.waitingFor(FB));
+    EXPECT_FALSE(e.waitingFor(1));
+    EXPECT_EQ(req(FB, WD_C_WHEEL_TORQUE, "safe", 0.0005f).v, Verdict::ALLOW);
+    const Decision m = req(FB, WD_C_MTQ_DIPOLE, "safe", 0.5f, -0.5f, 0.1f);
+    EXPECT_EQ(m.v, Verdict::CLAMP);
+    EXPECT_EQ(m.rule, R_POL_002);
+    EXPECT_FLOAT_EQ(m.applied[0], FALLBACK_MTQ_MAX);
+    EXPECT_FLOAT_EQ(m.applied[1], -FALLBACK_MTQ_MAX);
+    EXPECT_EQ(req(FB, WD_C_HEATER_POWER, "safe", 9.0f).v, Verdict::CLAMP);
+    const Decision p = req(FB, WD_C_PAYLOAD_POWER, "safe", 1.0f);
+    EXPECT_EQ(p.v, Verdict::REJECT);
+    EXPECT_EQ(p.rule, R_POL_002);
+    // not the safe tag, not the safe identity, not a safe-mode actuator, not finite: denied
+    EXPECT_EQ(req(FB, WD_C_WHEEL_TORQUE, "adcs", 0.0005f).rule, R_POL_001);
+    EXPECT_EQ(req(1, WD_C_WHEEL_TORQUE, "safe", 0.0005f).rule, R_POL_001);
+    EXPECT_EQ(req(FB, WD_C_THRUSTER_FIRE, "safe", 1.0f).rule, R_POL_001);
+    EXPECT_EQ(req(FB, WD_C_WHEEL_TORQUE, "safe", std::numeric_limits<float>::quiet_NaN()).rule, R_POL_001);
+    e.onHeartbeat(FB, k);
+    EXPECT_FALSE(e.waitingFor(FB));
+    e.endTick(out);
+    ASSERT_NE(outCmd(WD_C_WHEEL_TORQUE), nullptr);
+    EXPECT_FLOAT_EQ(outCmd(WD_C_WHEEL_TORQUE)->args[0], 0.0005f);
+    ASSERT_NE(outCmd(WD_C_MTQ_DIPOLE), nullptr);
+    EXPECT_FLOAT_EQ(outCmd(WD_C_HEATER_POWER)->args[0], FALLBACK_HEATER_MAX);
+    ASSERT_NE(outCmd(WD_C_PAYLOAD_POWER), nullptr);
+    EXPECT_FLOAT_EQ(outCmd(WD_C_PAYLOAD_POWER)->args[0], 0.0f);
+    EXPECT_EQ(e.mode(), Mode::SAFE);
+    EXPECT_EQ(e.metrics().interventions, 0U);  // the safe controller's clamps are not interventions
+    // directives cannot leave SAFE without a policy
+    EXPECT_EQ(directive(WD_D_AUTH_NOMINAL, 0).v, Verdict::REJECT);
+    EXPECT_EQ(e.mode(), Mode::SAFE);
+    k++;
+    for (int i = 0; i < 25; i++) {  // periodic summary is logged for the fallback identity too
+        begin();
+        req(FB, WD_C_WHEEL_TORQUE, "safe", 0.0001f);
+        e.onHeartbeat(FB, k);
+        e.endTick(out);
+        k++;
+    }
+    EXPECT_TRUE(au.has("allow x"));
+}
+
+TEST_F(EngineTest, InvalidPolicyFallbackSafeHeartbeatLoss) {
+    init(false);
+    const int FB = FALLBACK_SAFE_IDENT;
+    e.onConnect(FB);
+    for (uint32_t i = 0; i < FALLBACK_HB_MISS; i++) {
+        begin();
+        e.endTick(out);
+        k++;
+    }
+    begin();
+    EXPECT_FALSE(e.waitingFor(FB));  // declared dead: the I/O loop no longer waits for it
+    EXPECT_TRUE(au.has("missed heartbeats"));
+    e.endTick(out);
+    ASSERT_EQ(out.n, 1);
+    EXPECT_EQ(out.cmds[0].cmd, WD_C_PAYLOAD_POWER);
+    e.onDisconnect(FB);
+    EXPECT_FALSE(e.waitingFor(FB));
+}
+
 TEST_F(EngineTest, BootToNominalNeedsHeartbeatsFromAll) {
     init();
     for (int i = 0; i < 3; i++) e.onConnect(i);
@@ -301,6 +370,20 @@ TEST_F(EngineTest, ContinuousClampedDiscreteRejected) {
     EXPECT_EQ(e.metrics().interventions, 3U);
 }
 
+TEST_F(EngineTest, FloatRoundingAtBoundIsNotAClamp) {
+    boot();
+    begin();
+    Decision d = req(CORE, WD_C_MTQ_DIPOLE, "adcs", -0.2000001f, 0.2000001f, 0.1f);  // norm-scaled vector
+    EXPECT_EQ(d.v, Verdict::ALLOW);
+    EXPECT_FLOAT_EQ(d.applied[0], -0.2f);
+    EXPECT_FLOAT_EQ(d.applied[1], 0.2f);
+    d = req(CORE, WD_C_MTQ_DIPOLE, "adcs", -0.2001f, 0, 0);  // beyond rounding: clamped as before
+    EXPECT_EQ(d.v, Verdict::CLAMP);
+    EXPECT_EQ(d.rule, R_CAP_004);
+    end();
+    EXPECT_FLOAT_EQ(outCmd(WD_C_MTQ_DIPOLE)->args[0], -0.2f);
+}
+
 TEST_F(EngineTest, ModeMaskInDegraded) {
     boot();
     begin();
@@ -408,7 +491,8 @@ TEST_F(EngineTest, Inv003WheelMomentumAndInv004Slew) {
 
 TEST_F(EngineTest, Inv005PayloadPowerBudget) {
     boot();
-    soc = 0.5f;  // (0.5-0.25)*20*3600 = 18000 J < (2.6+8)*2200 = 23320 J
+    // v2: need = 2.6*2200 + 8*60 = 6200 J, i.e. SoC >= 0.25 + 6200/72000 = 0.3361
+    soc = 0.33f;  // (0.33-0.25)*72000 = 5760 J < 6200 J
     begin();
     Decision d = req(CORE, WD_C_PAYLOAD_POWER, "power", 1);
     EXPECT_EQ(d.v, Verdict::REJECT);
@@ -421,7 +505,7 @@ TEST_F(EngineTest, Inv005PayloadPowerBudget) {
     EXPECT_EQ(req(CORE, WD_C_PAYLOAD_POWER, "power", 1).rule, R_INV_005);
     end();
     EXPECT_FLOAT_EQ(outCmd(WD_C_PAYLOAD_POWER)->args[0], 0.0f);
-    soc = 0.9f;
+    soc = 0.34f;  // (0.34-0.25)*72000 = 6480 J >= 6200 J (v1 rejected everything below 0.574)
     begin();
     EXPECT_EQ(req(CORE, WD_C_PAYLOAD_POWER, "power", 1).v, Verdict::ALLOW);
     end();

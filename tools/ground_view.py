@@ -17,7 +17,7 @@ RULES = {101: "IPC-001 malformed", 102: "IPC-002 stale", 201: "ID-001 unknown ui
          403: "2S-003 bad confirm", 404: "2S-004 expired", 405: "2S-005 revalidation", 501: "INV-001 damping",
          502: "INV-002 envelope", 503: "INV-003 wheel H", 504: "INV-004 slew", 505: "INV-005 power",
          508: "INV-008 range", 509: "INV-009 gyro", 601: "PRM-001 param", 701: "MODE-001", 801: "HB-001 heartbeat",
-         901: "ESC-001 repeated", 1001: "POL-001 policy", 1101: "DIR-001 MAC", 1102: "DIR-002 replay",
+         901: "ESC-001 repeated", 1001: "POL-001 policy", 1002: "POL-002 fallback", 1101: "DIR-001 MAC", 1102: "DIR-002 replay",
          1103: "DIR-003 precondition", 1104: "DIR-004 accepted", 1201: "REC-001 restore", 1202: "REC-002 recovery",
          1301: "BOOT-001", 1401: "GRD-001 unclean restart"}
 

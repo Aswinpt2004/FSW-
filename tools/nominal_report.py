@@ -15,6 +15,7 @@ import os
 GAP = 100           # cycles (20 s)
 T_ORB = 5677.0      # s
 NON_ALLOW = ("CLAMP", "REJECT", "ESCALATE")
+SAFE_IDS = ("safe", "safe-fallback")
 
 
 def episodes(audit):
@@ -32,8 +33,8 @@ def episodes(audit):
             if "->" in f[7] and "->NOMINAL" not in f[7] and "BOOT->" not in f[7]:
                 eps.append({"tick": tick, "kind": "mode", "rule": rule, "what": f[7].strip()})
             continue
-        if verdict not in NON_ALLOW:
-            continue
+        if verdict not in NON_ALLOW or ident in SAFE_IDS:
+            continue               # the safe controller's own requests are not interventions on the apps
         key = (ident, rule)
         if key in last and tick - last[key] < GAP:
             last[key] = tick

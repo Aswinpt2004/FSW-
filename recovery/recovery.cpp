@@ -35,6 +35,7 @@ struct Manifest {
     Entry files[MAX_ENTRIES];
     int nfiles;
     Entry bins[4];  // rel = path, hex = sha256
+    char binName[4][64];  // manifest key, e.g. WardenCore
     int nbins;
 };
 
@@ -143,8 +144,8 @@ bool parseManifest(const char* js, Manifest& m) {
     if (b != nullptr) {
         b += 12;
         for (int k = 0; k < 4 && *b == '"'; k++) {
-            char name[64];
-            b = parseStr(b, name, sizeof(name));
+            char* name = m.binName[m.nbins];
+            b = parseStr(b, name, sizeof(m.binName[0]));
             if (b == nullptr || std::strncmp(b, ":{\"path\":", 9) != 0) return false;
             Entry& e = m.bins[m.nbins];  // cppcheck-suppress constVariableReference ; written through parseStr
             b = parseStr(b + 9, e.rel, sizeof(e.rel));
@@ -286,7 +287,13 @@ int cmdVerify(const char* app, bool force) {
         saveStatus("none");
     }
     int rc = 0;
+    // v2: only the binary of the application being started (WardenCore for core, WardenPayload for
+    // payload); a tampered payload binary must not keep the core from starting
+    const char* want = std::strcmp(app, "core") == 0 ? "WardenCore" : std::strcmp(app, "payload") == 0 ? "WardenPayload" : "";
     for (int i = 0; i < m.nbins; i++) {
+        if (want[0] != '\0' && std::strcmp(m.binName[i], want) != 0) {
+            continue;
+        }
         char hex[65];
         if (!fileHex(m.bins[i].rel, hex) || std::strcmp(hex, m.bins[i].hex) != 0) {
             std::printf("binary hash mismatch: %s\n", m.bins[i].rel);

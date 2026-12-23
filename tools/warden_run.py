@@ -40,7 +40,8 @@ CG_ROOT = "/sys/fs/cgroup"
 # per-process sandbox: user, groups, seccomp profile, cgroup limits (WARDEN mode)
 SANDBOX = {
     "sim": ("w_sim", "", "none", None),
-    "core": ("w_core", "w_sensors,w_apps", "app", {"memory.max": "128M", "cpu.max": "8000 20000", "pids.max": "64"}),
+    # v2: core quota 80 % (v1 40 %: throttled at F´ start-up in 4/12 WARDEN runs, suspected cause of watchdog aborts)
+    "core": ("w_core", "w_sensors,w_apps", "app", {"memory.max": "128M", "cpu.max": "16000 20000", "pids.max": "64"}),
     "payload": ("w_payload", "w_sensors,w_apps", "app", {"memory.max": "64M", "cpu.max": "4000 20000", "pids.max": "64"}),
     "guard": ("w_guard", "w_sensors,w_act", "trusted", {"memory.max": "32M", "cpu.max": "6000 20000", "pids.max": "16"}),
     "safe": ("w_safe", "w_sensors,w_apps", "trusted", {"memory.max": "16M", "cpu.max": "2000 20000", "pids.max": "8"}),
@@ -277,6 +278,7 @@ class Run:
         self.events.append(rec)
         with open(os.path.join(self.out, "recovery.log"), "a") as f:
             f.write(json.dumps(rec) + "\n")
+        return r.returncode
 
     def broker(self):
         """Ground RECOVER / PROMOTE: the guard writes a request file, the platform runs the recovery tool."""
@@ -300,7 +302,12 @@ class Run:
         os.chown(done, uid("w_guard"), gid("w_guard"))
 
     def start_app(self, name):
-        self.recovery_verify(name)
+        # v2 (REQ-REC-004): a binary hash mismatch is enforced, not only reported: the app is not started
+        # and not restarted; for the critical app the guard then sees missed heartbeats and goes SAFE.
+        if self.recovery_verify(name) == 3:
+            self.procs.pop(name, None)
+            self.events.append({"t_wall": time.time(), "refused": name, "why": "binary hash mismatch"})
+            return
         self.launch(name, [BIN[name]])
 
     def start_guard(self):
@@ -464,6 +471,8 @@ class Run:
             try:
                 cpu = dict(l.split() for l in open(os.path.join(d, "cpu.stat")))
                 usage[name] = {"cpu_usec": int(cpu["usage_usec"]),
+                               "nr_throttled": int(cpu.get("nr_throttled", 0)),
+                               "throttled_usec": int(cpu.get("throttled_usec", 0)),
                                "mem_peak": int(open(os.path.join(d, "memory.peak")).read())}
             except (OSError, KeyError, ValueError):
                 pass

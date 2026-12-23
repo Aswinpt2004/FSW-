@@ -346,7 +346,7 @@ void acceptAll() {
         socklen_t cl = sizeof(cr);
         int ident = -1;
         if (::getsockopt(fd, SOL_SOCKET, SO_PEERCRED, &cr, &cl) == 0) {
-            for (int i = 0; i < g_policy.nids && i < MAX_UID; i++) {
+            for (int i = 0; i < MAX_UID; i++) {  // unused entries are -1
                 if (g_uidOf[i] >= 0 && static_cast<uid_t>(g_uidOf[i]) == cr.uid) {
                     ident = i;
                 }
@@ -359,7 +359,7 @@ void acceptAll() {
                 break;
             }
         }
-        if (ident < 0 || slot < 0 || g_engine.policy() == nullptr) {
+        if (ident < 0 || slot < 0) {
             const float a[4] = {static_cast<float>(cr.uid), 0.0f, 0.0f, 0.0f};
             g_audit.record(g_engine.tick(), "?", 0, Verdict::REJECT, R_ID_001, a,
                            slot < 0 ? "connection table full" : "unknown peer uid");
@@ -679,6 +679,13 @@ int main(int argc, char** argv) {
             if (pw != nullptr) {
                 g_uidOf[i] = static_cast<int>(pw->pw_uid);
             }
+        }
+    }
+    if (!polOk) {
+        // REQ-POL-006: the only identity trusted without a policy is the compiled-in safe controller
+        const struct passwd* pw = getpwnam(FALLBACK_SAFE_USER);
+        if (pw != nullptr) {
+            g_uidOf[FALLBACK_SAFE_IDENT] = static_cast<int>(pw->pw_uid);
         }
     }
     BootInfo bi;

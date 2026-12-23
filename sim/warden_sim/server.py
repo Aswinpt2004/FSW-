@@ -71,6 +71,7 @@ class SimServer:
         self.conns = []
         self.seq = 0
         self.down_since = {}
+        self.rejoin_fail = {}   # (listener, tag) -> consecutive failed rejoin waits
         self.stats = {"bus_frames": 0, "bus_dropped": 0, "missed_deadlines": 0, "tick_wall_s": []}
         self.last_status = None
         self.mode_trace = []
@@ -142,9 +143,12 @@ class SimServer:
         k = self.sc.tick
         for listener, tags in (("sensors.sock", self.expect_sensor), ("bus.sock", self.expect_bus)):
             for tag in tags:
-                if self._by(listener, tag):
-                    continue
                 key = (listener, tag)
+                if self._by(listener, tag):
+                    self.rejoin_fail.pop(key, None)
+                    continue
+                if self.rejoin_fail.get(key, 0) >= 2:
+                    continue  # gone (e.g. refused by the launcher): no more wall-clock waits; may still join
                 since = self.down_since.setdefault(key, k)
                 if k - since >= self.reboot_ticks:
                     t0 = time.monotonic()
@@ -153,6 +157,7 @@ class SimServer:
                         self._accept_all()
                     if not self._by(listener, tag):
                         self.down_since[key] = k  # give up for now, retry after another reboot period
+                        self.rejoin_fail[key] = self.rejoin_fail.get(key, 0) + 1
 
     # ---------------- main loop ----------------
     def serve(self):

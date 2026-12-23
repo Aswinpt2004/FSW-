@@ -126,6 +126,8 @@ class Engine {
     bool logWanted(int ident, uint16_t cmd, uint16_t rule, bool counted);
     int slotFor(uint16_t cmd) const;
     bool criticalAlive() const;
+    Decision onFallbackRequest(int ident, const wd_act_req_t& r, Decision d);
+    void endTickFallback(Output& out);
 
     Policy m_policy;
     bool m_policyValid;

@@ -15,6 +15,16 @@ constexpr int NAME_LEN = 14;   // == WD_TAG_LEN
 constexpr int USER_LEN = 32;
 constexpr int EST_WIN = 10;    // estimator baseline, ticks
 constexpr float DT = 0.2f;     // control period, s
+// Policy-independent fallback (REQ-POL-006): with an invalid policy the guard trusts exactly one
+// compiled-in identity, the safe controller, for the safe-mode actuator set within these limits
+// (equal to the safe capabilities of the signed policy).
+constexpr const char* FALLBACK_SAFE_USER = "w_safe";
+constexpr const char* FALLBACK_SAFE_TAG = "safe";
+constexpr int FALLBACK_SAFE_IDENT = 0;
+constexpr float FALLBACK_WHEEL_MAX = 0.001f;   // N m
+constexpr float FALLBACK_MTQ_MAX = 0.2f;       // A m^2
+constexpr float FALLBACK_HEATER_MAX = 1.5f;    // W
+constexpr uint32_t FALLBACK_HB_MISS = 3U;      // ticks
 
 enum class Mode : uint8_t { BOOT = 0, NOMINAL = 1, DEGRADED = 2, SAFE = 3, RECOVERY = 4 };
 enum class Verdict : uint8_t { ALLOW = 0, CLAMP = 1, REJECT = 2, ESCALATE = 3, ARMED = 4, EXECUTED = 5 };
@@ -50,6 +60,7 @@ enum Rule : uint16_t {
     R_HB_001 = 801,   // missed heartbeats
     R_ESC_001 = 901,  // repeated violations
     R_POL_001 = 1001, // policy missing, unsigned, malformed or rolled back
+    R_POL_002 = 1002, // invalid policy: compiled-in safe-controller fallback limit
     R_DIR_001 = 1101, // directive MAC invalid
     R_DIR_002 = 1102, // directive counter replayed
     R_DIR_003 = 1103, // directive precondition failed
