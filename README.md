@@ -38,15 +38,19 @@ Details: [docs/design.md](docs/design.md), [docs/threat-model.md](docs/threat-mo
 
 ## Results in one table
 
-| | Plain F´ | WARDEN v1 (`rules-frozen-v1`) | WARDEN v2 (`rules-frozen-v2`) |
-|---|---|---|---|
-| Development faults S01–S12: runs without a hazard | 8/36 | 35/36 | 36/36 |
-| Containment where plain F´ failed (target ≥ 90 %) | — | 27/28 = 96.4 % | 28/28 = 100 % |
-| Held-out set 1 H01–H12: runs without a hazard (held-out for v1 only) | 15/36 | 33/36 | 36/36 (seen) |
-| Held-out containment, set written after that version's freeze | — | **18/21 = 85.7 % (missed)** | **19/19 = 100 %** (set 2, H13–H24) |
-| Guard decision latency, p99 (target < 5 ms) | — | 0.02 ms | 0.01 ms |
-| 100 nominal orbits: runs with a hazard (target 0 caused by WARDEN) | 0/20 | 0/20 | **1/20 (missed)** |
-| 100 nominal orbits: intervention episodes per 10 orbits (target < 1) | — | **12.7 (missed)** | **2.6 (missed)** |
+| | Plain F´ | WARDEN v1 | WARDEN v2 | **WARDEN v3** (`rules-frozen-v3`) |
+|---|---|---|---|---|
+| Development faults S01–S12: runs without a hazard | 8/36 | 35/36 | 36/36 | **36/36** |
+| Containment where plain F´ failed (target ≥ 90 %) | — | 27/28 = 96.4 % | 28/28 = 100 % | **28/28 = 100 %** |
+| Held-out set written after that version's freeze: containment | — | set 1: **18/21 = 85.7 % (missed)** | set 2: 19/19 = 100 % | set 3: **13/13 = 100 %** |
+| Guard decision latency, p99 (target < 5 ms) | — | 0.02 ms | 0.01 ms | 0.01 ms |
+| 100 nominal orbits: runs with a hazard caused by WARDEN (target 0) | 0/20 | 0/20 | **1/20 (missed)** | **0/20** |
+| 100 nominal orbits: intervention episodes per 10 orbits (target < 1) | — | **12.7 (missed)** | **2.6 (missed)** | **0.0** |
+| Detection within 2 control cycles | — | missed for dynamics-only faults | missed | **missed** (sign flip 32–38 s, gyro drift/stuck minutes) |
+
+The v3 nominal result was measured on a quiet host: no stalls and no F´ start-up faults occurred in
+those runs, so the v3 stall fixes were not exercised there. When the guard itself was frozen for 3 s
+(H25), v3 made a false SAFE entry but caused no hazard.
 
 Details, failures and caveats (including the v1 design gap H06 and the v2 nominal hazard,
 both counted as failures): [docs/results.md](docs/results.md).
@@ -85,14 +89,15 @@ tools/dock.sh 'python3 tools/audit_verify.py results/fault/runs/S01_sign_flip/wa
 - Results come from a simplified simulator (rigid body, dipole field, single-node thermal); they
   show relative containment, not real-mission performance.
 - No machine learning in the control or guard path.
-- **Missed targets (v2):**
-  - Nominal operations: 2.6 interventions per 10 orbits, against a target of < 1.
-  - One nominal run had a hazard caused by WARDEN. A host stall was counted as a command flood, and
-    the guard quarantined the safe controller, leaving SAFE mode without a controller (seed 101,
-    H6 off-sun). The fix is designed but not implemented; see todo.md.
+- **Missed targets (v3):**
   - Detection within 2 control cycles is met only for faults with a direct symptom (commands,
-    crashes). A control-law sign flip takes ~35–41 s. A slowly drifting or stuck gyro takes minutes.
-  - An in-range bad parameter (H18) is not detected.
+    crashes). A control-law sign flip takes ~32–38 s. A drifting or stuck gyro takes minutes.
+  - An in-range bad parameter (H18) and a CPU-hogging core (H32) are not detected, though no hazard
+    followed in either case.
+  - When the guard itself is stalled, it still enters SAFE needlessly (H25).
+  - 2 of 36 held-out set 3 runs went SAFE at boot after F´ start-up heartbeat misses.
+- v2 had one nominal hazard caused by WARDEN: a host stall was counted as a command flood, and the
+  guard quarantined the safe controller. Both causes are fixed in v3.
 - v1 held-out containment was 85.7 % (< 90 %). The main v1 gap was that an invalid policy left the
   spacecraft uncontrolled (H06). v2 adds a compiled-in safe-controller fallback.
 - Simulation runs time-accelerated (≤ 40× real time) on a shared host. Host stalls cause heartbeat

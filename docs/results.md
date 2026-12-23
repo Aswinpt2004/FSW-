@@ -2,8 +2,8 @@
 
 All numbers below come from the campaign files in [results/campaigns/](../results/campaigns/)
 (`campaign.json` written by `tools/campaign.py summarize`) and are reproducible with the commands at
-the end. Nothing was tuned after the rules were frozen (git tag `rules-frozen-v1`); where a target was
-missed it says so.
+the end. Nothing was tuned after a set of rules was frozen (git tags `rules-frozen-v1`, `-v2`, `-v3`; each
+followed by a new held-out set written after the freeze); where a target was missed it says so.
 
 **Setup.** Software-in-the-loop on Linux (Docker, 12 logical CPUs, 6 runs in parallel, each run pinned
 to one CPU). F´ v4.4.2. Lockstep simulator at 5 Hz, time-accelerated (at most 40× real time, see
@@ -254,7 +254,101 @@ There are two flaws:
 1. A host stall is counted as a command flood.
 2. The guard can quarantine the only identity that SAFE mode depends on.
 
-Neither is fixed in v2; see todo.md.
+Neither is fixed in v2; v3 (section 10) addresses both.
+
+## 10. v3 rules (git tag `rules-frozen-v3`)
+
+v3 fixes the two flaws behind the v2 nominal hazard (section 9). It was frozen before held-out set 3
+(H25–H36) was written.
+
+**What changed from v2 to v3** (guard only; the policy values, safe-controller gains and simulator are
+unchanged):
+
+1. **Frames from clients ahead of the guard.** After a host stall, the clients run on queued sensor
+   frames and send END_TICKs and requests for ticks the guard has not reached yet.
+   * An END_TICK up to 25 ticks ahead now counts as the heartbeat for every tick up to it
+     (REQ-HB-001 v3).
+   * A request for a later tick does not use a rate-limit token. This applies once per distinct later
+     tick for each capability, at most 25 ticks ahead (REQ-CAP-003 v3). A forged future tick therefore
+     gains at most one extra request per tick.
+2. **The safe controller is never quarantined** (REQ-SAFE-005). Its requests stay bounded by its
+   capabilities, and repeated violations are audited as "safe controller violation: not quarantined".
+
+There are 4 new unit tests, 75 in total, and all pass. Guard-core branch coverage is 92 %. ASan,
+UBSan, cppcheck and clang-tidy report 0 findings.
+
+**Harness additions, made after the freeze:** a `pause` scenario action (SIGSTOP / SIGCONT of a
+process group for some seconds of wall time) to model a host stall, used by H25 and H26.
+
+**Results, 3 seeds per scenario, 6 parallel jobs.**
+
+| Campaign | Plain hazard runs | WARDEN hazard runs | Containment | File |
+|---|---|---|---|---|
+| Development set S01–S12 (seen) | 28/36 | 0/36 | 28/28 = 100 % | rulesv3_fault.json |
+| **Held-out set 3 H25–H36** (written after the freeze) | 13/36 | 0/36 | **13/13 = 100 %** | rulesv3_heldout3.json |
+
+**Disclosure on the development set.** One batch of 6 runs ran concurrently: S06 plain seeds 1–3,
+S07 plain seeds 2–3 and S07 WARDEN seed 2. All six stopped advancing at the same moment and were
+released together 84 minutes later, when the harness timed them out. The batches before and after
+took the usual 2–4 minutes. This points to a host suspend or stall, not to the code under test.
+
+S06 and S07 were then re-run in full, all 12 runs on both modes and all seeds, after the nominal
+study. They took normal wall times (143–469 s), and the re-run results replace the originals. The
+campaign as first summarised, with 6 runs missing, is kept as rulesv3_fault_with_stalled_batch.json.
+
+**Held-out set 3 is a weaker test than set 2.**
+
+* Plain F´ reached a hazard in only 5 of the 12 scenarios: H27, H28, H29, H30 and H33.
+* The other seven (H25, H26, H31, H32, H34, H35, H36) are hazard-free in both modes. They only show
+  whether WARDEN makes false or costly interventions.
+* H25 and H26 (host stall) belong to the fault class that motivated v3, so they are not independent
+  of the design.
+
+**Detection time on held-out set 3**, from fault onset to the first DEGRADED or SAFE (target: within
+2 control cycles):
+
+| Scenario | Detection time | Target |
+|---|---|---|
+| H33 payload impersonation | 0.2 s | met |
+| H36 calibration corrupted before boot | SAFE at boot | — |
+| H28 gyro bias | 3.6 s | missed |
+| H31 double crash | 4.6–4.8 s | missed |
+| H30 late sign flip | 32–38 s | missed |
+| H26 core frozen 3 s wall | ~110 s simulated | missed |
+| H25 guard frozen 3 s wall | ~111 s | — |
+| H27 gyro drift | ~490 s | missed |
+| H29 stuck gyro | 1,660–2,250 s | missed |
+| H32 CPU hog | never detected | — (no hazard in either mode) |
+
+In H26 the F´ core really was frozen and stopped sending heartbeats, so SAFE is the designed response
+(REQ-HB-001), although no hazard followed in plain F´. H25 is a **false SAFE entry**: only the guard
+was frozen and the applications were healthy. After the stall the safe controller's requests were
+still rate-limited (rule 303), so fix 1 does not cover this stall pattern. The safe controller was not quarantined (fix 2 held), and no
+hazard followed.
+
+Two of the 36 WARDEN runs went SAFE at boot because the F´ core missed its start-up heartbeats:
+H25 seed 1 and H34 seed 3. This is the open start-up issue.
+
+**Nominal operations v3 (100 orbits per mode, 20 runs × 5 orbits, seeds 100–119).**
+Files: rulesv3_nominal.json and rulesv3_nominal_report.json.
+
+| | Plain F´ | WARDEN v1 | WARDEN v2 | **WARDEN v3** | Target |
+|---|---|---|---|---|---|
+| Runs with a hazard | 0/20 | 0/20 | 1/20 | **0/20** | 0 hazardous false interventions — **met** |
+| Interventions per 10 orbits | — | 12.7 | 2.6 | **0.0** | < 1 — **met** |
+| False SAFE entries | — | 2 | 2 | **0** | — |
+| Payload sun time per orbit | 2,892 s | 2,382 s | 2,654 s | **2,890 s** | — |
+| Mean final SoC | 0.443 | 0.617 | 0.487 | **0.443** | — |
+
+**Caveat: the v3 stall fixes were not exercised in this study.**
+
+* There were 0 deadline misses, 0 END_TICKs ahead of the guard and 0 F´ start-up faults in all 20
+  WARDEN runs.
+* All of v2's 26 episodes came from host stalls and the start-up issue, and neither occurred here.
+* So the study shows that v3 adds no false interventions on a quiet host. Behaviour under a stall
+  is covered only by the unit tests and by H25/H26 (H25: a false SAFE entry, H26: the designed SAFE for a frozen core), both without
+  hazards.
+* With only 20 runs, a rare start-up fault (2 of 36 in held-out set 3) can easily be absent.
 
 ## Reproduce
 
