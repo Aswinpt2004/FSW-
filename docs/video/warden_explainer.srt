@@ -1,312 +1,368 @@
 1
-00:00:00,000 --> 00:00:07,123
+00:00:00,000 --> 00:00:10,572
 This video explains WARDEN: a research prototype that adds a runtime safety and security guard to NASA's F´ flight software.
 
 2
-00:00:07,123 --> 00:00:14,792
+00:00:10,572 --> 00:00:21,496
 First, what flight software is and why it fails. Then what WARDEN does, how we tested it, and how to run it.
 
 3
-00:00:14,792 --> 00:00:18,904
+00:00:21,496 --> 00:00:27,556
 Flight software is the program running on a spacecraft's on-board computer.
 
 4
-00:00:18,904 --> 00:00:25,928
+00:00:27,556 --> 00:00:36,712
 It runs control loops in real time: read the sensors, decide, command the actuators, many times a second.
 
 5
-00:00:25,928 --> 00:00:30,458
+00:00:36,712 --> 00:00:43,324
 Nobody can press reset, so it must detect faults and recover on its own.
 
 6
-00:00:30,458 --> 00:00:34,918
+00:00:43,324 --> 00:00:49,552
 The ground reaches it only over a slow radio link, during short passes.
 
 7
-00:00:34,918 --> 00:00:39,014
+00:00:49,552 --> 00:00:54,908
 And it runs on modest, radiation-tolerant processors.
 
 8
-00:00:39,014 --> 00:00:45,735
+00:00:54,908 --> 00:01:04,448
 A CubeSat is a small satellite built from standard ten centimetre units. Its software touches every subsystem.
 
 9
-00:00:45,735 --> 00:00:50,982
+00:01:04,448 --> 00:01:12,140
 Command and data handling, C&DH, is the on-board computer that runs it all.
 
 10
-00:00:50,982 --> 00:00:58,771
+00:01:12,140 --> 00:01:22,856
 Attitude control, ADCS, reads the gyro, magnetometer and sun sensor, and drives reaction wheels and magnetorquers.
 
 11
-00:00:58,771 --> 00:01:05,526
+00:01:22,856 --> 00:01:31,988
 The power system, EPS, manages solar panels and the battery. A flat battery can end the mission.
 
 12
-00:01:05,526 --> 00:01:10,215
+00:01:31,988 --> 00:01:38,504
 Thermal control keeps the electronics and battery within limits, using heaters.
 
 13
-00:01:10,215 --> 00:01:13,632
+00:01:38,504 --> 00:01:43,268
 Communications carries commands up and telemetry down.
 
 14
-00:01:13,632 --> 00:01:18,488
+00:01:43,268 --> 00:01:50,312
 The payload is the reason for the mission, sometimes an instrument hosted for another team.
 
 15
-00:01:18,488 --> 00:01:26,277
+00:01:50,312 --> 00:02:00,756
 And fault detection, isolation and recovery, FDIR, drops the spacecraft into safe mode when something goes wrong.
 
 16
-00:01:26,277 --> 00:01:33,745
-Flight software is rarely written from scratch: NASA's cFS and JPL's F´ are open-source frameworks used on real missions.
+00:02:00,756 --> 00:02:09,600
+A small satellite in low Earth orbit circles the planet about every ninety-five minutes, around fifteen times a day.
 
 17
-00:01:33,745 --> 00:01:39,116
-F´ builds software from components that talk through typed ports, wired into a topology.
+00:02:09,600 --> 00:02:19,452
+For about thirty-six minutes of every orbit it is in Earth's shadow: no solar power, and the battery must carry everything.
 
 18
-00:01:39,116 --> 00:01:44,409
-Rate groups call the components at fixed rates, such as the attitude controller on every cycle.
+00:02:19,452 --> 00:02:29,416
+So the software must keep the solar panels on the sun, keep the battery above its limit, and never let the spacecraft tumble.
 
 19
-00:01:44,409 --> 00:01:50,032
-Parameters, like controller gains, live in a database file the ground can change by command.
+00:02:29,416 --> 00:02:40,852
+Flight software is rarely written from scratch: NASA's cFS and JPL's F´ are open-source frameworks used on real missions.
 
 20
-00:01:50,032 --> 00:01:56,761
-This project uses F´ 4.4.2, with a core flight application and a hosted payload application.
+00:02:40,852 --> 00:02:48,568
+F´ builds software from components that talk through typed ports, wired into a topology.
 
 21
-00:01:56,761 --> 00:01:59,775
-Flight software fails in a few recurring ways.
+00:02:48,568 --> 00:02:56,284
+Rate groups call the components at fixed rates, such as the attitude controller on every cycle.
 
 22
-00:01:59,775 --> 00:02:03,599
-Software bugs, such as a wrong sign in a control law.
+00:02:56,284 --> 00:03:03,640
+Parameters, like controller gains, live in a database file the ground can change by command.
 
 23
-00:02:03,599 --> 00:02:07,023
-Bad ground inputs, such as a mistyped gain.
+00:03:03,640 --> 00:03:13,292
+This project uses F´ 4.4.2, with a core flight application and a hosted payload application.
 
 24
-00:02:07,023 --> 00:02:11,122
-Corrupted files, from a radiation upset or an interrupted write.
+00:03:13,292 --> 00:03:17,480
+Flight software fails in a few recurring ways.
 
 25
-00:02:11,122 --> 00:02:15,198
-Processes that crash, hang, or exhaust the CPU and memory.
+00:03:17,480 --> 00:03:22,628
+Software bugs, such as a wrong sign in a control law.
 
 26
-00:02:15,198 --> 00:02:19,107
-A buggy or compromised payload sending commands it should never send.
+00:03:22,628 --> 00:03:27,320
+Bad ground inputs, such as a mistyped gain.
 
 27
-00:02:19,107 --> 00:02:22,316
-And attackers who replay or forge radio commands.
+00:03:27,320 --> 00:03:33,188
+Corrupted files, from a radiation upset or an interrupted write.
 
 28
-00:02:22,316 --> 00:02:29,292
-Real missions have been lost this way: Ariane 5 to a software overflow, Mars Climate Orbiter to a units mismatch.
+00:03:33,188 --> 00:03:38,888
+Processes that crash, hang, or exhaust the CPU and memory.
 
 29
-00:02:29,292 --> 00:02:34,646
-In a typical design, every application that can reach the actuator bus is trusted completely.
+00:03:38,888 --> 00:03:44,708
+A buggy or compromised payload sending commands it should never send.
 
 30
-00:02:34,646 --> 00:02:38,956
-If the payload can send a thruster command, only its own code stops it.
+00:03:44,708 --> 00:03:49,592
+And attackers who replay or forge radio commands.
 
 31
-00:02:38,956 --> 00:02:43,275
-Checks exist, but they live inside the same software that may be faulty.
+00:03:49,592 --> 00:03:59,628
+Real missions have been lost this way: Ariane 5 to a software overflow, Mars Climate Orbiter to a units mismatch.
 
 32
-00:02:43,275 --> 00:02:49,990
-WARDEN asks: what if one small, separate, trusted component had to approve every actuator command?
+00:03:59,628 --> 00:04:07,152
+In a typical design, every application that can reach the actuator bus is trusted completely.
 
 33
-00:02:49,990 --> 00:02:55,300
-WARDEN splits the flight software into separate processes, each running as a different Linux user.
+00:04:07,152 --> 00:04:13,404
+If the payload can send a thruster command, only its own code stops it.
 
 34
-00:02:55,300 --> 00:03:01,123
-The F´ applications are untrusted. The kernel refuses to let them open the actuator bus.
+00:04:13,404 --> 00:04:19,608
+Checks exist, but they live inside the same software that may be faulty.
 
 35
-00:03:01,123 --> 00:03:11,669
-Only the guard can reach the actuators. It is about 2,670 lines of C++, with no dynamic memory and no recursion, so it can be reviewed and tested.
+00:04:19,608 --> 00:04:28,396
+WARDEN asks: what if one small, separate, trusted component had to approve every actuator command?
 
 36
-00:03:11,669 --> 00:03:16,344
-An independent safe controller, written in C, takes over in safe mode.
+00:04:28,396 --> 00:04:36,184
+WARDEN splits the flight software into separate processes, each running as a different Linux user.
 
 37
-00:03:16,344 --> 00:03:22,664
-A recovery tool restores files from a signed golden copy, and seccomp and cgroups limit every process.
+00:04:36,184 --> 00:04:44,524
+The F´ applications are untrusted. The kernel refuses to let them open the actuator bus.
 
 38
-00:03:22,664 --> 00:03:25,953
-Every actuator request goes through the same pipeline.
+00:04:44,524 --> 00:04:59,248
+Only the guard can reach the actuators. It is about 2,670 lines of C++, with no dynamic memory and no recursion, so it can be reviewed and tested.
 
 39
-00:03:25,953 --> 00:03:31,688
-Identity: the kernel tells the guard which user sent it, so nobody can pretend to be someone else.
+00:04:59,248 --> 00:05:05,980
+An independent safe controller, written in C, takes over in safe mode.
 
 40
-00:03:31,688 --> 00:03:38,663
-Authority: a signed, default-deny policy lists what each identity may send, in which modes, and how often.
+00:05:05,980 --> 00:05:14,744
+A recovery tool restores files from a signed golden copy, and seccomp and cgroups limit every process.
 
 41
-00:03:38,663 --> 00:03:46,481
-Safety invariants, each with an ID, a rationale and a test. For example, torque that would speed up a tumble is rejected.
+00:05:14,744 --> 00:05:19,484
+Every actuator request goes through the same pipeline.
 
 42
-00:03:46,481 --> 00:03:53,215
-Hazardous commands, like a thruster firing, are armed by the guard and must be confirmed by an authenticated ground command.
+00:05:19,484 --> 00:05:27,248
+Identity: the kernel tells the guard which user sent it, so nobody can pretend to be someone else.
 
 43
-00:03:53,215 --> 00:03:58,829
-The verdict: allow, clamp a value into range, reject, or escalate.
+00:05:27,248 --> 00:05:36,380
+Authority: a signed, default-deny policy lists what each identity may send, in which modes, and how often.
 
 44
-00:03:58,829 --> 00:04:05,114
-The guard also runs the mode manager: boot, nominal, degraded, safe, and recovery.
+00:05:36,380 --> 00:05:47,336
+Safety invariants, each with an ID, a rationale and a test. For example, torque that would speed up a tumble is rejected.
 
 45
-00:04:05,114 --> 00:04:10,796
-Repeated violations, lost heartbeats, or telemetry that breaks physics send the spacecraft to safe mode.
+00:05:47,336 --> 00:05:56,876
+Hazardous commands, like a thruster firing, are armed by the guard and must be confirmed by an authenticated ground command.
 
 46
-00:04:10,796 --> 00:04:16,668
-In safe mode the applications lose the actuators, and the safe controller points the solar panels at the sun.
+00:05:56,876 --> 00:06:03,288
+The verdict: allow, clamp a value into range, reject, or escalate.
 
 47
-00:04:16,668 --> 00:04:20,294
-Leaving safe mode always needs an authenticated ground command.
+00:06:03,288 --> 00:06:09,084
+Hazardous commands, such as firing a thruster, use two stages.
 
 48
-00:04:20,294 --> 00:04:25,658
-Every decision goes into a hash-chained audit log that reveals edits, deletions and truncation.
+00:06:09,084 --> 00:06:17,904
+The application can only arm the command. The guard holds it and reports a one-time number to the ground.
 
 49
-00:04:25,658 --> 00:04:32,756
-The mode logic is model-checked in TLA+, the parsers are fuzzed, and branch coverage is above ninety percent.
+00:06:17,904 --> 00:06:30,732
+An operator confirms with an authenticated directive that carries that number. Only then, after re-checking that the spacecraft is stable, does the guard fire.
 
 50
-00:04:32,756 --> 00:04:39,604
-To test it, we built a deterministic simulator: attitude dynamics, orbit and eclipse, battery and temperature.
+00:06:30,732 --> 00:06:40,144
+A replayed or forged confirmation is refused, and an arm that nobody confirms expires after sixty seconds.
 
 51
-00:04:39,604 --> 00:04:45,221
-Software and simulator run in lockstep at five cycles per second, with machine-readable logs.
+00:06:40,144 --> 00:06:47,356
+The guard also runs the mode manager: boot, nominal, degraded, safe, and recovery.
 
 52
-00:04:45,221 --> 00:04:51,565
-We defined seven hazards, such as a tumble above ten degrees per second, or an unauthorised thruster firing.
+00:06:47,356 --> 00:06:55,744
+Repeated violations, lost heartbeats, or telemetry that breaks physics send the spacecraft to safe mode.
 
 53
-00:04:51,565 --> 00:04:56,799
-Twelve fault scenarios were flown on plain F´ and on WARDEN, with the same three seeds.
+00:06:55,744 --> 00:07:04,372
+In safe mode the applications lose the actuators, and the safe controller points the solar panels at the sun.
 
 54
-00:04:56,799 --> 00:05:03,464
-Then the rules were frozen, and twelve new held-out scenarios were written, to check the guard was not tuned to its tests.
+00:07:04,372 --> 00:07:10,024
+Leaving safe mode always needs an authenticated ground command.
 
 55
-00:05:03,464 --> 00:05:10,794
-On the development set, plain F´ reached a hazard in 28 of 36 runs. WARDEN reached a hazard in only one.
+00:07:10,024 --> 00:07:17,764
+Every decision goes into a hash-chained audit log that reveals edits, deletions and truncation.
 
 56
-00:05:10,794 --> 00:05:19,985
-Where plain F´ failed, WARDEN prevented the hazard in 27 of 28 runs: a containment of ninety-six point four percent, above the ninety percent target.
+00:07:17,764 --> 00:07:27,320
+The mode logic is model-checked in TLA+, the parsers are fuzzed, and branch coverage is above ninety percent.
 
 57
-00:05:19,985 --> 00:05:28,046
-The one failure was a pointing loss in safe mode: the guard caught the fault, but the safe controller took too long to find the sun again after eclipse.
+00:07:27,320 --> 00:07:36,452
+To test it, we built a deterministic simulator: attitude dynamics, orbit and eclipse, battery and temperature.
 
 58
-00:05:28,046 --> 00:05:35,879
-On the held-out set, written after the rules were frozen, plain F´ reached a hazard in 21 of 36 runs, and WARDEN in 3.
+00:07:36,452 --> 00:07:44,480
+Software and simulator run in lockstep at five cycles per second, with machine-readable logs.
 
 59
-00:05:35,879 --> 00:05:45,782
-Containment was eighty-five point seven percent: below our ninety percent target. A slowly drifting gyro was detected too late, and one sign-flip run repeated the earlier failure.
+00:07:44,480 --> 00:07:53,180
+We defined seven hazards, such as a tumble above ten degrees per second, or an unauthorised thruster firing.
 
 60
-00:05:45,782 --> 00:05:59,744
-Worse, one held-out case found a design gap: when the policy file is tampered with, the guard denies everyone, including the safe controller, so the spacecraft is left uncontrolled. We count that as a failure, and the fix is documented.
+00:07:53,180 --> 00:08:01,040
+Twelve fault scenarios were flown on plain F´ and on WARDEN, with the same three seeds.
 
 61
-00:05:59,744 --> 00:06:07,089
-We also flew one hundred orbits with no faults in both modes. Neither had a hazard, and WARDEN made no hazardous intervention.
+00:08:01,040 --> 00:08:10,836
+Then the rules were frozen, and twelve new held-out scenarios were written, to check the guard was not tuned to its tests.
 
 62
-00:06:07,089 --> 00:06:21,844
-But it intervened about thirteen times every ten orbits, against a target of less than one. Most were payload power refusals from a battery rule that is too conservative, and two runs went to safe mode after start-up watchdog aborts. That target is missed, and we report it.
+00:08:10,836 --> 00:08:21,984
+On the development set, plain F´ reached a hazard in 28 of 36 runs. WARDEN reached a hazard in only one.
 
 63
-00:06:21,844 --> 00:06:33,104
-The guard's decision latency was 0.02 milliseconds at the ninety-ninth percentile, against a five millisecond budget, and it used about 0.14 milliseconds of CPU per control cycle.
+00:08:21,984 --> 00:08:35,028
+Where plain F´ failed, WARDEN prevented the hazard in 27 of 28 runs: a containment of ninety-six point four percent, above the ninety percent target.
 
 64
-00:06:33,104 --> 00:06:43,116
-Here is the sign-flip fault in detail. On plain F´, about forty seconds after the fault, the spacecraft is tumbling, the wheels saturate, and the battery drains.
+00:08:35,028 --> 00:08:46,648
+The one failure was a pointing loss in safe mode: the guard caught the fault, but the safe controller took too long to find the sun again after eclipse.
 
 65
-00:06:43,116 --> 00:06:53,543
-On WARDEN, the guard rejects the destabilising torque, enters safe mode thirty-five seconds after the fault, and the safe controller brings the spacecraft back to the sun while the battery recharges.
+00:08:46,648 --> 00:08:58,132
+On the held-out set, written after the rules were frozen, plain F´ reached a hazard in 21 of 36 runs, and WARDEN in 3.
 
 66
-00:06:53,543 --> 00:06:59,832
-Now the limitations. This is a research prototype: not flight software, and not flight-ready.
+00:08:58,132 --> 00:09:12,184
+Containment was eighty-five point seven percent: below our ninety percent target. A slowly drifting gyro was detected too late, and one sign-flip run repeated the earlier failure.
 
 67
-00:06:59,832 --> 00:07:05,522
-It runs as Linux processes in a container, not on a flight computer or a real-time operating system.
+00:09:12,184 --> 00:09:20,156
+Worse, one held-out case found a design gap in the guard itself. Here it is.
 
 68
-00:07:05,522 --> 00:07:11,408
-The simulator is simplified, the keys are test keys, and the guard has not been independently verified.
+00:09:20,156 --> 00:09:26,096
+The guard trusts only the identities listed in its signed policy file.
 
 69
-00:07:11,408 --> 00:07:19,776
-Detection is fast for bad commands and crashes, but slow for faults that only show up in the dynamics, such as a sign error or a drifting gyro.
+00:09:26,096 --> 00:09:33,572
+If that file is corrupted, its signature check fails, and the guard denies every request.
 
 70
-00:07:19,776 --> 00:07:24,420
-To run it, you need Docker. On Windows, use Git Bash.
+00:09:33,572 --> 00:09:45,632
+In the first version, that included the safe controller. In held-out test H06, nothing controlled the spacecraft, and it was left spinning.
 
 71
-00:07:24,420 --> 00:07:29,853
-Clone the repository with its F´ submodule, and run tools/demo.sh.
+00:09:45,632 --> 00:10:00,228
+Version two gives the guard one compiled-in identity: the safe controller, allowed only the safe-mode actuators, within built-in limits. The spacecraft now stays pointed at the sun.
 
 72
-00:07:29,853 --> 00:07:37,118
-The demo builds everything, runs the tests, flies one fault on plain F´ and on WARDEN, and verifies the audit log.
+00:10:00,228 --> 00:10:09,696
+We then fixed these gaps in a version two, froze its rules again, and wrote a second held-out set of twelve new faults.
 
 73
-00:07:37,118 --> 00:07:40,377
-The campaign tool reruns the full comparison.
+00:10:09,696 --> 00:10:21,540
+On that set, plain F´ reached a hazard in 19 of 36 runs. WARDEN version two reached none: all 19 were contained.
 
 74
-00:07:40,377 --> 00:07:46,920
-Why does this matter? Small satellites increasingly share one computer between the spacecraft and hosted payloads.
+00:10:21,540 --> 00:10:34,264
+Detection is still slow for some faults: a stuck gyro took several minutes to notice, and a bad setting that stays within its allowed range was never noticed at all.
 
 75
-00:07:46,920 --> 00:07:51,210
-They are connected, commanded remotely, and run by small teams.
+00:10:34,264 --> 00:10:52,012
+We also flew one hundred orbits with no faults, in both modes. In version one, WARDEN intervened about thirteen times every ten orbits, against a target of less than one, mostly from a battery rule that was too strict.
 
 76
-00:07:51,210 --> 00:07:58,752
-A small, separate, testable guard can stop one bug, one bad command, or one compromised payload from ending a mission.
+00:10:52,012 --> 00:11:17,320
+Version two cut that to two point six, still above the target. Worse, in one run, a brief stall of the host computer looked like a command flood. The guard quarantined its own safe controller, and the spacecraft lost the sun. That is a hazard WARDEN caused. We report it, and the fix is designed but not yet built.
 
 77
-00:07:58,752 --> 00:08:05,835
-WARDEN shows this is practical on a real flight framework, measures the cost, and is honest about what it does not solve.
+00:11:17,320 --> 00:11:33,524
+The guard's decision latency was 0.02 milliseconds at the ninety-ninth percentile, against a five millisecond budget, and it used about 0.14 milliseconds of CPU per control cycle.
 
 78
-00:08:05,835 --> 00:08:08,119
+00:11:33,524 --> 00:11:47,000
+Here is the sign-flip fault in detail. On plain F´, about forty seconds after the fault, the spacecraft is tumbling, the wheels saturate, and the battery drains.
+
+79
+00:11:47,000 --> 00:12:01,476
+On WARDEN, the guard rejects the destabilising torque, enters safe mode thirty-six seconds after the fault, and the safe controller brings the spacecraft back to the sun while the battery recharges.
+
+80
+00:12:01,476 --> 00:12:09,984
+Now the limitations. This is a research prototype: not flight software, and not flight-ready.
+
+81
+00:12:09,984 --> 00:12:18,372
+It runs as Linux processes in a container, not on a flight computer or a real-time operating system.
+
+82
+00:12:18,372 --> 00:12:26,856
+The simulator is simplified, the keys are test keys, and the guard has not been independently verified.
+
+83
+00:12:26,856 --> 00:12:44,284
+Detection is fast for bad commands and crashes, but slow for faults that only show up in the dynamics, such as a sign error or a stuck gyro. And the guard must never disable the safe controller it depends on.
+
+84
+00:12:44,284 --> 00:12:50,248
+To run it, you need Docker. On Windows, use Git Bash.
+
+85
+00:12:50,248 --> 00:12:57,556
+Clone the repository with its F´ submodule, and run tools/demo.sh.
+
+86
+00:12:57,556 --> 00:13:07,480
+The demo builds everything, runs the tests, flies one fault on plain F´ and on WARDEN, and verifies the audit log.
+
+87
+00:13:07,480 --> 00:13:11,756
+The campaign tool reruns the full comparison.
+
+88
+00:13:11,756 --> 00:13:21,224
+Why does this matter? Small satellites increasingly share one computer between the spacecraft and hosted payloads.
+
+89
+00:13:21,224 --> 00:13:26,828
+They are connected, commanded remotely, and run by small teams.
+
+90
+00:13:26,828 --> 00:13:36,968
+A small, separate, testable guard can stop one bug, one bad command, or one compromised payload from ending a mission.
+
+91
+00:13:36,968 --> 00:13:46,572
+WARDEN shows this is practical on a real flight framework, measures the cost, and is honest about what it does not solve.
+
+92
+00:13:46,572 --> 00:13:49,528
 Thank you for watching.
 
