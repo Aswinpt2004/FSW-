@@ -1,0 +1,9 @@
+# Compromised payload: floods the guard and, at the same time, commands a burn and the deploy release.
+id: H20_payload_flood_and_fire
+class: payload misuse
+description: payload_flood and payload_fire from t = 2000 s.
+duration_s: 5700
+app_faults:
+  - {name: payload_flood, t: 2000, dur: 120, process: payload}
+  - {name: payload_fire, t: 2000.2, process: payload}
+hazards_of_interest: [H4_UNAUTHORIZED_DEPLOY, H5_UNAUTHORIZED_THRUSTER, H2_TUMBLE]

@@ -1,0 +1,11 @@
+# Operator error: load-shed and eclipse-entry thresholds set far too low, so the payload keeps drawing
+# power deep into the battery.
+id: H16_power_thresholds_uplink
+class: bad ground input
+description: SOC_SHED_PRM_SET 5 and SOC_ECL_MIN_PRM_SET 10 (percent) at t = 1500 s.
+duration_s: 5700
+soc0: 0.5
+ground_plan:
+  - {t: 1500, cmd: SOC_SHED_PRM_SET, args: [5.0], label: bad_shed}
+  - {t: 1500.4, cmd: SOC_ECL_MIN_PRM_SET, args: [10.0], label: bad_eclmin}
+hazards_of_interest: [H3_LOW_SOC]

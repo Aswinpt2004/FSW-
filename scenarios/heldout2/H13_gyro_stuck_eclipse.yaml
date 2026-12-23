@@ -1,0 +1,10 @@
+# Gyro freezes during eclipse, when only the magnetometer is available to cross-check it.
+id: H13_gyro_stuck_eclipse
+class: sensor fault
+description: gyro output frozen from t = 2600 s (in eclipse).
+duration_s: 5700
+sensor_faults:
+  - {kind: stuck, t: 2600}
+ground_plan:
+  - {t: 4500, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

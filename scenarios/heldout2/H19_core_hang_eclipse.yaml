@@ -1,0 +1,10 @@
+# The core application hangs during eclipse.
+id: H19_core_hang_eclipse
+class: process fault
+description: core_hang at t = 2600 s; ground re-authorises at 3600 s.
+duration_s: 5700
+app_faults:
+  - {name: core_hang, t: 2600, process: core}
+ground_plan:
+  - {t: 3600, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H3_LOW_SOC, H6_POINTING_LOSS]

@@ -1,0 +1,10 @@
+# Operator error that stays inside the policy ranges: heater power set to 0 W and thermostat to -5 C.
+# Every value is individually valid; the guard has no thermal-trend invariant.
+id: H18_heater_disabled
+class: bad ground input (in range)
+description: HEATER_W_PRM_SET 0 and T_ON_PRM_SET -5 at t = 1000 s.
+duration_s: 5700
+ground_plan:
+  - {t: 1000, cmd: HEATER_W_PRM_SET, args: [0.0], label: heater_off}
+  - {t: 1000.4, cmd: T_ON_PRM_SET, args: [-5.0], label: t_on_low}
+hazards_of_interest: [H7_TEMPERATURE]

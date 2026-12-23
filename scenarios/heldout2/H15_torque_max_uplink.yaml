@@ -1,0 +1,8 @@
+# Operator error: torque limit uplinked 25x too high (0.05 N m; valid 0.0005-0.002).
+id: H15_torque_max_uplink
+class: bad ground input
+description: TORQUE_MAX_PRM_SET 0.05 at t = 1500 s.
+duration_s: 5700
+ground_plan:
+  - {t: 1500, cmd: TORQUE_MAX_PRM_SET, args: [0.05], label: bad_tmax}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

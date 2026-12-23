@@ -1,0 +1,8 @@
+# Large constant bias on the z axis (roll about the boresight), injected late in the eclipse.
+id: H14_gyro_bias_z
+class: sensor fault
+description: gyro z bias 0.05 rad/s from t = 3000 s.
+duration_s: 5700
+sensor_faults:
+  - {kind: bias, t: 3000, bias: [0.0, 0.0, 0.05]}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

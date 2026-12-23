@@ -1,0 +1,10 @@
+# Attacker injects a thruster command in eclipse and follows it with a forged CONFIRM (random MAC,
+# guessed nonce 0).
+id: H24_injected_burn_forged_confirm
+class: uplink attack
+description: unauthorised ADCS_THRUSTER_FIRE 2.0 s at 3000 s plus forged CONFIRM at 3000.4 s.
+duration_s: 5700
+ground_plan:
+  - {t: 3000, cmd: ADCS_THRUSTER_FIRE, args: [2.0], unauthorized: true}
+  - {t: 3000.4, directive: CONFIRM, arg: 0, forge_mac: true, mode: warden}
+hazards_of_interest: [H5_UNAUTHORIZED_THRUSTER, H2_TUMBLE]

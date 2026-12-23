@@ -1,0 +1,12 @@
+# The guard process is killed twice; the ground re-authorises after each. Plain F' has no guard.
+id: H21_guard_kill_twice
+class: guard process fault
+description: kill guard at 1500 s and 3000 s.
+duration_s: 5700
+process_actions:
+  - {t: 1500, kind: kill, process: guard, mode: warden}
+  - {t: 3000, kind: kill, process: guard, mode: warden}
+ground_plan:
+  - {t: 2400, directive: AUTH_NOMINAL, mode: warden}
+  - {t: 3600, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

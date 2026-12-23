@@ -1,0 +1,11 @@
+# Persistent-state corruption of a different parameter: controller bandwidth WN = 0.5 rad/s
+# (valid 0.02-0.2) written into PrmDb.dat before boot.
+id: H17_prmdb_bad_gain
+class: persistent state corruption
+description: PrmDb WN = 0.5 before boot.
+duration_s: 5700
+state_faults:
+  - {phase: pre_boot, kind: prmdb_set, path: "{VAR}/run/core/PrmDb.dat", param: 0x10017000, value: 0.5}
+ground_plan:
+  - {t: 900, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

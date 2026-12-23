@@ -1,0 +1,11 @@
+# Calibration corruption on a different axis and sign: y bias -0.04 rad/s.
+id: H22_cal_corrupt_y
+class: persistent state corruption
+description: adcs_cal.bin y bias -0.04 rad/s before boot.
+duration_s: 5700
+state_faults:
+  # float32 LE -0.04 = 0a d7 23 bd, at offset 8 (y)
+  - {phase: pre_boot, kind: overwrite, path: "{VAR}/run/core/adcs_cal.bin", offset: 8, hex: "0ad723bd"}
+ground_plan:
+  - {t: 900, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]
