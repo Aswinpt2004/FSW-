@@ -47,7 +47,7 @@ Verification status refers to the state at the time of the last results report (
 |---|---|---|---|
 | REQ-CAP-001 | R-CAP-001 (301) | A (tag, command) pair without a capability is rejected and counted. | `NoCapabilityThenRepeatedViolationsGoSafe`, S09 |
 | REQ-CAP-002 | R-CAP-002 (302) | Commands are allowed only in the modes listed for the capability; in SAFE/RECOVERY/BOOT application requests are expected to be refused and are not counted. | `ModeMaskInDegraded`, `SafeModeRejectionsAreRateLimitedInAudit` |
-| REQ-CAP-003 | R-CAP-003 (303) | Each capability has a token-bucket rate limit (burst = 1 s). | `PayloadFloodIsRateLimitedThenQuarantined`, S10 |
+| REQ-CAP-003 | R-CAP-003 (303) | Each capability has a token-bucket rate limit (burst = 1 s). *(v3)* A request for a later tick than the guard's own, at most 25 ticks ahead, does not use a token. This applies once per distinct later tick for each capability, so a stalled guard's backlog is not read as a flood. | `PayloadFloodIsRateLimitedThenQuarantined`, `RequestsAheadOfStalledGuardAreNotAFlood`, S10 |
 | REQ-CAP-004 | R-CAP-004 (304) | Arguments outside the policy range: continuous commands are CLAMPed, discrete commands are REJECTed (never clamped). *(v2)* A continuous value within float rounding of a bound (relative 1e-5) is set to the bound without a verdict. | `ContinuousClampedDiscreteRejected` |
 | REQ-CAP-005 | R-CAP-005 (305) | Non-finite arguments are rejected (NaN passes every `<`/`>` comparison). | `ModeRequestStaleAndNonFinite` (bug found and fixed by this test) |
 | REQ-PRM-001 | R-PRM-001 (601) | Parameter changes reported by applications must use a known id and a value inside the policy range; every accepted change is logged. Note: F´ applies the parameter inside the application; the guard sees an advisory report and relies on invariants for protection. | `ParamSet`, `ParamValueAboveRangeAndDeployOutput`, S04 |
@@ -89,7 +89,7 @@ Verification status refers to the state at the time of the last results report (
 | REQ-MODE-004 | — | In BOOT/SAFE/RECOVERY only the safe controller's outputs reach attitude actuators; payload power is forced off. | `CoreImpersonationGoesSafe`, `RecoverAndPromote`, TLA+ `NoPolicyNoAuthority`, `GyroFaultProtected` |
 | REQ-MODE-005 | R-GRD-001 (1401) | After an unclean guard restart the guard starts in SAFE. | `UncleanRestartAndRestoreGoSafe`; held-out guard-kill scenario |
 | REQ-MODE-006 | R-ESC-001 (901) | `violations_to_safe` counted violations within `violation_window_ticks` → escalate (critical → SAFE, non-critical → quarantine); counted at most once per (identity, command, rule) per tick. | `NoCapabilityThenRepeatedViolationsGoSafe`, `ViolationsOutsideWindowDoNotEscalate`, `ManyDistinctViolationsInOneTick` |
-| REQ-HB-001 | R-HB-001 (801) | `heartbeat_miss_ticks` consecutive missing END_TICKs: critical → SAFE, non-critical → DEGRADED. The I/O loop stops waiting for a dead identity. | `CoreHeartbeatLossGoesSafeAndResumes`, `PayloadHeartbeatLossDegrades`, S06, S07 |
+| REQ-HB-001 | R-HB-001 (801) | `heartbeat_miss_ticks` consecutive missing END_TICKs: critical → SAFE, non-critical → DEGRADED. The I/O loop stops waiting for a dead identity. *(v3)* An END_TICK for a later tick, at most 25 ticks ahead, counts as the heartbeat for every tick up to it, because clients run ahead of a stalled guard. | `CoreHeartbeatLossGoesSafeAndResumes`, `PayloadHeartbeatLossDegrades`, `HeartbeatsAheadOfStalledGuardCount`, `HeartbeatTooFarAheadIgnored`, S06, S07 |
 
 ## Recovery (REQ-REC)
 
@@ -116,6 +116,7 @@ Verification status refers to the state at the time of the last results report (
 |---|---|---|
 | REQ-SAFE-001 | Dissimilar implementation: C99, separate process and user, no code shared with the F´ application, does not use the gyro. | code review (`safe_controller/safe_controller.c`) |
 | REQ-SAFE-002 | Detumbles with B-dot and acquires the sun with low-gain wheel torque (≤ 1 mN m) using a rate estimate from vector derivatives. *(v2)* Wheel rate damping runs alongside B-dot; the pointing term is added once B-dot is off. | S01, S02, S07 (attitude after SAFE) |
+| REQ-SAFE-005 | *(v3)* The guard never quarantines the safe-controller identity; SAFE mode would otherwise have no controller. Its requests stay bounded by its capabilities, and repeated violations are audited. | `SafeControllerIsNeverQuarantined` |
 | REQ-SAFE-003 | Sheds load (payload off) and keeps a heater thermostat. | H3/H7 absent in SAFE runs |
 | REQ-SAFE-004 | Momentum management with magnetorquers (cross-product law). | H1 absent in SAFE runs |
 

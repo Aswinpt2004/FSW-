@@ -93,6 +93,7 @@ class Engine {
         bool dead;
         bool quarantined;
         uint32_t missed;
+        uint32_t hbAheadTick;  // v3: highest END_TICK seen for a tick the guard has not reached (0 = none)
         uint32_t violTicks[16];
         uint32_t nViol;
         uint32_t lastDedupTick;
@@ -147,6 +148,7 @@ class Engine {
     Sense m_s;
     IdentState m_id[MAX_IDENT];
     float m_tokens[MAX_CAPS];
+    uint32_t m_aheadTick[MAX_CAPS];  // v3: last request tick admitted ahead of the guard without a token
     Slot m_appSlot[S_COUNT];
     Slot m_safeSlot[S_COUNT];
     Slot m_exec[S_COUNT];

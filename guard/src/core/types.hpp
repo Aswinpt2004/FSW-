@@ -25,6 +25,10 @@ constexpr float FALLBACK_WHEEL_MAX = 0.001f;   // N m
 constexpr float FALLBACK_MTQ_MAX = 0.2f;       // A m^2
 constexpr float FALLBACK_HEATER_MAX = 1.5f;    // W
 constexpr uint32_t FALLBACK_HB_MISS = 3U;      // ticks
+// v3: how far ahead of the guard's own tick an application frame may be and still count. When the
+// host stalls the guard, clients keep running on queued sensor frames; their END_TICKs and requests
+// for those later ticks prove liveness and must not be read as missed heartbeats or a command flood.
+constexpr uint32_t AHEAD_MAX_TICKS = 25U;     // 5 s at 5 Hz
 
 enum class Mode : uint8_t { BOOT = 0, NOMINAL = 1, DEGRADED = 2, SAFE = 3, RECOVERY = 4 };
 enum class Verdict : uint8_t { ALLOW = 0, CLAMP = 1, REJECT = 2, ESCALATE = 3, ARMED = 4, EXECUTED = 5 };

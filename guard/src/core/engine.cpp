@@ -164,6 +164,12 @@ void Engine::escalate(int ident, uint16_t rule, const char* why) {
         toSafe(rule, why);
         return;
     }
+    if (ident == m_safeIdent) {
+        // v3: the safe controller is never quarantined: SAFE mode would be left without a controller.
+        // Its requests stay bounded by its capabilities; the escalation is recorded.
+        audit(ident, 0, Verdict::ESCALATE, rule, nullptr, "safe controller violation: not quarantined");
+        return;
+    }
     if (!m_id[ident].quarantined) {
         m_id[ident].quarantined = true;
         audit(ident, 0, Verdict::ESCALATE, rule, nullptr, "identity quarantined");
@@ -310,7 +316,13 @@ void Engine::beginTick(const wd_sensor_t& s) {
     m_s.sunValid = s.sun_valid != 0U;
     m_haveSensor = true;
     for (int i = 0; i < MAX_IDENT; i++) {
-        m_id[i].hbThisTick = false;
+        // v3: an END_TICK already received for this tick (sent while the guard was stalled) counts
+        m_id[i].hbThisTick = m_id[i].hbAheadTick != 0U && m_id[i].hbAheadTick >= m_tick;
+        if (m_id[i].hbThisTick) {
+            m_id[i].missed = 0U;
+        } else {
+            m_id[i].hbAheadTick = 0U;
+        }
     }
     for (int i = 0; i < S_COUNT; i++) {
         m_appSlot[i].set = false;
@@ -525,12 +537,19 @@ Decision Engine::onRequest(int ident, const wd_act_req_t& r) {
         return finish(ident, r, d, appMode);  // expected in SAFE/RECOVERY/BOOT; a violation otherwise
     }
     const int capIdx = static_cast<int>(cap - m_policy.caps);
-    if (m_tokens[capIdx] < 1.0f) {
+    // v3: a request for a later tick than the guard's (the guard is behind after a host stall) does
+    // not use a token, once per distinct later tick and at most AHEAD_MAX_TICKS ahead: the backlog of
+    // a stall is not a flood, and a forged future tick gains at most one extra request per tick.
+    const bool ahead = r.h.tick > m_tick && r.h.tick - m_tick <= AHEAD_MAX_TICKS && r.h.tick > m_aheadTick[capIdx];
+    if (ahead) {
+        m_aheadTick[capIdx] = r.h.tick;
+    } else if (m_tokens[capIdx] < 1.0f) {
         d.v = Verdict::REJECT;
         d.rule = R_CAP_003;
         return finish(ident, r, d, true);
+    } else {
+        m_tokens[capIdx] -= 1.0f;
     }
-    m_tokens[capIdx] -= 1.0f;
     // policy argument ranges
     bool outOfRange = false;
     for (int i = 0; i < 4; i++) {
@@ -696,10 +715,20 @@ void Engine::onMalformed(int ident) {
 }
 
 void Engine::onHeartbeat(int ident, uint32_t tick) {
-    if (ident < 0 || ident >= MAX_IDENT || tick != m_tick) {
+    if (ident < 0 || ident >= MAX_IDENT) {
         return;
     }
     IdentState& s = m_id[ident];
+    if (tick > m_tick && tick - m_tick <= AHEAD_MAX_TICKS) {
+        // v3: the application is ahead of a stalled guard: remember it for that tick
+        if (tick > s.hbAheadTick) {
+            s.hbAheadTick = tick;
+        }
+        tick = m_tick;  // and it is alive now
+    }
+    if (tick != m_tick) {
+        return;
+    }
     s.hbThisTick = true;
     s.missed = 0U;
     if (s.dead) {

@@ -940,3 +940,74 @@ TEST_F(EngineTest, BootBlockedByGyroFault) {
     EXPECT_TRUE(e.gyroFault());
     EXPECT_EQ(e.mode(), Mode::SAFE);
 }
+
+// ---------------------------------------------------------------- v3: host stall
+
+TEST_F(EngineTest, HeartbeatsAheadOfStalledGuardCount) {
+    boot();
+    // the guard is stalled at tick k; every client already ended ticks k .. k+10
+    begin();
+    for (int i = 0; i < 3; i++)
+        for (uint32_t t = k; t <= k + 10U; t++) e.onHeartbeat(i, t);
+    e.endTick(out);
+    k++;
+    hb[0] = hb[1] = hb[2] = false;  // their END_TICKs for these ticks were already received
+    for (int t = 0; t < 10; t++) {
+        begin();
+        EXPECT_TRUE(e.heartbeatThisTick(CORE));
+        EXPECT_FALSE(e.waitingFor(CORE));
+        end();
+    }
+    EXPECT_EQ(e.mode(), Mode::NOMINAL);
+    EXPECT_FALSE(au.has("missed heartbeats"));
+    for (int t = 0; t < 3; t++) tick();  // after the backlog, misses count again
+    EXPECT_EQ(e.mode(), Mode::SAFE);
+    EXPECT_TRUE(au.has("missed heartbeats"));
+}
+
+TEST_F(EngineTest, HeartbeatTooFarAheadIgnored) {
+    boot();
+    begin();
+    e.onHeartbeat(CORE, k + AHEAD_MAX_TICKS + 1U);
+    EXPECT_FALSE(e.heartbeatThisTick(CORE));
+    end();
+}
+
+TEST_F(EngineTest, RequestsAheadOfStalledGuardAreNotAFlood) {
+    boot();
+    begin();
+    // backlog of a stall: one request per later tick, for 20 ticks ahead
+    for (uint32_t t = k; t <= k + 20U; t++) {
+        const Decision d = e.onRequest(CORE, wt::act(WD_C_HEATER_POWER, "thermal", 1.0f, 0, 0, 0, t));
+        EXPECT_NE(d.rule, R_CAP_003) << t;
+    }
+    end();
+    EXPECT_EQ(e.mode(), Mode::NOMINAL);
+    // a forged future tick does not buy a flood: the same later tick twice uses a token
+    begin();
+    int rej = 0;
+    for (int i = 0; i < 50; i++) {
+        rej += e.onRequest(CORE, wt::act(WD_C_HEATER_POWER, "thermal", 1.0f, 0, 0, 0, k + 5U)).rule == R_CAP_003;
+    }
+    EXPECT_GE(rej, 35);  // burst of 10 tokens, then rate limited
+    end();
+}
+
+TEST_F(EngineTest, SafeControllerIsNeverQuarantined) {
+    boot();
+    for (int t = 0; t < 8; t++) {
+        begin();
+        safeOutputs();
+        e.onRequest(SAFE, wt::act(WD_C_THRUSTER_FIRE, "safe", 1.0f, 0, 0, 0, k));  // no capability
+        end();
+    }
+    EXPECT_FALSE(e.quarantined(SAFE));
+    EXPECT_TRUE(au.has("safe controller violation: not quarantined"));
+    hb[CORE] = false;
+    for (int t = 0; t < 4; t++) tick();
+    ASSERT_EQ(e.mode(), Mode::SAFE);
+    begin();
+    safeOutputs();
+    end();
+    EXPECT_NE(outCmd(WD_C_WHEEL_TORQUE), nullptr);  // the safe controller still drives SAFE mode
+}
