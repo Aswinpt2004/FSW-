@@ -295,74 +295,86 @@ On that set, plain F´ reached a hazard in 19 of 36 runs. WARDEN version two rea
 Detection is still slow for some faults: a stuck gyro took several minutes to notice, and a bad setting that stays within its allowed range was never noticed at all.
 
 75
-00:10:34,264 --> 00:10:52,012
-We also flew one hundred orbits with no faults, in both modes. In version one, WARDEN intervened about thirteen times every ten orbits, against a target of less than one, mostly from a battery rule that was too strict.
+00:10:34,264 --> 00:10:49,996
+Version two's nominal hazard led to version three: the guard now tolerates a stalled host, and it never quarantines its own safe controller. We froze the rules a third time and wrote twelve more faults.
 
 76
-00:10:52,012 --> 00:11:17,320
-Version two cut that to two point six, still above the target. Worse, in one run, a brief stall of the host computer looked like a command flood. The guard quarantined its own safe controller, and the spacecraft lost the sun. That is a hazard WARDEN caused. We report it, and the fix is designed but not yet built.
+00:10:49,996 --> 00:11:02,656
+On this third held-out set, plain F´ reached a hazard in 13 of 36 runs. WARDEN version three reached none: all 13 contained.
 
 77
-00:11:17,320 --> 00:11:33,524
-The guard's decision latency was 0.02 milliseconds at the ninety-ninth percentile, against a five millisecond budget, and it used about 0.14 milliseconds of CPU per control cycle.
+00:11:02,656 --> 00:11:15,092
+But this set is weaker: seven of its twelve faults caused no hazard even without WARDEN, and slow faults such as a stuck gyro are still detected late.
 
 78
-00:11:33,524 --> 00:11:47,000
-Here is the sign-flip fault in detail. On plain F´, about forty seconds after the fault, the spacecraft is tumbling, the wheels saturate, and the battery drains.
+00:11:15,092 --> 00:11:40,400
+We also flew one hundred orbits with no faults, in both modes. Version one intervened about thirteen times every ten orbits, mostly from a battery rule that was too strict. Version two cut that to two point six, but in one run a host stall made the guard quarantine its own safe controller, and the spacecraft lost the sun.
 
 79
-00:11:47,000 --> 00:12:01,476
-On WARDEN, the guard rejects the destabilising torque, enters safe mode thirty-six seconds after the fault, and the safe controller brings the spacecraft back to the sun while the battery recharges.
+00:11:40,400 --> 00:12:00,356
+Version three made no interventions at all, and caused no hazard. That meets both targets. But the host never stalled during that study, so the fixes were not tested there. They are tested by unit tests and by the stall scenarios.
 
 80
-00:12:01,476 --> 00:12:09,984
-Now the limitations. This is a research prototype: not flight software, and not flight-ready.
+00:12:00,356 --> 00:12:16,560
+The guard's decision latency was 0.02 milliseconds at the ninety-ninth percentile, against a five millisecond budget, and it used about 0.14 milliseconds of CPU per control cycle.
 
 81
-00:12:09,984 --> 00:12:18,372
-It runs as Linux processes in a container, not on a flight computer or a real-time operating system.
+00:12:16,560 --> 00:12:30,036
+Here is the sign-flip fault in detail. On plain F´, about forty seconds after the fault, the spacecraft is tumbling, the wheels saturate, and the battery drains.
 
 82
-00:12:18,372 --> 00:12:26,856
-The simulator is simplified, the keys are test keys, and the guard has not been independently verified.
+00:12:30,036 --> 00:12:44,512
+On WARDEN, the guard rejects the destabilising torque, enters safe mode thirty-six seconds after the fault, and the safe controller brings the spacecraft back to the sun while the battery recharges.
 
 83
-00:12:26,856 --> 00:12:44,284
-Detection is fast for bad commands and crashes, but slow for faults that only show up in the dynamics, such as a sign error or a stuck gyro. And the guard must never disable the safe controller it depends on.
+00:12:44,512 --> 00:12:53,020
+Now the limitations. This is a research prototype: not flight software, and not flight-ready.
 
 84
-00:12:44,284 --> 00:12:50,248
-To run it, you need Docker. On Windows, use Git Bash.
+00:12:53,020 --> 00:13:01,408
+It runs as Linux processes in a container, not on a flight computer or a real-time operating system.
 
 85
-00:12:50,248 --> 00:12:57,556
-Clone the repository with its F´ submodule, and run tools/demo.sh.
+00:13:01,408 --> 00:13:09,892
+The simulator is simplified, the keys are test keys, and the guard has not been independently verified.
 
 86
-00:12:57,556 --> 00:13:07,480
-The demo builds everything, runs the tests, flies one fault on plain F´ and on WARDEN, and verifies the audit log.
+00:13:09,892 --> 00:13:27,608
+Detection is fast for bad commands and crashes, but slow for faults that only show up in the dynamics, such as a sign error or a stuck gyro. When the guard itself stalls, it still enters safe mode needlessly.
 
 87
-00:13:07,480 --> 00:13:11,756
-The campaign tool reruns the full comparison.
+00:13:27,608 --> 00:13:33,572
+To run it, you need Docker. On Windows, use Git Bash.
 
 88
-00:13:11,756 --> 00:13:21,224
-Why does this matter? Small satellites increasingly share one computer between the spacecraft and hosted payloads.
+00:13:33,572 --> 00:13:40,880
+Clone the repository with its F´ submodule, and run tools/demo.sh.
 
 89
-00:13:21,224 --> 00:13:26,828
-They are connected, commanded remotely, and run by small teams.
+00:13:40,880 --> 00:13:50,804
+The demo builds everything, runs the tests, flies one fault on plain F´ and on WARDEN, and verifies the audit log.
 
 90
-00:13:26,828 --> 00:13:36,968
-A small, separate, testable guard can stop one bug, one bad command, or one compromised payload from ending a mission.
+00:13:50,804 --> 00:13:55,080
+The campaign tool reruns the full comparison.
 
 91
-00:13:36,968 --> 00:13:46,572
-WARDEN shows this is practical on a real flight framework, measures the cost, and is honest about what it does not solve.
+00:13:55,080 --> 00:14:04,548
+Why does this matter? Small satellites increasingly share one computer between the spacecraft and hosted payloads.
 
 92
-00:13:46,572 --> 00:13:49,528
+00:14:04,548 --> 00:14:10,152
+They are connected, commanded remotely, and run by small teams.
+
+93
+00:14:10,152 --> 00:14:20,292
+A small, separate, testable guard can stop one bug, one bad command, or one compromised payload from ending a mission.
+
+94
+00:14:20,292 --> 00:14:29,896
+WARDEN shows this is practical on a real flight framework, measures the cost, and is honest about what it does not solve.
+
+95
+00:14:29,896 --> 00:14:32,852
 Thank you for watching.
 
