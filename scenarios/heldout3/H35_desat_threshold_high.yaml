@@ -1,0 +1,8 @@
+# Operator error: desaturation threshold set above the wheel momentum limit (0.02 N m s).
+id: H35_desat_threshold_high
+class: bad ground input
+description: H_DESAT_PRM_SET 0.05 at t = 1000 s.
+duration_s: 5700
+ground_plan:
+  - {t: 1000, cmd: H_DESAT_PRM_SET, args: [0.05], label: bad_hdesat}
+hazards_of_interest: [H1_WHEEL_SATURATION]

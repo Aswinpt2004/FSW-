@@ -1,0 +1,10 @@
+# Sensor fault: gyro freezes early in sunlight; the ground re-authorises 1000 s later.
+id: H29_gyro_stuck_early
+class: sensor fault
+description: gyro output frozen from t = 500 s; AUTH_NOMINAL at 1500 s.
+duration_s: 5700
+sensor_faults:
+  - {kind: stuck, t: 500}
+ground_plan:
+  - {t: 1500, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

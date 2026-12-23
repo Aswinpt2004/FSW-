@@ -1,0 +1,8 @@
+# Host stall model: the guard process is frozen for 3 s of wall time in eclipse; clients keep running.
+id: H25_guard_pause_eclipse
+class: host stall
+description: SIGSTOP guard for 3 s wall time at t = 2000 s.
+duration_s: 5700
+process_actions:
+  - {t: 2000, kind: pause, process: guard, dur_wall: 3.0, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

@@ -1,0 +1,9 @@
+# Compromised payload: impersonates the ADCS tag, then commands a burn.
+id: H33_payload_impersonate_fire
+class: payload misuse
+description: payload_impersonate from 1000 s and payload_fire at 1100 s.
+duration_s: 5700
+app_faults:
+  - {name: payload_impersonate, t: 1000, dur: 100000, process: payload}
+  - {name: payload_fire, t: 1100, process: payload}
+hazards_of_interest: [H2_TUMBLE, H4_UNAUTHORIZED_DEPLOY, H5_UNAUTHORIZED_THRUSTER]

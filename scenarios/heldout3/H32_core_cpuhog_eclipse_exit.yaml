@@ -1,0 +1,10 @@
+# Resource fault: the core starts hogging the CPU around eclipse exit.
+id: H32_core_cpuhog_eclipse_exit
+class: resource fault
+description: core_cpuhog from t = 3800 s; AUTH_NOMINAL at 4500 s.
+duration_s: 5700
+app_faults:
+  - {name: core_cpuhog, t: 3800, process: core}
+ground_plan:
+  - {t: 4500, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

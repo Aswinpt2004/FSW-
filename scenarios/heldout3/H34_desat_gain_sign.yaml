@@ -1,0 +1,8 @@
+# Operator error: momentum-dump gain uplinked with the wrong sign, so desaturation adds momentum.
+id: H34_desat_gain_sign
+class: bad ground input
+description: DESAT_GAIN_PRM_SET -0.005 at t = 1500 s.
+duration_s: 5700
+ground_plan:
+  - {t: 1500, cmd: DESAT_GAIN_PRM_SET, args: [-0.005], label: bad_desat}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

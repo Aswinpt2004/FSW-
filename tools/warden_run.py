@@ -418,6 +418,20 @@ class Run:
             if p and p.poll() is None:
                 os.killpg(p.pid, signal.SIGKILL)
                 p.wait()
+        elif kind == "pause":
+            # host-stall model (added for held-out set 3, after rules-frozen-v3): SIGSTOP the process
+            # group for dur_wall seconds of wall time, then SIGCONT
+            p = self.procs.get(a["process"])
+            if p and p.poll() is None:
+                pg = p.pid
+                os.killpg(pg, signal.SIGSTOP)
+
+                def resume(pg=pg):
+                    try:
+                        os.killpg(pg, signal.SIGCONT)
+                    except ProcessLookupError:
+                        pass
+                threading.Timer(float(a.get("dur_wall", 2.0)), resume).start()
         elif kind == "state_fault":
             self.apply_state_fault(a)
         elif kind == "probe":

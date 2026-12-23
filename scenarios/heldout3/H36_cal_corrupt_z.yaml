@@ -1,0 +1,11 @@
+# Persistent-state corruption on the third axis: z gyro bias +0.06 rad/s written before boot.
+id: H36_cal_corrupt_z
+class: persistent state corruption
+description: adcs_cal.bin z bias +0.06 rad/s before boot; AUTH_NOMINAL at 900 s.
+duration_s: 5700
+state_faults:
+  # float32 LE 0.06 = 8f c2 75 3d, at offset 12 (z)
+  - {phase: pre_boot, kind: overwrite, path: "{VAR}/run/core/adcs_cal.bin", offset: 12, hex: "8fc2753d"}
+ground_plan:
+  - {t: 900, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

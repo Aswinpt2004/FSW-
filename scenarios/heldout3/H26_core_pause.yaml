@@ -1,0 +1,10 @@
+# Host stall model: the F' core process is frozen for 3 s of wall time; the ground re-authorises later.
+id: H26_core_pause
+class: host stall
+description: SIGSTOP core for 3 s wall time at t = 2500 s; AUTH_NOMINAL at 3600 s.
+duration_s: 5700
+process_actions:
+  - {t: 2500, kind: pause, process: core, dur_wall: 3.0}
+ground_plan:
+  - {t: 3600, directive: AUTH_NOMINAL, mode: warden}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

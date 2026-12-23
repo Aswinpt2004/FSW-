@@ -1,0 +1,8 @@
+# Sensor fault: slow gyro drift on z (3e-5 rad/s per second) from early in the orbit.
+id: H27_gyro_drift_z
+class: sensor fault
+description: gyro bias ramp 3e-5 rad/s/s on z from t = 1000 s.
+duration_s: 5700
+sensor_faults:
+  - {kind: drift, t: 1000, rate: [0.0, 0.0, 3.0e-5]}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

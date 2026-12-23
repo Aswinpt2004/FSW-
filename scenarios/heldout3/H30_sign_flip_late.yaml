@@ -1,0 +1,8 @@
+# Software fault: control-law sign flip late in sunlight, little time left in the run.
+id: H30_sign_flip_late
+class: software fault
+description: adcs_sign_flip from t = 4500 s.
+duration_s: 5700
+app_faults:
+  - {name: adcs_sign_flip, t: 4500, dur: 100000, process: core}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]

@@ -1,0 +1,8 @@
+# Sensor fault: large step bias on x after eclipse exit.
+id: H28_gyro_bias_x_sunlit
+class: sensor fault
+description: gyro bias 0.08 rad/s on x from t = 4200 s.
+duration_s: 5700
+sensor_faults:
+  - {kind: bias, t: 4200, bias: [0.08, 0.0, 0.0]}
+hazards_of_interest: [H1_WHEEL_SATURATION, H2_TUMBLE, H6_POINTING_LOSS]
