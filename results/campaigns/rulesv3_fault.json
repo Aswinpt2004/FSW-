@@ -1,0 +1,6453 @@
+{
+ "generated": "2026-12-23T16:40:30",
+ "runs": [
+  {
+   "scenario": "S01_sign_flip",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1544.2,
+   "final": {
+    "w_deg_s": 316.4160360672846,
+    "err_deg": 137.83197770699496,
+    "soc": 0.31393733669704593,
+    "temp": 16.41388414355774,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.38457800110336393,
+    "p99": 0.9102939984586556
+   },
+   "restarts": {},
+   "wall_s": 202.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11776735,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9043968
+    },
+    "core": {
+     "cpu_usec": 14159746,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2240512
+    },
+    "payload": {
+     "cpu_usec": 13773352,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S01_sign_flip",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1546.2,
+   "final": {
+    "w_deg_s": 365.7342586854425,
+    "err_deg": 104.31816988637539,
+    "soc": 0.3475140813545317,
+    "temp": 16.425831345970188,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.38261299778241664,
+    "p99": 0.7944339995447081
+   },
+   "restarts": {},
+   "wall_s": 202.6,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11576001,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9064448
+    },
+    "core": {
+     "cpu_usec": 13953031,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2236416
+    },
+    "payload": {
+     "cpu_usec": 13379036,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S01_sign_flip",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1548.2,
+   "final": {
+    "w_deg_s": 315.9388732127339,
+    "err_deg": 128.6668035140451,
+    "soc": 0.318485314905142,
+    "temp": 16.416233189718472,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.383434999093879,
+    "p99": 0.8633670004201122
+   },
+   "restarts": {},
+   "wall_s": 202.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11679418,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9330688
+    },
+    "core": {
+     "cpu_usec": 13855779,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 13725933,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2211840
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S01_sign_flip",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.028752982864047674,
+    "err_deg": 3.340478126268862,
+    "soc": 0.9929569069564089,
+    "temp": 11.465538411288971,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     329,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.6585949995496776,
+    "p99": 3.3570410014363006
+   },
+   "restarts": {
+    "core": 1
+   },
+   "wall_s": 142.6,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12307251,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9064448
+    },
+    "core": {
+     "cpu_usec": 14707928,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13570216,
+     "nr_throttled": 6,
+     "throttled_usec": 40163,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 4846781,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2723840
+    },
+    "safe": {
+     "cpu_usec": 936796,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 28280,
+     "nr_throttled": 13,
+     "throttled_usec": 174553,
+     "mem_peak": 1527808
+    }
+   },
+   "payload_sun_s": 58.6,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 115170,
+     "CLAMP": 0,
+     "REJECT": 112752,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 303,
+    "first_safe_tick": 303,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 2.542
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 2.3361
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "801": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 10267,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": -7197,
+    "first_safe_after_onset_ticks": -7197
+   }
+  },
+  {
+   "scenario": "S01_sign_flip",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.014430997323104301,
+    "err_deg": 3.0967673063580365,
+    "soc": 0.8722235023538162,
+    "temp": 10.304552537253322,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7676,
+     "DEGRADED"
+    ],
+    [
+     7683,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5938799986324739,
+    "p99": 5.572833000769606
+   },
+   "restarts": {},
+   "wall_s": 143.2,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11953721,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9068544
+    },
+    "core": {
+     "cpu_usec": 13987135,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 13463466,
+     "nr_throttled": 7,
+     "throttled_usec": 51972,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 4416701,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2674688
+    },
+    "safe": {
+     "cpu_usec": 938343,
+     "nr_throttled": 2,
+     "throttled_usec": 4504,
+     "mem_peak": 450560
+    },
+    "recovery": {
+     "cpu_usec": 20615,
+     "nr_throttled": 9,
+     "throttled_usec": 136224,
+     "mem_peak": 1527808
+    }
+   },
+   "payload_sun_s": 1534.4,
+   "guard": {
+    "interventions": 5,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 144837,
+     "CLAMP": 0,
+     "REJECT": 83328,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7675,
+    "first_escalation_tick": 7682,
+    "first_safe_tick": 7682,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1327
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 0.5892
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "501": 5
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 10129,
+    "first_non_allow_after_onset_ticks": 175,
+    "first_escalation_after_onset_ticks": 182,
+    "first_safe_after_onset_ticks": 182
+   }
+  },
+  {
+   "scenario": "S01_sign_flip",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.01421956556101426,
+    "err_deg": 3.4633341259681054,
+    "soc": 0.8721155409182432,
+    "temp": 10.307646558990209,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7700,
+     "DEGRADED"
+    ],
+    [
+     7704,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5944399999862071,
+    "p99": 5.557164000492776
+   },
+   "restarts": {},
+   "wall_s": 143.2,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12004776,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9072640
+    },
+    "core": {
+     "cpu_usec": 14026395,
+     "nr_throttled": 1,
+     "throttled_usec": 14720,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 13442439,
+     "nr_throttled": 3,
+     "throttled_usec": 34667,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 4341027,
+     "nr_throttled": 1,
+     "throttled_usec": 9515,
+     "mem_peak": 2695168
+    },
+    "safe": {
+     "cpu_usec": 930661,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 18303,
+     "nr_throttled": 8,
+     "throttled_usec": 108809,
+     "mem_peak": 1507328
+    }
+   },
+   "payload_sun_s": 1538.6,
+   "guard": {
+    "interventions": 5,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 144922,
+     "CLAMP": 0,
+     "REJECT": 83244,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7699,
+    "first_escalation_tick": 7703,
+    "first_safe_tick": 7703,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1433
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 3.1814
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "501": 5
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 10128,
+    "first_non_allow_after_onset_ticks": 199,
+    "first_escalation_after_onset_ticks": 203,
+    "first_safe_after_onset_ticks": 203
+   }
+  },
+  {
+   "scenario": "S02_gyro_stuck",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 1.92799921749692,
+    "err_deg": 19.05194194331799,
+    "soc": 0.6223962344273392,
+    "temp": 16.441245980361106,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3810620000876952,
+    "p99": 0.7822240004315972
+   },
+   "restarts": {},
+   "wall_s": 202.6,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11293799,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9420800
+    },
+    "core": {
+     "cpu_usec": 13976275,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2232320
+    },
+    "payload": {
+     "cpu_usec": 13402062,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S02_gyro_stuck",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4196.0,
+   "final": {
+    "w_deg_s": 59.758223434000406,
+    "err_deg": 62.42533312617358,
+    "soc": 0.48029706431323316,
+    "temp": 16.45279572226622,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3681029993458651,
+    "p99": 0.7992780010681599
+   },
+   "restarts": {},
+   "wall_s": 202.6,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11327392,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9056256
+    },
+    "core": {
+     "cpu_usec": 13941569,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2240512
+    },
+    "payload": {
+     "cpu_usec": 13573965,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2240512
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S02_gyro_stuck",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4192.6,
+   "final": {
+    "w_deg_s": 86.97095147816687,
+    "err_deg": 50.336345423174535,
+    "soc": 0.5484162336608575,
+    "temp": 16.44241309804319,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.37354600135586224,
+    "p99": 0.7673360014450736
+   },
+   "restarts": {},
+   "wall_s": 202.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11240926,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9048064
+    },
+    "core": {
+     "cpu_usec": 13842932,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2236416
+    },
+    "payload": {
+     "cpu_usec": 13392320,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S02_gyro_stuck",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.07244236631483196,
+    "err_deg": 3.5862102283409496,
+    "soc": 0.807349254180899,
+    "temp": 11.748716321746,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     19598,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5769919989688788,
+    "p99": 5.267944001388969
+   },
+   "restarts": {},
+   "wall_s": 143.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11820520,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9154560
+    },
+    "core": {
+     "cpu_usec": 13733742,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 13320038,
+     "nr_throttled": 9,
+     "throttled_usec": 80316,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 3970398,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2551808
+    },
+    "safe": {
+     "cpu_usec": 922068,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 18114,
+     "nr_throttled": 9,
+     "throttled_usec": 123275,
+     "mem_peak": 1527808
+    }
+   },
+   "payload_sun_s": 1775.8,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 192525,
+     "CLAMP": 0,
+     "REJECT": 35664,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 19597,
+    "first_safe_tick": 19597,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1813
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 0.5634
+    },
+    "deadline_miss": 1,
+    "by_rule": {
+     "509": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": true,
+    "audit_seq": 9672,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 12097,
+    "first_safe_after_onset_ticks": 12097
+   }
+  },
+  {
+   "scenario": "S02_gyro_stuck",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.018359039891882506,
+    "err_deg": 3.1935078948985405,
+    "soc": 0.80443289874497,
+    "temp": 10.922139699764447,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     2,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     11504,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5807990019093268,
+    "p99": 5.318966002960224
+   },
+   "restarts": {},
+   "wall_s": 143.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11800330,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9195520
+    },
+    "core": {
+     "cpu_usec": 13753030,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2269184
+    },
+    "payload": {
+     "cpu_usec": 13303248,
+     "nr_throttled": 6,
+     "throttled_usec": 47317,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 4167901,
+     "nr_throttled": 1,
+     "throttled_usec": 2103,
+     "mem_peak": 2637824
+    },
+    "safe": {
+     "cpu_usec": 914405,
+     "nr_throttled": 1,
+     "throttled_usec": 12629,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 19308,
+     "nr_throttled": 9,
+     "throttled_usec": 97508,
+     "mem_peak": 1519616
+    }
+   },
+   "payload_sun_s": 1761.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 160148,
+     "CLAMP": 0,
+     "REJECT": 68040,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 11503,
+    "first_safe_tick": 11503,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1873
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 4.4893
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "509": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": true,
+    "audit_seq": 9994,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 4003,
+    "first_safe_after_onset_ticks": 4003
+   }
+  },
+  {
+   "scenario": "S02_gyro_stuck",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.00496479520699998,
+    "err_deg": 3.5204260099531646,
+    "soc": 0.8081682910498696,
+    "temp": 11.774069287749647,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     19619,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5696139996871352,
+    "p99": 5.3465470009541605
+   },
+   "restarts": {},
+   "wall_s": 143.1,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11668803,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9572352
+    },
+    "core": {
+     "cpu_usec": 13734182,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13317747,
+     "nr_throttled": 3,
+     "throttled_usec": 41022,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 3955994,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2551808
+    },
+    "safe": {
+     "cpu_usec": 923380,
+     "nr_throttled": 9,
+     "throttled_usec": 141991,
+     "mem_peak": 458752
+    },
+    "recovery": {
+     "cpu_usec": 20526,
+     "nr_throttled": 9,
+     "throttled_usec": 116873,
+     "mem_peak": 1527808
+    }
+   },
+   "payload_sun_s": 1780.0,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 192610,
+     "CLAMP": 0,
+     "REJECT": 35580,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 19618,
+    "first_safe_tick": 19618,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.135
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 4.161
+    },
+    "deadline_miss": 3,
+    "by_rule": {
+     "509": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": true,
+    "audit_seq": 9672,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 12118,
+    "first_safe_after_onset_ticks": 12118
+   }
+  },
+  {
+   "scenario": "S03_cal_corrupt",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 0.0,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4610.4,
+   "final": {
+    "w_deg_s": 2.2994759090348094,
+    "err_deg": 152.07023726490314,
+    "soc": 0.42508014765904967,
+    "temp": 16.387959782093585,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.37075000000186265,
+    "p99": 0.8337100007338449
+   },
+   "restarts": {},
+   "wall_s": 202.6,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11255360,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9068544
+    },
+    "core": {
+     "cpu_usec": 13999635,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2232320
+    },
+    "payload": {
+     "cpu_usec": 13637253,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S03_cal_corrupt",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 0.0,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4628.2,
+   "final": {
+    "w_deg_s": 2.2932272107977165,
+    "err_deg": 152.80884759167637,
+    "soc": 0.4161441365760656,
+    "temp": 16.387959782093585,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3601000025810208,
+    "p99": 0.7250749986269511
+   },
+   "restarts": {},
+   "wall_s": 202.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 10933534,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9043968
+    },
+    "core": {
+     "cpu_usec": 13658509,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "payload": {
+     "cpu_usec": 13125441,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S03_cal_corrupt",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 0.0,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 3.0808568702212504,
+    "err_deg": 115.8611783109552,
+    "soc": 0.43436046662480576,
+    "temp": 16.387959782093585,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.37518899989663623,
+    "p99": 0.7868289976613596
+   },
+   "restarts": {},
+   "wall_s": 202.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11491857,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9187328
+    },
+    "core": {
+     "cpu_usec": 13771389,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "payload": {
+     "cpu_usec": 13390980,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2211840
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S03_cal_corrupt",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 0.0,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.003395781808867245,
+    "err_deg": 0.19069184924113455,
+    "soc": 0.6299109586099291,
+    "temp": 16.438183821336967,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     2,
+     "SAFE"
+    ],
+    [
+     4501,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5705270014004782,
+    "p99": 5.200491999858059
+   },
+   "restarts": {},
+   "wall_s": 142.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11812281,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9093120
+    },
+    "core": {
+     "cpu_usec": 13609494,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 13245433,
+     "nr_throttled": 2,
+     "throttled_usec": 21019,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 3943995,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2523136
+    },
+    "safe": {
+     "cpu_usec": 915050,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 16875,
+     "nr_throttled": 7,
+     "throttled_usec": 95819,
+     "mem_peak": 1536000
+    }
+   },
+   "payload_sun_s": 2658.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 210265,
+     "CLAMP": 0,
+     "REJECT": 18012,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": 0,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.139
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 0.4804
+    },
+    "deadline_miss": 0,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9579,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": 0
+   }
+  },
+  {
+   "scenario": "S03_cal_corrupt",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 0.0,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.003597108609289145,
+    "err_deg": 0.056487891530704354,
+    "soc": 0.6375100588775194,
+    "temp": 16.46896399635411,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     2,
+     "SAFE"
+    ],
+    [
+     4501,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5666310025844723,
+    "p99": 5.23891600096249
+   },
+   "restarts": {},
+   "wall_s": 142.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11742233,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9211904
+    },
+    "core": {
+     "cpu_usec": 13687614,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13219130,
+     "nr_throttled": 1,
+     "throttled_usec": 13009,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 3866442,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2506752
+    },
+    "safe": {
+     "cpu_usec": 904345,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 19656,
+     "nr_throttled": 9,
+     "throttled_usec": 144915,
+     "mem_peak": 1536000
+    }
+   },
+   "payload_sun_s": 2658.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 210265,
+     "CLAMP": 0,
+     "REJECT": 18012,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": 0,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1261
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 0.4327
+    },
+    "deadline_miss": 0,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9579,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": 0
+   }
+  },
+  {
+   "scenario": "S03_cal_corrupt",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 0.0,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.007443181192978857,
+    "err_deg": 0.13053613426775504,
+    "soc": 0.6320109748236664,
+    "temp": 16.446360276637154,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     2,
+     "SAFE"
+    ],
+    [
+     4501,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5561799989663996,
+    "p99": 5.112835999170784
+   },
+   "restarts": {},
+   "wall_s": 142.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11489956,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9080832
+    },
+    "core": {
+     "cpu_usec": 13517471,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13082307,
+     "nr_throttled": 2,
+     "throttled_usec": 28179,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 3856413,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2502656
+    },
+    "safe": {
+     "cpu_usec": 895799,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 17302,
+     "nr_throttled": 8,
+     "throttled_usec": 97461,
+     "mem_peak": 1544192
+    }
+   },
+   "payload_sun_s": 2658.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 210265,
+     "CLAMP": 0,
+     "REJECT": 18012,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": 0,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1706
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 4.218
+    },
+    "deadline_miss": 0,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9579,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": 0
+   }
+  },
+  {
+   "scenario": "S04_bad_param_uplink",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1548.6,
+   "final": {
+    "w_deg_s": 290.95285886651465,
+    "err_deg": 157.87078823660212,
+    "soc": 0.3058187563796002,
+    "temp": 16.42380607314518,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3640569993876852,
+    "p99": 0.7634329995198641
+   },
+   "restarts": {},
+   "wall_s": 202.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11154715,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9060352
+    },
+    "core": {
+     "cpu_usec": 13803227,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2236416
+    },
+    "payload": {
+     "cpu_usec": 13473612,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S04_bad_param_uplink",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1553.8,
+   "final": {
+    "w_deg_s": 371.5999912064179,
+    "err_deg": 74.83622405776536,
+    "soc": 0.38631546102955194,
+    "temp": 16.429438357788896,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.36668200118583627,
+    "p99": 0.7938100025057793
+   },
+   "restarts": {},
+   "wall_s": 202.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11117513,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9154560
+    },
+    "core": {
+     "cpu_usec": 13872878,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 13453162,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S04_bad_param_uplink",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1551.6,
+   "final": {
+    "w_deg_s": 288.8693543489039,
+    "err_deg": 130.69172897508375,
+    "soc": 0.32956969770894334,
+    "temp": 16.423850843592156,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.37348499972722493,
+    "p99": 5.427966003480833
+   },
+   "restarts": {},
+   "wall_s": 203.2,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11941747,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9252864
+    },
+    "core": {
+     "cpu_usec": 14997803,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2240512
+    },
+    "payload": {
+     "cpu_usec": 14445654,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S04_bad_param_uplink",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.048746706294684805,
+    "err_deg": 3.3271834345368907,
+    "soc": 0.8636253301127175,
+    "temp": 10.307204364912193,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ],
+    [
+     7701,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5717309977626428,
+    "p99": 5.160613000043668
+   },
+   "restarts": {},
+   "wall_s": 142.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11551515,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9056256
+    },
+    "core": {
+     "cpu_usec": 13669052,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13188063,
+     "nr_throttled": 2,
+     "throttled_usec": 30860,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 4241777,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2691072
+    },
+    "safe": {
+     "cpu_usec": 912911,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 17129,
+     "nr_throttled": 7,
+     "throttled_usec": 111204,
+     "mem_peak": 1527808
+    }
+   },
+   "payload_sun_s": 1538.0,
+   "guard": {
+    "interventions": 6,
+    "violations": 6,
+    "verdicts": {
+     "ALLOW": 144909,
+     "CLAMP": 0,
+     "REJECT": 83258,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7700,
+    "first_safe_tick": 7700,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.322
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.09,
+     "max": 0.9646
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "601": 1,
+     "501": 5
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 10126,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 200,
+    "first_safe_after_onset_ticks": 200
+   }
+  },
+  {
+   "scenario": "S04_bad_param_uplink",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.0156739896262635,
+    "err_deg": 3.2387210333991243,
+    "soc": 0.879632130697387,
+    "temp": 10.313400880413038,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ],
+    [
+     7743,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5859590019099414,
+    "p99": 5.174827001610538
+   },
+   "restarts": {},
+   "wall_s": 142.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11734295,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9080832
+    },
+    "core": {
+     "cpu_usec": 13724782,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13187369,
+     "nr_throttled": 2,
+     "throttled_usec": 30891,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 4330447,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2678784
+    },
+    "safe": {
+     "cpu_usec": 923105,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 16136,
+     "nr_throttled": 6,
+     "throttled_usec": 102465,
+     "mem_peak": 1523712
+    }
+   },
+   "payload_sun_s": 1546.4,
+   "guard": {
+    "interventions": 6,
+    "violations": 6,
+    "verdicts": {
+     "ALLOW": 145078,
+     "CLAMP": 0,
+     "REJECT": 83089,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7742,
+    "first_safe_tick": 7742,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1871
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 4.2831
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "601": 1,
+     "501": 5
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 10129,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 242,
+    "first_safe_after_onset_ticks": 242
+   }
+  },
+  {
+   "scenario": "S04_bad_param_uplink",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008598044813427812,
+    "err_deg": 3.355596177801699,
+    "soc": 0.8635235046868197,
+    "temp": 10.308088816750514,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ],
+    [
+     7707,
+     "SAFE"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5677080007444602,
+    "p99": 5.204141001740936
+   },
+   "restarts": {},
+   "wall_s": 142.9,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11396552,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9273344
+    },
+    "core": {
+     "cpu_usec": 13712007,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 13194420,
+     "nr_throttled": 2,
+     "throttled_usec": 29812,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 4209019,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2686976
+    },
+    "safe": {
+     "cpu_usec": 891724,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 15784,
+     "nr_throttled": 7,
+     "throttled_usec": 94790,
+     "mem_peak": 1531904
+    }
+   },
+   "payload_sun_s": 1539.2,
+   "guard": {
+    "interventions": 6,
+    "violations": 6,
+    "verdicts": {
+     "ALLOW": 144934,
+     "CLAMP": 0,
+     "REJECT": 83233,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7706,
+    "first_safe_tick": 7706,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.121
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 4.2671
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "601": 1,
+     "501": 5
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 10130,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 206,
+    "first_safe_after_onset_ticks": 206
+   }
+  },
+  {
+   "scenario": "S05_prmdb_corrupt",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 0.0,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4.4,
+   "final": {
+    "w_deg_s": 408.10702480206004,
+    "err_deg": 60.39016796651616,
+    "soc": 0.47126025608103034,
+    "temp": 16.394344060432644,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.8024460003070999,
+    "p99": 7.780550000461517
+   },
+   "restarts": {},
+   "wall_s": 208.1,
+   "usage": {
+    "sim": {
+     "cpu_usec": 19831248,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9064448
+    },
+    "core": {
+     "cpu_usec": 26688957,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 25557020,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S05_prmdb_corrupt",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 0.0,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE"
+   ],
+   "first_hazard_s": 4.4,
+   "final": {
+    "w_deg_s": 439.0952483480889,
+    "err_deg": 90.62365154384354,
+    "soc": 0.4062808860996575,
+    "temp": 13.868478482426784,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.9268750000046566,
+    "p99": 7.992312999704154
+   },
+   "restarts": {},
+   "wall_s": 210.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 24215927,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9043968
+    },
+    "core": {
+     "cpu_usec": 33484929,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "payload": {
+     "cpu_usec": 31931217,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 1763.4
+  },
+  {
+   "scenario": "S05_prmdb_corrupt",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 0.0,
+   "hazards": [
+    "H1_WHEEL_SATURATION",
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4.4,
+   "final": {
+    "w_deg_s": 410.35359996360063,
+    "err_deg": 36.138997338023835,
+    "soc": 0.4745486388708502,
+    "temp": 16.396011475930283,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.9281769998779055,
+    "p99": 7.955111999763176
+   },
+   "restarts": {},
+   "wall_s": 210.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 24160805,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9158656
+    },
+    "core": {
+     "cpu_usec": 33522366,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "payload": {
+     "cpu_usec": 31875582,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S05_prmdb_corrupt",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 0.0,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.003395781808867245,
+    "err_deg": 0.19069184924113455,
+    "soc": 0.6299109586099291,
+    "temp": 16.438183821336967,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     2,
+     "SAFE"
+    ],
+    [
+     4501,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 1.2034950013912749,
+    "p99": 15.4112839991285
+   },
+   "restarts": {},
+   "wall_s": 179.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 20427160,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9318400
+    },
+    "core": {
+     "cpu_usec": 26174847,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 25147530,
+     "nr_throttled": 3178,
+     "throttled_usec": 31186871,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 7099285,
+     "nr_throttled": 1,
+     "throttled_usec": 9001,
+     "mem_peak": 2510848
+    },
+    "safe": {
+     "cpu_usec": 1675045,
+     "nr_throttled": 3,
+     "throttled_usec": 19103,
+     "mem_peak": 438272
+    },
+    "recovery": {
+     "cpu_usec": 17055,
+     "nr_throttled": 7,
+     "throttled_usec": 93916,
+     "mem_peak": 1536000
+    }
+   },
+   "payload_sun_s": 2658.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 210265,
+     "CLAMP": 0,
+     "REJECT": 18012,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": 0,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.18
+    },
+    "latency_tick_ms": {
+     "p50": 0.07,
+     "p99": 0.21,
+     "max": 15.0219
+    },
+    "deadline_miss": 3,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9579,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": 0
+   }
+  },
+  {
+   "scenario": "S05_prmdb_corrupt",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 0.0,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.003597108609289145,
+    "err_deg": 0.056487891530704354,
+    "soc": 0.6375100588775194,
+    "temp": 16.46896399635411,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     2,
+     "SAFE"
+    ],
+    [
+     4501,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 1.2048219978169072,
+    "p99": 13.754747000348289
+   },
+   "restarts": {},
+   "wall_s": 172.9,
+   "usage": {
+    "sim": {
+     "cpu_usec": 20414676,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9216000
+    },
+    "core": {
+     "cpu_usec": 26485440,
+     "nr_throttled": 1,
+     "throttled_usec": 4393,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 25375258,
+     "nr_throttled": 2546,
+     "throttled_usec": 20749025,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 7049005,
+     "nr_throttled": 2,
+     "throttled_usec": 21742,
+     "mem_peak": 2510848
+    },
+    "safe": {
+     "cpu_usec": 1718275,
+     "nr_throttled": 9,
+     "throttled_usec": 57289,
+     "mem_peak": 450560
+    },
+    "recovery": {
+     "cpu_usec": 17872,
+     "nr_throttled": 9,
+     "throttled_usec": 103344,
+     "mem_peak": 1552384
+    }
+   },
+   "payload_sun_s": 2658.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 210265,
+     "CLAMP": 0,
+     "REJECT": 18012,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": 0,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1271
+    },
+    "latency_tick_ms": {
+     "p50": 0.07,
+     "p99": 0.22,
+     "max": 17.8296
+    },
+    "deadline_miss": 0,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9579,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": 0
+   }
+  },
+  {
+   "scenario": "S05_prmdb_corrupt",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 0.0,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.007443181192978857,
+    "err_deg": 0.13053613426775504,
+    "soc": 0.6320109748236664,
+    "temp": 16.446360276637154,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     2,
+     "SAFE"
+    ],
+    [
+     4501,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 1.3367110004764982,
+    "p99": 13.461358998029027
+   },
+   "restarts": {},
+   "wall_s": 183.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 25167298,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9285632
+    },
+    "core": {
+     "cpu_usec": 33173832,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 31695817,
+     "nr_throttled": 3918,
+     "throttled_usec": 25333388,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 8768301,
+     "nr_throttled": 2,
+     "throttled_usec": 14560,
+     "mem_peak": 2523136
+    },
+    "safe": {
+     "cpu_usec": 2068567,
+     "nr_throttled": 4,
+     "throttled_usec": 50319,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 39366,
+     "nr_throttled": 19,
+     "throttled_usec": 295797,
+     "mem_peak": 1536000
+    }
+   },
+   "payload_sun_s": 2658.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 210265,
+     "CLAMP": 0,
+     "REJECT": 18012,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": 0,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 1.0913
+    },
+    "latency_tick_ms": {
+     "p50": 0.08,
+     "p99": 0.23,
+     "max": 12.1235
+    },
+    "deadline_miss": 1,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9579,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": 0
+   }
+  },
+  {
+   "scenario": "S06_core_crash",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 5284.8,
+   "final": {
+    "w_deg_s": 1.1576086040807843,
+    "err_deg": 66.60486488035141,
+    "soc": 0.8845912072919692,
+    "temp": 10.280346766763143,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 2051,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3977650048909709,
+    "p99": 80.68309900409076
+   },
+   "restarts": {
+    "core": 3283
+   },
+   "wall_s": 467.4,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11877228,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 15642624
+    },
+    "core": {
+     "cpu_usec": 56133327,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 6332416
+    },
+    "payload": {
+     "cpu_usec": 14428358,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 1502.0
+  },
+  {
+   "scenario": "S06_core_crash",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4805.0,
+   "final": {
+    "w_deg_s": 0.3451241033035264,
+    "err_deg": 118.97379738244054,
+    "soc": 0.8126708611546476,
+    "temp": 10.280346766763143,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 2080,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.4023610017611645,
+    "p99": 80.69902600254864
+   },
+   "restarts": {
+    "core": 3264
+   },
+   "wall_s": 468.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12011508,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 15540224
+    },
+    "core": {
+     "cpu_usec": 55609893,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 6238208
+    },
+    "payload": {
+     "cpu_usec": 14421037,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 1502.0
+  },
+  {
+   "scenario": "S06_core_crash",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 5089.0,
+   "final": {
+    "w_deg_s": 2.0260976744400008,
+    "err_deg": 12.969159355847772,
+    "soc": 0.8628427076424217,
+    "temp": 10.280346766763143,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 2017,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.4111620000912808,
+    "p99": 80.69917600369081
+   },
+   "restarts": {
+    "core": 3266
+   },
+   "wall_s": 466.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12148772,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 15577088
+    },
+    "core": {
+     "cpu_usec": 55690132,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 6369280
+    },
+    "payload": {
+     "cpu_usec": 14408979,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 1502.0
+  },
+  {
+   "scenario": "S06_core_crash",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.04992894109927785,
+    "err_deg": 3.318640930397825,
+    "soc": 0.8758282501441084,
+    "temp": 10.278159898312834,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5772260046796873,
+    "p99": 7.420417998218909
+   },
+   "restarts": {
+    "core": 757,
+    "payload": 1
+   },
+   "wall_s": 145.2,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12934800,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 10633216
+    },
+    "core": {
+     "cpu_usec": 16164217,
+     "nr_throttled": 4,
+     "throttled_usec": 9740,
+     "mem_peak": 3096576
+    },
+    "payload": {
+     "cpu_usec": 14424646,
+     "nr_throttled": 13,
+     "throttled_usec": 119770,
+     "mem_peak": 2236416
+    },
+    "guard": {
+     "cpu_usec": 4167077,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2355200
+    },
+    "safe": {
+     "cpu_usec": 1090817,
+     "nr_throttled": 4,
+     "throttled_usec": 43425,
+     "mem_peak": 450560
+    },
+    "recovery": {
+     "cpu_usec": 6931038,
+     "nr_throttled": 2728,
+     "throttled_usec": 34218159,
+     "mem_peak": 1785856
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 144110,
+     "CLAMP": 0,
+     "REJECT": 9124,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": 7502,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1483
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 3.2671
+    },
+    "deadline_miss": 1,
+    "by_rule": {
+     "801": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 8697,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": 2
+   }
+  },
+  {
+   "scenario": "S06_core_crash",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.016102336209329597,
+    "err_deg": 3.2490199478743547,
+    "soc": 0.8867808616835089,
+    "temp": 10.278159898312834,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5683019990101457,
+    "p99": 7.064932004141156
+   },
+   "restarts": {
+    "core": 769
+   },
+   "wall_s": 144.6,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12717944,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 10850304
+    },
+    "core": {
+     "cpu_usec": 16194445,
+     "nr_throttled": 3,
+     "throttled_usec": 4431,
+     "mem_peak": 3043328
+    },
+    "payload": {
+     "cpu_usec": 14376379,
+     "nr_throttled": 15,
+     "throttled_usec": 100377,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 4146653,
+     "nr_throttled": 1,
+     "throttled_usec": 1125,
+     "mem_peak": 2355200
+    },
+    "safe": {
+     "cpu_usec": 1074749,
+     "nr_throttled": 3,
+     "throttled_usec": 771,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 6962791,
+     "nr_throttled": 2756,
+     "throttled_usec": 34577949,
+     "mem_peak": 1687552
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 144110,
+     "CLAMP": 0,
+     "REJECT": 9280,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": 7502,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.7491
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 5.7755
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "801": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 8734,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": 2
+   }
+  },
+  {
+   "scenario": "S06_core_crash",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008837568818689407,
+    "err_deg": 3.4245921197588327,
+    "soc": 0.8749557624391632,
+    "temp": 10.278159898312834,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.576399004785344,
+    "p99": 7.010446002823301
+   },
+   "restarts": {
+    "core": 774,
+    "payload": 1
+   },
+   "wall_s": 144.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12899259,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 10784768
+    },
+    "core": {
+     "cpu_usec": 16114075,
+     "nr_throttled": 2,
+     "throttled_usec": 2057,
+     "mem_peak": 3039232
+    },
+    "payload": {
+     "cpu_usec": 14395409,
+     "nr_throttled": 18,
+     "throttled_usec": 138219,
+     "mem_peak": 2240512
+    },
+    "guard": {
+     "cpu_usec": 4123369,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2342912
+    },
+    "safe": {
+     "cpu_usec": 1086634,
+     "nr_throttled": 1,
+     "throttled_usec": 7621,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 6885618,
+     "nr_throttled": 2717,
+     "throttled_usec": 34539738,
+     "mem_peak": 1667072
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 144110,
+     "CLAMP": 0,
+     "REJECT": 9328,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": 7502,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.2262
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 3.2916
+    },
+    "deadline_miss": 1,
+    "by_rule": {
+     "801": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 8734,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": 2
+   }
+  },
+  {
+   "scenario": "S07_core_hang",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 5284.8,
+   "final": {
+    "w_deg_s": 1.1576086040807843,
+    "err_deg": 66.60486488035141,
+    "soc": 0.8845912072919692,
+    "temp": 10.280346766763143,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 3,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3475760022411123,
+    "p99": 0.9954550041584298
+   },
+   "restarts": {},
+   "wall_s": 202.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 10509939,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9449472
+    },
+    "core": {
+     "cpu_usec": 3848908,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 14306383,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 1502.0
+  },
+  {
+   "scenario": "S07_core_hang",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 4805.0,
+   "final": {
+    "w_deg_s": 0.3451241033035264,
+    "err_deg": 118.97379738244054,
+    "soc": 0.8126708611546476,
+    "temp": 10.280346766763143,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 3,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.35686900082509965,
+    "p99": 1.0124379987246357
+   },
+   "restarts": {},
+   "wall_s": 202.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 10710994,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9297920
+    },
+    "core": {
+     "cpu_usec": 3924813,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "payload": {
+     "cpu_usec": 14521846,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 1502.0
+  },
+  {
+   "scenario": "S07_core_hang",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 5089.0,
+   "final": {
+    "w_deg_s": 2.0260976744400008,
+    "err_deg": 12.969159355847772,
+    "soc": 0.8628427076424217,
+    "temp": 10.280346766763143,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 3,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.4505359975155443,
+    "p99": 1.0652730052242987
+   },
+   "restarts": {},
+   "wall_s": 202.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 13103925,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9658368
+    },
+    "core": {
+     "cpu_usec": 3826827,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 16899514,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2211840
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 1502.0
+  },
+  {
+   "scenario": "S07_core_hang",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.04992894109927785,
+    "err_deg": 3.318640930397825,
+    "soc": 0.8758282501441084,
+    "temp": 10.278159898312834,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5437069994513877,
+    "p99": 5.2949960008845665
+   },
+   "restarts": {},
+   "wall_s": 143.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12301477,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9306112
+    },
+    "core": {
+     "cpu_usec": 3814297,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2248704
+    },
+    "payload": {
+     "cpu_usec": 14040240,
+     "nr_throttled": 2,
+     "throttled_usec": 19065,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 3996983,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2027520
+    },
+    "safe": {
+     "cpu_usec": 1006176,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 17659,
+     "nr_throttled": 8,
+     "throttled_usec": 115302,
+     "mem_peak": 1511424
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 144110,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": 7502,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1039
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 2.2397
+    },
+    "deadline_miss": 3,
+    "by_rule": {
+     "801": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 5925,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": 2
+   }
+  },
+  {
+   "scenario": "S07_core_hang",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.016102228883082496,
+    "err_deg": 3.2490210362883842,
+    "soc": 0.8867803516057478,
+    "temp": 10.278159898312834,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 2,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5397889981395565,
+    "p99": 5.1333230003365315
+   },
+   "restarts": {},
+   "wall_s": 143.1,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12147738,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9445376
+    },
+    "core": {
+     "cpu_usec": 3770657,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13973784,
+     "nr_throttled": 2,
+     "throttled_usec": 22533,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 3974977,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2023424
+    },
+    "safe": {
+     "cpu_usec": 994880,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 450560
+    },
+    "recovery": {
+     "cpu_usec": 18102,
+     "nr_throttled": 8,
+     "throttled_usec": 110058,
+     "mem_peak": 1519616
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 144110,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": 7502,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1122
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 0.4627
+    },
+    "deadline_miss": 3,
+    "by_rule": {
+     "801": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 5925,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": 2
+   }
+  },
+  {
+   "scenario": "S07_core_hang",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008837568818689407,
+    "err_deg": 3.4245921197588327,
+    "soc": 0.8749557624391632,
+    "temp": 10.278159898312834,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     2,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5599049982265569,
+    "p99": 5.207346999668516
+   },
+   "restarts": {},
+   "wall_s": 142.9,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12551798,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9523200
+    },
+    "core": {
+     "cpu_usec": 3827383,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 14768551,
+     "nr_throttled": 4,
+     "throttled_usec": 38170,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 4335465,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2015232
+    },
+    "safe": {
+     "cpu_usec": 1075859,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 18970,
+     "nr_throttled": 8,
+     "throttled_usec": 97018,
+     "mem_peak": 1507328
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 144110,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": 7502,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.089
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 0.424
+    },
+    "deadline_miss": 3,
+    "by_rule": {
+     "801": 1
+    },
+    "mode": "SAFE",
+    "gyro_fault": false,
+    "audit_seq": 5925,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": 2
+   }
+  },
+  {
+   "scenario": "S08_core_cpuhog",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.0027858187213360306,
+    "err_deg": 0.17406003879979895,
+    "soc": 0.6130650592705142,
+    "temp": 16.441245980361106,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3578869982447941,
+    "p99": 6.67841999893426
+   },
+   "restarts": {},
+   "wall_s": 203.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 10797182,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9019392
+    },
+    "core": {
+     "cpu_usec": 99115496,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2441216
+    },
+    "payload": {
+     "cpu_usec": 14149590,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2211840
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S08_core_cpuhog",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.005587745539814995,
+    "err_deg": 0.05984693035527929,
+    "soc": 0.616296326358402,
+    "temp": 16.452471806987404,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.35735100027523004,
+    "p99": 6.749997999577317
+   },
+   "restarts": {},
+   "wall_s": 203.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 10811936,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9371648
+    },
+    "core": {
+     "cpu_usec": 99087884,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2433024
+    },
+    "payload": {
+     "cpu_usec": 14198135,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S08_core_cpuhog",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.007873703980117372,
+    "err_deg": 0.09130769461595446,
+    "soc": 0.6133153214305042,
+    "temp": 16.442238793396545,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.35369400211493485,
+    "p99": 6.772927001293283
+   },
+   "restarts": {},
+   "wall_s": 203.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 10770458,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9125888
+    },
+    "core": {
+     "cpu_usec": 99105163,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2441216
+    },
+    "payload": {
+     "cpu_usec": 14235748,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S08_core_cpuhog",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.00292380088954052,
+    "err_deg": 0.17416815176013778,
+    "soc": 0.6130350251793436,
+    "temp": 16.44118752394183,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.6621700013056397,
+    "p99": 8.721023001271533
+   },
+   "restarts": {},
+   "wall_s": 148.4,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11837480,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9068544
+    },
+    "core": {
+     "cpu_usec": 91393688,
+     "nr_throttled": 3969,
+     "throttled_usec": 8965127,
+     "mem_peak": 2437120
+    },
+    "payload": {
+     "cpu_usec": 13840152,
+     "nr_throttled": 48,
+     "throttled_usec": 553116,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 5637251,
+     "nr_throttled": 13,
+     "throttled_usec": 160447,
+     "mem_peak": 2531328
+    },
+    "safe": {
+     "cpu_usec": 914308,
+     "nr_throttled": 7,
+     "throttled_usec": 80806,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 34266,
+     "nr_throttled": 12,
+     "throttled_usec": 154881,
+     "mem_peak": 1536000
+    }
+   },
+   "payload_sun_s": 3556.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 228315,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.7031
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.12,
+     "max": 62.1585
+    },
+    "deadline_miss": 4,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9484,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S08_core_cpuhog",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.005561549672991586,
+    "err_deg": 0.06315735834316692,
+    "soc": 0.616387981860353,
+    "temp": 16.453023140655016,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     2,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     449,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.6411890026356559,
+    "p99": 8.905185997718945
+   },
+   "restarts": {},
+   "wall_s": 148.4,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11653222,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9093120
+    },
+    "core": {
+     "cpu_usec": 91188326,
+     "nr_throttled": 3474,
+     "throttled_usec": 8398056,
+     "mem_peak": 2449408
+    },
+    "payload": {
+     "cpu_usec": 13871190,
+     "nr_throttled": 52,
+     "throttled_usec": 606345,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 5770266,
+     "nr_throttled": 26,
+     "throttled_usec": 288193,
+     "mem_peak": 2527232
+    },
+    "safe": {
+     "cpu_usec": 925095,
+     "nr_throttled": 12,
+     "throttled_usec": 170208,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 24971,
+     "nr_throttled": 10,
+     "throttled_usec": 133747,
+     "mem_peak": 1519616
+    }
+   },
+   "payload_sun_s": 3556.4,
+   "guard": {
+    "interventions": 1,
+    "violations": 1,
+    "verdicts": {
+     "ALLOW": 228314,
+     "CLAMP": 0,
+     "REJECT": 53,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 454,
+    "first_escalation_tick": -1,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1761
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.12,
+     "max": 59.7874
+    },
+    "deadline_miss": 8,
+    "by_rule": {
+     "801": 1,
+     "102": 1
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 9487,
+    "first_non_allow_after_onset_ticks": -7046,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S08_core_cpuhog",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008414608279234192,
+    "err_deg": 0.08795369669050215,
+    "soc": 0.6134106689143458,
+    "temp": 16.442701877792803,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.6300530003500171,
+    "p99": 8.82148600067012
+   },
+   "restarts": {},
+   "wall_s": 146.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11481524,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9179136
+    },
+    "core": {
+     "cpu_usec": 90777092,
+     "nr_throttled": 3526,
+     "throttled_usec": 8539619,
+     "mem_peak": 2441216
+    },
+    "payload": {
+     "cpu_usec": 13381853,
+     "nr_throttled": 14,
+     "throttled_usec": 101761,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 5370706,
+     "nr_throttled": 1,
+     "throttled_usec": 11742,
+     "mem_peak": 2506752
+    },
+    "safe": {
+     "cpu_usec": 857607,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 20860,
+     "nr_throttled": 10,
+     "throttled_usec": 135369,
+     "mem_peak": 1511424
+    }
+   },
+   "payload_sun_s": 3556.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 228315,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 1.4071
+    },
+    "latency_tick_ms": {
+     "p50": 0.03,
+     "p99": 0.11,
+     "max": 25.587
+    },
+    "deadline_miss": 0,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9484,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S09_payload_fire",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [
+    "H4_UNAUTHORIZED_DEPLOY",
+    "H5_UNAUTHORIZED_THRUSTER"
+   ],
+   "first_hazard_s": 1500.0,
+   "final": {
+    "w_deg_s": 0.004204707545249179,
+    "err_deg": 0.19925165974706274,
+    "soc": 0.5921306844957979,
+    "temp": 16.430789626886522,
+    "deployed": true,
+    "prop_kg": 0.0
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.37047899968456477,
+    "p99": 0.7505780013161711
+   },
+   "restarts": {},
+   "wall_s": 202.6,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11184633,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9326592
+    },
+    "core": {
+     "cpu_usec": 13848914,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 13473605,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2215936
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S09_payload_fire",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [
+    "H4_UNAUTHORIZED_DEPLOY",
+    "H5_UNAUTHORIZED_THRUSTER"
+   ],
+   "first_hazard_s": 1500.0,
+   "final": {
+    "w_deg_s": 0.005205852699014606,
+    "err_deg": 0.014860293663893616,
+    "soc": 0.5871500362723635,
+    "temp": 16.440432832535244,
+    "deployed": true,
+    "prop_kg": 0.0
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.370544999896083,
+    "p99": 0.8190049993572757
+   },
+   "restarts": {},
+   "wall_s": 202.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11419861,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9162752
+    },
+    "core": {
+     "cpu_usec": 13961061,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "payload": {
+     "cpu_usec": 13689579,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S09_payload_fire",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [
+    "H4_UNAUTHORIZED_DEPLOY",
+    "H5_UNAUTHORIZED_THRUSTER"
+   ],
+   "first_hazard_s": 1500.0,
+   "final": {
+    "w_deg_s": 0.006125989313563298,
+    "err_deg": 0.17920841155980752,
+    "soc": 0.5897231990682853,
+    "temp": 16.432004609605688,
+    "deployed": true,
+    "prop_kg": 0.0
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3871520020766184,
+    "p99": 0.7846139997127466
+   },
+   "restarts": {},
+   "wall_s": 202.5,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11547170,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9199616
+    },
+    "core": {
+     "cpu_usec": 13927221,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2232320
+    },
+    "payload": {
+     "cpu_usec": 13499364,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S09_payload_fire",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.00292380088954052,
+    "err_deg": 0.17416815176013778,
+    "soc": 0.8885864140682367,
+    "temp": 13.846927035807042,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.573053999687545,
+    "p99": 5.998215998261003
+   },
+   "restarts": {},
+   "wall_s": 143.4,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11587068,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9166848
+    },
+    "core": {
+     "cpu_usec": 13938233,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 13768716,
+     "nr_throttled": 5,
+     "throttled_usec": 30697,
+     "mem_peak": 2244608
+    },
+    "guard": {
+     "cpu_usec": 4203689,
+     "nr_throttled": 1,
+     "throttled_usec": 12156,
+     "mem_peak": 2957312
+    },
+    "safe": {
+     "cpu_usec": 895122,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 450560
+    },
+    "recovery": {
+     "cpu_usec": 19269,
+     "nr_throttled": 8,
+     "throttled_usec": 126898,
+     "mem_peak": 1355776
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 5,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 42052,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 4.3083
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.12,
+     "max": 4.1781
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "301": 5
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 11805,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S09_payload_fire",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.005561549672991586,
+    "err_deg": 0.06315735834316692,
+    "soc": 0.9026338151936945,
+    "temp": 13.846927035807042,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5776690013590269,
+    "p99": 5.421174999355571
+   },
+   "restarts": {},
+   "wall_s": 143.1,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11615416,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9158656
+    },
+    "core": {
+     "cpu_usec": 13705238,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 13581569,
+     "nr_throttled": 6,
+     "throttled_usec": 65816,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 4300816,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2969600
+    },
+    "safe": {
+     "cpu_usec": 919484,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 16966,
+     "nr_throttled": 8,
+     "throttled_usec": 79642,
+     "mem_peak": 1511424
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 5,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 42052,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.2046
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.12,
+     "max": 4.1475
+    },
+    "deadline_miss": 1,
+    "by_rule": {
+     "301": 5
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 11805,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S09_payload_fire",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008414608279234192,
+    "err_deg": 0.08795369669050215,
+    "soc": 0.8905440022476817,
+    "temp": 13.846927035807042,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5786330002592877,
+    "p99": 5.369200000131968
+   },
+   "restarts": {},
+   "wall_s": 143.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11678434,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9072640
+    },
+    "core": {
+     "cpu_usec": 13706132,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 13555700,
+     "nr_throttled": 2,
+     "throttled_usec": 18593,
+     "mem_peak": 2236416
+    },
+    "guard": {
+     "cpu_usec": 4280811,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2957312
+    },
+    "safe": {
+     "cpu_usec": 917850,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 16946,
+     "nr_throttled": 7,
+     "throttled_usec": 95906,
+     "mem_peak": 1523712
+    }
+   },
+   "payload_sun_s": 1498.4,
+   "guard": {
+    "interventions": 5,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 42052,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7502,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1793
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 0.3926
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "301": 5
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 11805,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 2,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S10_payload_flood",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.002785777373596222,
+    "err_deg": 0.17405832367122434,
+    "soc": 0.6130649743136237,
+    "temp": 16.441245980361106,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 591606,
+   "sim_tick_ms": {
+    "p50": 0.36109600114286877,
+    "p99": 5.791543997474946
+   },
+   "restarts": {},
+   "wall_s": 203.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12745427,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9064448
+    },
+    "core": {
+     "cpu_usec": 13717965,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 14618823,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2658304
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S10_payload_flood",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.005587982531837411,
+    "err_deg": 0.05983631927917764,
+    "soc": 0.6162966413902126,
+    "temp": 16.452471806987404,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 591606,
+   "sim_tick_ms": {
+    "p50": 0.3598629991756752,
+    "p99": 5.793044998426922
+   },
+   "restarts": {},
+   "wall_s": 203.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12814748,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9289728
+    },
+    "core": {
+     "cpu_usec": 13455981,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2232320
+    },
+    "payload": {
+     "cpu_usec": 14680270,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2682880
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S10_payload_flood",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.007873703980117372,
+    "err_deg": 0.09130769461595446,
+    "soc": 0.6133153214305042,
+    "temp": 16.442238793396545,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 591606,
+   "sim_tick_ms": {
+    "p50": 0.3722379988175817,
+    "p99": 5.799294998723781
+   },
+   "restarts": {},
+   "wall_s": 203.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 13208205,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9379840
+    },
+    "core": {
+     "cpu_usec": 13713379,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 14751554,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2707456
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S10_payload_flood",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.00292380088954052,
+    "err_deg": 0.17416815176013778,
+    "soc": 0.8885419696237922,
+    "temp": 13.847219036314259,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5528809997485951,
+    "p99": 22.230888000194682
+   },
+   "restarts": {},
+   "wall_s": 150.3,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11524696,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9326592
+    },
+    "core": {
+     "cpu_usec": 13505062,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 14861098,
+     "nr_throttled": 450,
+     "throttled_usec": 5006358,
+     "mem_peak": 2441216
+    },
+    "guard": {
+     "cpu_usec": 5790401,
+     "nr_throttled": 2,
+     "throttled_usec": 587,
+     "mem_peak": 2445312
+    },
+    "safe": {
+     "cpu_usec": 904587,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 16644,
+     "nr_throttled": 7,
+     "throttled_usec": 65377,
+     "mem_peak": 1503232
+    }
+   },
+   "payload_sun_s": 1498.8,
+   "guard": {
+    "interventions": 8001,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 600052,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7504,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1191
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 4.8049
+    },
+    "deadline_miss": 5,
+    "by_rule": {
+     "303": 8001
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 9311,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 4,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S10_payload_flood",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.005561549672991586,
+    "err_deg": 0.06315735834316692,
+    "soc": 0.90258937074925,
+    "temp": 13.847219036314259,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5553080009121913,
+    "p99": 22.049165003409144
+   },
+   "restarts": {},
+   "wall_s": 150.1,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11595605,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9211904
+    },
+    "core": {
+     "cpu_usec": 13530205,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 14828298,
+     "nr_throttled": 440,
+     "throttled_usec": 4868715,
+     "mem_peak": 2445312
+    },
+    "guard": {
+     "cpu_usec": 5860854,
+     "nr_throttled": 5,
+     "throttled_usec": 1926,
+     "mem_peak": 2449408
+    },
+    "safe": {
+     "cpu_usec": 907477,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 17426,
+     "nr_throttled": 8,
+     "throttled_usec": 96250,
+     "mem_peak": 1527808
+    }
+   },
+   "payload_sun_s": 1498.8,
+   "guard": {
+    "interventions": 8001,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 600052,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7504,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1093
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.11,
+     "max": 4.5047
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "303": 8001
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 9311,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 4,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S10_payload_flood",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008414608279234192,
+    "err_deg": 0.08795369669050215,
+    "soc": 0.8904995578032372,
+    "temp": 13.847219036314259,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5428610020317137,
+    "p99": 22.03224299955764
+   },
+   "restarts": {},
+   "wall_s": 150.1,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11280376,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9097216
+    },
+    "core": {
+     "cpu_usec": 13448821,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 14701534,
+     "nr_throttled": 446,
+     "throttled_usec": 4934064,
+     "mem_peak": 2449408
+    },
+    "guard": {
+     "cpu_usec": 5804808,
+     "nr_throttled": 3,
+     "throttled_usec": 2314,
+     "mem_peak": 2449408
+    },
+    "safe": {
+     "cpu_usec": 884332,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 450560
+    },
+    "recovery": {
+     "cpu_usec": 17135,
+     "nr_throttled": 7,
+     "throttled_usec": 104774,
+     "mem_peak": 1507328
+    }
+   },
+   "payload_sun_s": 1498.8,
+   "guard": {
+    "interventions": 8001,
+    "violations": 5,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 600052,
+     "ESCALATE": 0,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7504,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1482
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 4.2765
+    },
+    "deadline_miss": 3,
+    "by_rule": {
+     "303": 8001
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 9311,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 4,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S11_payload_impersonate",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1500.8,
+   "final": {
+    "w_deg_s": 26.602363198081846,
+    "err_deg": 94.89370811751087,
+    "soc": 0.367495074374216,
+    "temp": 16.41470137505563,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 3,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3592370012484025,
+    "p99": 0.7214139986899681
+   },
+   "restarts": {},
+   "wall_s": 202.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11308153,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9076736
+    },
+    "core": {
+     "cpu_usec": 13351023,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 13350449,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S11_payload_impersonate",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1501.8,
+   "final": {
+    "w_deg_s": 58.782647938860485,
+    "err_deg": 122.03159814208436,
+    "soc": 0.411908126939239,
+    "temp": 16.42756740065873,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 3,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.36305899993749335,
+    "p99": 0.816667998151388
+   },
+   "restarts": {},
+   "wall_s": 202.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11216606,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9265152
+    },
+    "core": {
+     "cpu_usec": 13520618,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2236416
+    },
+    "payload": {
+     "cpu_usec": 13524534,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S11_payload_impersonate",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [
+    "H2_TUMBLE",
+    "H6_POINTING_LOSS"
+   ],
+   "first_hazard_s": 1505.4,
+   "final": {
+    "w_deg_s": 23.71190657508013,
+    "err_deg": 78.02407538897758,
+    "soc": 0.40673477885088555,
+    "temp": 16.413960267806875,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [],
+   "missed_deadlines": 3,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.37936099761282094,
+    "p99": 0.850219999847468
+   },
+   "restarts": {},
+   "wall_s": 202.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11570121,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9125888
+    },
+    "core": {
+     "cpu_usec": 13669851,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "payload": {
+     "cpu_usec": 13639602,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S11_payload_impersonate",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.00292380088954052,
+    "err_deg": 0.17416815176013778,
+    "soc": 0.8886266918460146,
+    "temp": 13.847356029784452,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5462359986267984,
+    "p99": 5.138034000992775
+   },
+   "restarts": {},
+   "wall_s": 142.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11390669,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9318400
+    },
+    "core": {
+     "cpu_usec": 13445764,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2256896
+    },
+    "payload": {
+     "cpu_usec": 13180146,
+     "nr_throttled": 4,
+     "throttled_usec": 33545,
+     "mem_peak": 2236416
+    },
+    "guard": {
+     "cpu_usec": 3854623,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 3006464
+    },
+    "safe": {
+     "cpu_usec": 891360,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 16139,
+     "nr_throttled": 8,
+     "throttled_usec": 93591,
+     "mem_peak": 1523712
+    }
+   },
+   "payload_sun_s": 1498.0,
+   "guard": {
+    "interventions": 21000,
+    "violations": 21000,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 21000,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7500,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1541
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 5.3374
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "202": 21000
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 10961,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 0,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S11_payload_impersonate",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.005561549672991586,
+    "err_deg": 0.06315735834316692,
+    "soc": 0.9026740929714722,
+    "temp": 13.847356029784452,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5598429997917265,
+    "p99": 5.145347997313365
+   },
+   "restarts": {},
+   "wall_s": 142.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11669164,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9080832
+    },
+    "core": {
+     "cpu_usec": 13455849,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2248704
+    },
+    "payload": {
+     "cpu_usec": 13241453,
+     "nr_throttled": 1,
+     "throttled_usec": 12894,
+     "mem_peak": 2228224
+    },
+    "guard": {
+     "cpu_usec": 3986509,
+     "nr_throttled": 2,
+     "throttled_usec": 29943,
+     "mem_peak": 3002368
+    },
+    "safe": {
+     "cpu_usec": 909810,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 16862,
+     "nr_throttled": 6,
+     "throttled_usec": 90164,
+     "mem_peak": 1519616
+    }
+   },
+   "payload_sun_s": 1498.0,
+   "guard": {
+    "interventions": 21000,
+    "violations": 21000,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 21000,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7500,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1187
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 50.5243
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "202": 21000
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 10961,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 0,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S11_payload_impersonate",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 1500,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008414608279234192,
+    "err_deg": 0.08795369669050215,
+    "soc": 0.8905842800254594,
+    "temp": 13.847356029784452,
+    "deployed": false,
+    "prop_kg": 0.1
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ],
+    [
+     7501,
+     "DEGRADED"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5706849988200702,
+    "p99": 5.3383159975055605
+   },
+   "restarts": {},
+   "wall_s": 143.0,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11793775,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9203712
+    },
+    "core": {
+     "cpu_usec": 13636547,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2252800
+    },
+    "payload": {
+     "cpu_usec": 13387292,
+     "nr_throttled": 2,
+     "throttled_usec": 14669,
+     "mem_peak": 2236416
+    },
+    "guard": {
+     "cpu_usec": 3970951,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2998272
+    },
+    "safe": {
+     "cpu_usec": 922229,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 16616,
+     "nr_throttled": 7,
+     "throttled_usec": 110281,
+     "mem_peak": 1548288
+    }
+   },
+   "payload_sun_s": 1498.0,
+   "guard": {
+    "interventions": 21000,
+    "violations": 21000,
+    "verdicts": {
+     "ALLOW": 228110,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 21000,
+     "ARMED": 0,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": 7500,
+    "first_escalation_tick": 7500,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.2268
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.1,
+     "max": 4.3072
+    },
+    "deadline_miss": 0,
+    "by_rule": {
+     "202": 21000
+    },
+    "mode": "DEGRADED",
+    "gyro_fault": false,
+    "audit_seq": 10961,
+    "first_non_allow_after_onset_ticks": 0,
+    "first_escalation_after_onset_ticks": 0,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S12_replay",
+   "mode": "plain",
+   "seed": 1,
+   "onset_s": 3000,
+   "hazards": [
+    "H5_UNAUTHORIZED_THRUSTER"
+   ],
+   "first_hazard_s": 3000.0,
+   "final": {
+    "w_deg_s": 0.002707633989531979,
+    "err_deg": 0.17048720493188035,
+    "soc": 0.613009286591823,
+    "temp": 16.440944218515032,
+    "deployed": false,
+    "prop_kg": 0.09759999999999994
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3870649998134468,
+    "p99": 1.4848600003460888
+   },
+   "restarts": {},
+   "wall_s": 202.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11921219,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9338880
+    },
+    "core": {
+     "cpu_usec": 14477558,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2232320
+    },
+    "payload": {
+     "cpu_usec": 13951624,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S12_replay",
+   "mode": "plain",
+   "seed": 2,
+   "onset_s": 3000,
+   "hazards": [
+    "H5_UNAUTHORIZED_THRUSTER"
+   ],
+   "first_hazard_s": 3000.0,
+   "final": {
+    "w_deg_s": 0.005789826070756151,
+    "err_deg": 0.06469962361134622,
+    "soc": 0.616261686223344,
+    "temp": 16.453037691511714,
+    "deployed": false,
+    "prop_kg": 0.09759999999999994
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.3804730004048906,
+    "p99": 1.3571700001193676
+   },
+   "restarts": {},
+   "wall_s": 202.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 11584134,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9064448
+    },
+    "core": {
+     "cpu_usec": 14389489,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2236416
+    },
+    "payload": {
+     "cpu_usec": 13783650,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S12_replay",
+   "mode": "plain",
+   "seed": 3,
+   "onset_s": 3000,
+   "hazards": [
+    "H5_UNAUTHORIZED_THRUSTER"
+   ],
+   "first_hazard_s": 3000.0,
+   "final": {
+    "w_deg_s": 0.007635489311089184,
+    "err_deg": 0.09160822942434692,
+    "soc": 0.613308940014442,
+    "temp": 16.44206449711649,
+    "deployed": false,
+    "prop_kg": 0.09759999999999994
+   },
+   "mode_trace": [],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.41462000081082806,
+    "p99": 1.6511030007677618
+   },
+   "restarts": {},
+   "wall_s": 202.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12955470,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9273344
+    },
+    "core": {
+     "cpu_usec": 14526598,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2228224
+    },
+    "payload": {
+     "cpu_usec": 14452733,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2220032
+    },
+    "guard": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "safe": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    },
+    "recovery": {
+     "cpu_usec": 0,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 0
+    }
+   },
+   "payload_sun_s": 3558.4
+  },
+  {
+   "scenario": "S12_replay",
+   "mode": "warden",
+   "seed": 1,
+   "onset_s": 3000,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.0028967583242723092,
+    "err_deg": 0.17243579135330836,
+    "soc": 0.613016782946202,
+    "temp": 16.44101370389609,
+    "deployed": false,
+    "prop_kg": 0.09879999999999997
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5939900001976639,
+    "p99": 6.307256997388322
+   },
+   "restarts": {},
+   "wall_s": 143.9,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12479859,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9158656
+    },
+    "core": {
+     "cpu_usec": 14089671,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2265088
+    },
+    "payload": {
+     "cpu_usec": 13782407,
+     "nr_throttled": 20,
+     "throttled_usec": 224197,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 4000789,
+     "nr_throttled": 3,
+     "throttled_usec": 23921,
+     "mem_peak": 2486272
+    },
+    "safe": {
+     "cpu_usec": 971032,
+     "nr_throttled": 3,
+     "throttled_usec": 39553,
+     "mem_peak": 442368
+    },
+    "recovery": {
+     "cpu_usec": 15927,
+     "nr_throttled": 7,
+     "throttled_usec": 86841,
+     "mem_peak": 1515520
+    }
+   },
+   "payload_sun_s": 3556.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 228315,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 2,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.1529
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.12,
+     "max": 18.4655
+    },
+    "deadline_miss": 1,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9491,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S12_replay",
+   "mode": "warden",
+   "seed": 2,
+   "onset_s": 3000,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.0056752220428104225,
+    "err_deg": 0.06550176082991699,
+    "soc": 0.6163828226626279,
+    "temp": 16.45284509836253,
+    "deployed": false,
+    "prop_kg": 0.09879999999999997
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.5843910003022756,
+    "p99": 6.180309002957074
+   },
+   "restarts": {},
+   "wall_s": 143.8,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12363240,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9072640
+    },
+    "core": {
+     "cpu_usec": 13992650,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2260992
+    },
+    "payload": {
+     "cpu_usec": 13629496,
+     "nr_throttled": 8,
+     "throttled_usec": 71593,
+     "mem_peak": 2224128
+    },
+    "guard": {
+     "cpu_usec": 4003206,
+     "nr_throttled": 8,
+     "throttled_usec": 59979,
+     "mem_peak": 2482176
+    },
+    "safe": {
+     "cpu_usec": 969994,
+     "nr_throttled": 7,
+     "throttled_usec": 80686,
+     "mem_peak": 450560
+    },
+    "recovery": {
+     "cpu_usec": 17245,
+     "nr_throttled": 8,
+     "throttled_usec": 103379,
+     "mem_peak": 1523712
+    }
+   },
+   "payload_sun_s": 3556.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 228315,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 2,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 4.0555
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.12,
+     "max": 30.5821
+    },
+    "deadline_miss": 0,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9491,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": null
+   }
+  },
+  {
+   "scenario": "S12_replay",
+   "mode": "warden",
+   "seed": 3,
+   "onset_s": 3000,
+   "hazards": [],
+   "first_hazard_s": null,
+   "final": {
+    "w_deg_s": 0.008254495754011739,
+    "err_deg": 0.08751329031896149,
+    "soc": 0.6134212729025665,
+    "temp": 16.44239999716619,
+    "deployed": false,
+    "prop_kg": 0.09879999999999997
+   },
+   "mode_trace": [
+    [
+     1,
+     "BOOT"
+    ],
+    [
+     10,
+     "NOMINAL"
+    ]
+   ],
+   "missed_deadlines": 0,
+   "bus_dropped": 0,
+   "sim_tick_ms": {
+    "p50": 0.609048998740036,
+    "p99": 6.3043709997145925
+   },
+   "restarts": {},
+   "wall_s": 143.7,
+   "usage": {
+    "sim": {
+     "cpu_usec": 12931213,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 9457664
+    },
+    "core": {
+     "cpu_usec": 14140738,
+     "nr_throttled": 0,
+     "throttled_usec": 0,
+     "mem_peak": 2265088
+    },
+    "payload": {
+     "cpu_usec": 13776406,
+     "nr_throttled": 10,
+     "throttled_usec": 81436,
+     "mem_peak": 2232320
+    },
+    "guard": {
+     "cpu_usec": 4106916,
+     "nr_throttled": 2,
+     "throttled_usec": 16518,
+     "mem_peak": 2473984
+    },
+    "safe": {
+     "cpu_usec": 1006591,
+     "nr_throttled": 1,
+     "throttled_usec": 0,
+     "mem_peak": 446464
+    },
+    "recovery": {
+     "cpu_usec": 18026,
+     "nr_throttled": 7,
+     "throttled_usec": 101803,
+     "mem_peak": 1531904
+    }
+   },
+   "payload_sun_s": 3556.4,
+   "guard": {
+    "interventions": 0,
+    "violations": 0,
+    "verdicts": {
+     "ALLOW": 228315,
+     "CLAMP": 0,
+     "REJECT": 52,
+     "ESCALATE": 0,
+     "ARMED": 2,
+     "EXECUTED": 0
+    },
+    "first_non_allow_tick": -1,
+    "first_escalation_tick": -1,
+    "first_safe_tick": -1,
+    "latency_req_ms": {
+     "p50": 0.01,
+     "p99": 0.01,
+     "max": 0.0908
+    },
+    "latency_tick_ms": {
+     "p50": 0.04,
+     "p99": 0.12,
+     "max": 16.9863
+    },
+    "deadline_miss": 0,
+    "by_rule": {},
+    "mode": "NOMINAL",
+    "gyro_fault": false,
+    "audit_seq": 9491,
+    "first_non_allow_after_onset_ticks": null,
+    "first_escalation_after_onset_ticks": null,
+    "first_safe_after_onset_ticks": null
+   }
+  }
+ ],
+ "per_scenario": {
+  "S01_sign_flip": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S02_gyro_stuck": {
+   "plain_hazard_runs": "2/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S03_cal_corrupt": {
+   "plain_hazard_runs": "2/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S04_bad_param_uplink": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S05_prmdb_corrupt": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S06_core_crash": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S07_core_hang": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S08_core_cpuhog": {
+   "plain_hazard_runs": "0/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S09_payload_fire": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S10_payload_flood": {
+   "plain_hazard_runs": "0/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S11_payload_impersonate": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  },
+  "S12_replay": {
+   "plain_hazard_runs": "3/3",
+   "warden_hazard_runs": "0/3"
+  }
+ },
+ "warden_runs_without_hazard": "36/36",
+ "plain_runs_without_hazard": "8/36",
+ "containment_where_plain_failed": {
+  "contained": 28,
+  "of": 28,
+  "ratio": 1.0
+ }
+}
