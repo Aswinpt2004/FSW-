@@ -419,22 +419,46 @@ Then run tools/demo.sh. It builds everything, runs the tests, flies one fault on
 The campaign tool reruns the full comparison.
 
 106
-00:15:50,733 --> 00:16:00,233
-Why does this matter? Small satellites increasingly share one computer between the spacecraft and hosted payloads.
+00:15:50,733 --> 00:16:07,067
+There is also a web console. Start it with python tools/webui/server.py, and open it in your browser. It runs on your own computer, with no internet needed.
 
 107
-00:16:00,233 --> 00:16:05,900
-They are connected, commanded remotely, and run by small teams.
+00:16:07,067 --> 00:16:16,733
+The overview checks Docker, the dev container and the build, and lists every target with its measured value: met, or missed.
 
 108
-00:16:05,900 --> 00:16:16,067
-A small, separate, testable guard can stop one bug, one bad command, or one compromised payload from ending a mission.
+00:16:16,733 --> 00:16:27,400
+The campaigns page shows every run as a tile, plain F´ beside WARDEN, and how long WARDEN took to step in after each fault.
 
 109
-00:16:16,067 --> 00:16:25,900
-WARDEN shows this is practical on a real flight framework, measures the cost, and is honest about what it does not solve.
+00:16:27,400 --> 00:16:36,400
+From the scenarios page you can fly any fault on both systems with the same seed, and follow the job's log live.
 
 110
-00:16:25,900 --> 00:16:29,033
+00:16:36,400 --> 00:16:50,033
+The run viewer plots both runs together, with WARDEN's mode changes and the hazards plain F´ reached, lists every guard decision, and verifies the audit chain in one click.
+
+111
+00:16:50,033 --> 00:16:58,833
+And the API page calls every endpoint the console uses, and shows that each one answers.
+
+112
+00:16:58,833 --> 00:17:08,367
+Why does this matter? Small satellites increasingly share one computer between the spacecraft and hosted payloads.
+
+113
+00:17:08,367 --> 00:17:14,000
+They are connected, commanded remotely, and run by small teams.
+
+114
+00:17:14,000 --> 00:17:24,200
+A small, separate, testable guard can stop one bug, one bad command, or one compromised payload from ending a mission.
+
+115
+00:17:24,200 --> 00:17:34,000
+WARDEN shows this is practical on a real flight framework, measures the cost, and is honest about what it does not solve.
+
+116
+00:17:34,000 --> 00:17:37,167
 Thank you for watching.
 
