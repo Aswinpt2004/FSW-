@@ -21,7 +21,7 @@ the caller's uid.
 | `/run/warden/sim/sensors.sock` | sim | group `w_sensors` | same |
 | `/run/warden/sim/bus.sock` | sim | `w_guard` only (mode 0600-equivalent via dir) | `w_core`, `w_payload` |
 | `/run/warden/guard/app.sock` | guard | group `w_apps` | n/a |
-| (safe controller) | — | connects to `app.sock`; the guard identifies it as `safe` by uid | n/a |
+| (safe controller) | â€” | connects to `app.sock`; the guard identifies it as `safe` by uid | n/a |
 
 ## 2. Time: lockstep with deadlines
 
@@ -154,8 +154,8 @@ test pass.
 | The safe controller connects to `app.sock` (its uid maps to identity `safe`) instead of a separate `safe.sock`. | One listening socket, one identity path (`SO_PEERCRED`). `w_safe` is in group `w_apps` so it can traverse the guard's socket directory. Its commands are stored separately and forwarded only in BOOT/SAFE/RECOVERY. |
 | In BOOT the safe controller's outputs drive the actuators. | Applications are not trusted until the boot checks pass; there must still be attitude control. |
 | cgroup CPU limits use a 20 ms period (`cpu.max 4000 20000` etc.) instead of 100 ms. | With a 100 ms CFS period a short burst exhausted the payload's 20 % quota and throttled it for up to 80 ms, i.e. it missed the 40 ms lockstep deadline every ~9 s (measured: 60 misses in 3000 ticks; 0 with the 20 ms period). The CPU share is unchanged. |
-| Simulator rigid-body integration: RK4 with 8 substeps, wheel speed limiter per substep; gyro saturates at ±400 °/s. | Explicit Euler on the gyroscopic term added energy; with the sign-flipped controller it diverged to 10^7 °/s and crashed the simulator. |
+| Simulator rigid-body integration: RK4 with 8 substeps, wheel speed limiter per substep; gyro saturates at Â±400 Â°/s. | Explicit Euler on the gyroscopic term added energy; with the sign-flipped controller it diverged to 10^7 Â°/s and crashed the simulator. |
 | Engine keeps aligned copies of sensor values; no pointers into packed wire structs. | UBSan: misaligned float loads (undefined behaviour; a fault on strict-alignment flight CPUs). |
 | Non-finite request arguments are rejected (R-CAP-005) before range checks. | A NaN passes every `<` / `>` comparison; found by a unit test. |
 | Recovery is brokered: the guard writes `VAR/guard/recovery.req`, the platform supervisor runs `warden_recovery` as `w_recovery` and writes `recovery.done`. | The guard has no write access to the store (by design); the supervisor stands in for the platform's privileged boot/restore service. |
-| F´ prints "Framework Version v4.3.0" in the container. | The container copy has no `.git`, so F´'s `git describe` falls back to the constant in `cmake/target/version/generate_version_info.py`, which in v4.4.2 still reads v4.3.0. The checked-out framework is tag v4.4.2 (`f22ce8f`). |
+| FÂ´ prints "Framework Version v4.3.0" in the container. | The container copy has no `.git`, so FÂ´'s `git describe` falls back to the constant in `cmake/target/version/generate_version_info.py`, which in v4.4.2 still reads v4.3.0. The checked-out framework is tag v4.4.2 (`f22ce8f`). |
