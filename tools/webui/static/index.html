@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WARDEN-FSW console</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/overview">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5 12.8 12 15 7-2.2 12-7.5 12-15V7z" fill="var(--series-2)"/><path d="m10 16 4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>WARDEN-FSW <small>console</small></span>
+  </a>
+  <nav id="nav">
+    <a href="#/overview" data-page="overview">Overview</a>
+    <a href="#/campaigns" data-page="campaigns">Campaigns</a>
+    <a href="#/scenarios" data-page="scenarios">Scenarios</a>
+    <a href="#/runs" data-page="runs">Runs</a>
+    <a href="#/jobs" data-page="jobs">Jobs</a>
+    <a href="#/policy" data-page="policy">Policy</a>
+    <a href="#/docs" data-page="docs">Docs</a>
+    <a href="#/video" data-page="video">Video</a>
+    <a href="#/api" data-page="api">API</a>
+  </nav>
+  <div class="top-right">
+    <span id="conn" class="pill">connecting…</span>
+    <button id="theme" class="ghost" title="Switch light / dark">◐</button>
+  </div>
+</header>
+<div id="jobbar" class="jobbar hidden"></div>
+<main id="app" tabindex="-1"></main>
+<footer class="foot">Research prototype on a simulated CubeSat. Not flight-ready. All numbers come from the campaign files and run logs.</footer>
+<div id="tip" class="tip hidden" role="status"></div>
+<script src="/static/charts.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -77,6 +77,30 @@ tools/dock.sh 'python3 tools/campaign.py run --scenarios scenarios/fault/*.yaml 
 tools/dock.sh 'python3 tools/audit_verify.py results/fault/runs/S01_sign_flip/warden_s1/audit.log --head results/fault/runs/S01_sign_flip/warden_s1/audit.head'
 ```
 
+### Web console
+
+A local browser console over the same tools, with no internet access needed. The server uses the Python
+standard library only (PyYAML is optional) and listens on 127.0.0.1 only:
+
+```sh
+python tools/webui/server.py            # then open http://127.0.0.1:8765/
+python tools/webui/server.py --no-docker   # results, scenarios, policy, docs and video only
+```
+
+| Page | What it does | API |
+|---|---|---|
+| Overview | Docker, dev container and build state; start, build, test, provision; every target with its measured value | `/api/status`, `/api/campaigns`, `/api/nominal` |
+| Campaigns | every committed campaign file: one tile per run, containment, detection time after each fault | `/api/campaigns/<name>` |
+| Scenarios | all 50 scenarios with their YAML; fly any of them on plain F´ and WARDEN with a chosen seed | `/api/scenarios`, `POST /api/jobs` |
+| Runs | every run directory in the container; telemetry plots of a plain/WARDEN pair, guard modes, hazards, guard decisions, audit-chain verification, bypass-probe results | `/api/runs`, `/api/runs/series`, `/api/runs/audit`, `POST /api/runs/verify`, `/api/runs/probe` |
+| Jobs | build + unit tests, build F´, provision, fly, bypass probe; live log; cancel | `/api/jobs`, `/api/jobs/<id>`, `POST /api/jobs/<id>/cancel` |
+| Policy, Docs, Video | the capability policy as tables, the project documents, and the explainer with captions | `/api/policy`, `/api/docs`, `/api/video` |
+| API | calls every endpoint with real arguments and shows each answer | `/api/endpoints` |
+
+Jobs are fixed templates (the API accepts a job kind and validated arguments, never a command). Requests
+must carry the loopback Host header, and POSTs the `X-Warden-UI` header. Tests: `tests/tools/test_webui.py`
+(no Docker) and `python tools/webui/check_live.py`, which runs real jobs against the container.
+
 ## Limitations (read these)
 
 - **Software-in-the-loop on Linux only.** No real hardware, no RF links, no radiation effects.

@@ -22,6 +22,9 @@
   - The ground model re-sends AUTH_NOMINAL.
   - Binary hashes are enforced per application.
   - The core CPU quota is 80 %.
+- [x] Web console (tools/webui): local, offline UI and API over the campaigns, scenarios, policy, run
+      logs and jobs (build + tests, fly, bypass probe, cancel), audit verification, docs and video.
+      Tests: tests/tools/test_webui.py (no Docker) and tools/webui/check_live.py (real container jobs).
 
 ## Open (found by the campaigns; see docs/results.md)
 - [ ] False SAFE entry when the guard itself is stalled (H25). After the stall, the safe
