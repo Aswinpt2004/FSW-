@@ -79,7 +79,7 @@ tools/dock.sh 'python3 tools/audit_verify.py results/fault/runs/S01_sign_flip/wa
 
 ### Web console
 
-A local browser console over the same tools, with no internet access needed. The server uses the Python
+A local browser console (a dark "mission console" with a sidebar, plus a light theme) over the same tools, with no internet access needed. The server uses the Python
 standard library only (PyYAML is optional) and listens on 127.0.0.1 only:
 
 ```sh
@@ -89,7 +89,7 @@ python tools/webui/server.py --no-docker   # results, scenarios, policy, docs an
 
 | Page | What it does | API |
 |---|---|---|
-| Overview | Docker, dev container and build state; start, build, test, provision; every target with its measured value | `/api/status`, `/api/campaigns`, `/api/nominal` |
+| Overview | headline numbers, the v1 → v2 → v3 journey, every target with its measured value (met or missed), containment and nominal charts, ground-segment state with start, build + test and provision | `/api/status`, `/api/campaigns`, `/api/nominal` |
 | Campaigns | every committed campaign file: one tile per run, containment, detection time after each fault | `/api/campaigns/<name>` |
 | Scenarios | all 50 scenarios with their YAML; fly any of them on plain F´ and WARDEN with a chosen seed | `/api/scenarios`, `POST /api/jobs` |
 | Runs | every run directory in the container; telemetry plots of a plain/WARDEN pair, guard modes, hazards, guard decisions, audit-chain verification, bypass-probe results | `/api/runs`, `/api/runs/series`, `/api/runs/audit`, `POST /api/runs/verify`, `/api/runs/probe` |

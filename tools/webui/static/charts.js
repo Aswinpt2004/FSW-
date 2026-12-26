@@ -198,6 +198,7 @@
     items.forEach((it, i) => {
       const y = 22 + i * (bh + gap);
       txt(svg, padL - 8, y + 13, it.label, { "text-anchor": "end", fill: "var(--text-primary)" });
+      el("rect", { x: padL, y, width: W - padL - padR, height: bh, rx: 4, fill: "var(--grid)" }, svg);
       const w = Math.max(2, x(it.value) - padL);
       const r = el("rect", { x: padL, y, width: w, height: bh, rx: 4, fill: it.color }, svg);
       r.addEventListener("mousemove", ev => showTip(it.title || `${esc(it.label)}: ${esc(it.text)}`, ev));
@@ -246,5 +247,26 @@
     });
   }
 
-  window.Charts = { timeseries, bars, logdots, fmt, fmtT, esc, showTip, hideTip };
+  /* Ring gauge: value 0..1 against a target, big number in the centre (text, never colour alone). */
+  function ring(value, opt) {
+    opt = opt || {};
+    const S = opt.size || 120, r = S / 2 - 9, c = 2 * Math.PI * r;
+    const svg = el("svg", { viewBox: `0 0 ${S} ${S}`, width: S, height: S, class: "ring", role: "img", "aria-label": opt.label || "gauge" });
+    const g = el("g", { transform: `rotate(-90 ${S / 2} ${S / 2})` }, svg);
+    el("circle", { cx: S / 2, cy: S / 2, r, fill: "none", stroke: "var(--grid)", "stroke-width": 9 }, g);
+    const v = Math.max(0, Math.min(1, value || 0));
+    if (value !== null && value !== undefined)
+      el("circle", { cx: S / 2, cy: S / 2, r, fill: "none", stroke: opt.color || "var(--series-2)", "stroke-width": 9, "stroke-linecap": "round",
+        "stroke-dasharray": `${(v * c).toFixed(1)} ${c.toFixed(1)}` }, g);
+    if (opt.target !== undefined) {
+      const a = opt.target * 2 * Math.PI - Math.PI / 2, x1 = S / 2 + (r - 8) * Math.cos(a), y1 = S / 2 + (r - 8) * Math.sin(a);
+      const x2 = S / 2 + (r + 8) * Math.cos(a), y2 = S / 2 + (r + 8) * Math.sin(a);
+      el("line", { x1, y1, x2, y2, stroke: "var(--text-primary)", "stroke-width": 2 }, svg);
+    }
+    txt(svg, S / 2, S / 2 + 2, opt.text || "", { "text-anchor": "middle", "font-size": opt.fs || 22, "font-weight": 700, fill: "var(--text-primary)" });
+    if (opt.sub) txt(svg, S / 2, S / 2 + 20, opt.sub, { "text-anchor": "middle", "font-size": 10.5, fill: "var(--text-secondary)" });
+    return svg;
+  }
+
+  window.Charts = { timeseries, bars, logdots, ring, fmt, fmtT, esc, showTip, hideTip };
 })();
